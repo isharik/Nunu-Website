@@ -18,9 +18,9 @@ export function safeCart(value:unknown):CartItem[]{
 }
 export const storeConfig={
  // Set the full international number, digits only; e.g. country code followed by the shop number.
- whatsappNumber: String(import.meta.env?.VITE_WHATSAPP_NUMBER||'').replace(/\D/g,''),
+ whatsappNumber: String(import.meta.env?.VITE_WHATSAPP_NUMBER||'917006641368').replace(/\D/g,''),
  // Set the public website origin after deployment. Localhost URLs are omitted from WhatsApp messages.
- publicSiteUrl: String(import.meta.env?.VITE_PUBLIC_SITE_URL||''),
+ publicSiteUrl: String(import.meta.env?.VITE_PUBLIC_SITE_URL||'https://kashmirhandicraft.vercel.app'),
 };
 export function publicOrigin(configured=storeConfig.publicSiteUrl,current=typeof window!=='undefined'?window.location.origin:''){
  const value=configured||current;

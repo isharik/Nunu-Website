@@ -33,7 +33,7 @@ Private hosting upload was blocked by automatic approval review. No source or im
 
 ## WhatsApp connection
 
-Copy .env.example to .env.local and set VITE_WHATSAPP_NUMBER to the shop's international number (digits only). Set VITE_PUBLIC_SITE_URL after public deployment. The enquiry includes article, colour, size, quantity, note, product URL and image URL. Localhost URLs are deliberately omitted. Native image sharing and downloads are available; a wa.me link cannot attach an image file automatically. The number remains empty until the owner provides it.
+Copy .env.example to .env.local and set VITE_WHATSAPP_NUMBER to the shop's international number (digits only). Set VITE_PUBLIC_SITE_URL after public deployment. The enquiry includes article, colour, size, quantity, note, product URL and image URL. Localhost URLs are deliberately omitted. Native image sharing and downloads are available; a wa.me link cannot attach an image file automatically. The public shop number is now configured; see the current setup below.
 
 ## Current verification
 
@@ -72,3 +72,21 @@ Verification: TypeScript, production build and 15 checkout/fit/cart tests. Deskt
 Latest menu treatment: the generated textile details blend into each dropdown introduction as a faint background, with a simple menu crossfade. Separate illustration badges and drawing needles have been removed. Navigation links have been moved slightly right per the final positioning request.
 
 The size guide opens with Size chart, followed by How to measure and Find my size. Live measuring guides respond to the bust, waist and hip entries. Custom has been removed from all size selectors and bag validation; out-of-range measurements request a fit check without inventing an available size. The homepage holds the main slide for 10 seconds and the two other slides for 8 seconds each, with a progress line and no manual slideshow controls.
+
+## Checkout review and WhatsApp setup
+
+The shop's public WhatsApp number is configured as `917006641368`, with `https://kashmirhandicraft.vercel.app` as the public origin. Vercel environment variables `VITE_WHATSAPP_NUMBER` and `VITE_PUBLIC_SITE_URL` can override these defaults; if an old value is set in Vercel, update it and redeploy. Basic click-to-chat ordering needs no API key, token or WhatsApp Business API subscription. The number must remain active on WhatsApp. The official `wa.me` link lets phones open the installed app and desktop visitors continue through WhatsApp Web or the app, subject to their browser/OS configuration and login state.
+
+“Review my order” validates the details, then opens a separate native review dialog. It shows the exact prepared message, full product names, colours, sizes, quantities, photo/product links, delivery address and payment preference. An explicit error summary explains incomplete submissions. Editing returns to the form without clearing entries. No order or payment is automatically sent. The message is a draft until the customer sends it in WhatsApp.
+
+Actual image files cannot be attached by a `wa.me` text link. The review offers image downloads and native image sharing where supported; these let the customer attach files. The owner can always identify the item using its full name, photo link, product link and article ID in the message. The shop still confirms stock and final price/shipping.
+
+## Image delivery
+
+All 60 website image files are committed under `public/images` and are copied into `dist/images` for Vercel. A live audit found all 60 URLs returning HTTP 200 with image MIME types. GitHub stores the source assets; Vercel serves them to visitors, without GitHub authentication.
+
+`vercel.json` enables browser/CDN image caching and immutable caching for Vite's content-hashed JS/CSS/font assets. Responsive hero preloads begin from the HTML. The next slideshow image is fetched and decoded before a transition; if that fetch fails, the current image stays visible and loading retries. Product galleries preload their other angles. The pashmina slide was reduced from 1,826,744 to 923,754 bytes while preserving its composition. First visits still depend on connection speed; caching improves subsequent visits and CDN delivery.
+
+The production build now runs `scripts/verify-assets.mjs --dist`, checking literal image references and verifying that every public image is present byte-for-byte in the output. This makes a missing asset fail the deployment build instead of silently shipping a blank image.
+
+Run `npm run check`, `npm test` and `npm run build`. There are 17 passing tests, including DOM interaction tests for invalid checkout errors, valid review opening/focus, exact message encoding, configured recipient number, image preview and preserved form entries on edit. No WhatsApp message was sent during verification.

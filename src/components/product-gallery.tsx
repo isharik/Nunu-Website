@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {ChevronLeft,ChevronRight,Minus,Plus,RotateCcw,ImageOff} from 'lucide-react';
 type View='front'|'side'|'back';
 type Props={name:string;front:string;side?:string;back?:string;previous?:()=>void;next?:()=>void;};
@@ -6,6 +6,7 @@ export default function ProductGallery({name,front,side,back,previous,next}:Prop
  const [view,setView]=useState<View>('front'),[zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0}),[loaded,setLoaded]=useState(''),[failed,setFailed]=useState('');
  const drag=useRef<{x:number;y:number;px:number;py:number}|null>(null);
  const views:View[]=['front',...(side?['side' as const]:[]),...(back?['back' as const]:[])];const sources={front,side,back},src=sources[view]||front;
+ useEffect(()=>{for(const source of [front,side,back]){if(!source)continue;const image=new Image();image.src=source;image.decode?.().catch(()=>{})}},[front,side,back]);
  const choose=(v:View)=>{setView(v);setZoom(1);setPan({x:0,y:0})};
  const step=(delta:number)=>choose(views[(views.indexOf(view)+delta+views.length)%views.length]);
  const changeZoom=(value:number)=>{setZoom(Math.max(1,Math.min(3,value)));setPan({x:0,y:0})};
