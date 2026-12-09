@@ -47,10 +47,28 @@ The new photo viewer, next-photo action, all four craft chapter controls, pause 
 
 ## Navigation, shawl ordering and fit guide
 
-The walnut-and-ivory navigation includes product previews, category links, colour shortcuts, search suggestions and a native mobile menu dialog. Search can start with a colour or article query from the navigation. The shawl rail now links each wrap to its full product gallery and bag flow; shawls use One size or Custom, while the runway remains the six apparel looks.
+The walnut-and-ivory navigation includes product previews, category links, colour shortcuts, search suggestions and a native mobile menu dialog. Search can start with a colour or article query from the navigation. The shawl rail now links each wrap to its full product gallery and bag flow; shawls use One size, while the runway remains the six apparel looks.
 
 Each apparel product offers a compact fit dialog with separate Fit, Chart and How to measure views. The photo-based measuring demo explains bust, waist and hip measurements. Optional height flags length checks; weight is context only and does not determine the result. Measurements are held in component state, not persisted or sent. A suggested size can be applied to the product picker.
 
 The chart in `src/fit.ts` is explicitly a provisional body-reference chart, not a universal Indian standard or verified garment dimensions. Replace it with the shop's confirmed sizing before promising an exact fit. Jacket shoulder/sleeve measurements and the dimensions of the shawls still require confirmation. No height/weight-only sizing claim is made.
 
 Run `node --experimental-strip-types --test tests/fit.test.ts` with Node 22.6+ to check reference boundaries, the largest-measurement rule, relaxed fit, unit rounding, out-of-range results and shawl bag validation. Nine checks pass. Live desktop testing verified navigation-to-product access and sample measurements → recommendation → product size selection. Compact phone fit layout was visually inspected.
+
+## Storefront refinement — December 2026
+
+The navigation now uses a slim cream surface, balanced category links, category-specific embroidery studies and reduced-motion-aware stitch reveals. It hides on downward scrolling and returns on upward scrolling. Luxury has a separate `?collection=luxury` outline awaiting the owner's products.
+
+The homepage opens on the Chinar wallpaper and cycles through a new traditional textile editorial image and a licensed pashmina detail. Slideshow text fades separately to avoid overlapping titles. Generated editorial illustrations are visual brand studies, not evidence of the shop's workshop or specific inventory.
+
+Product dialogs use a full-height gallery column with front/side/back arrows on the photograph, separate product navigation, 100–300% zoom, drag-to-pan and reset. Front-image zoom loads lossless 1024×1536 copies derived from the original generated assets, with the established cutout masks. Side/back images retain their available 850×1275 source resolution; zoom does not create verified embroidery detail. Scrollbars are visually hidden while scrolling remains available. The runway retains the photo-angle interaction requested by the owner; no 3D scan is claimed. Scrolling over empty runway ground exits the pinned looks.
+
+Quick add includes size selection. Bag/wishlist actions have brief visual feedback. Checkout collects delivery information and payment preference, validates the details, then prepares a WhatsApp enquiry with article IDs, sizes, quantities, customer information and public product/image links. A wa.me link cannot attach an image binary; native sharing and downloads remain separate. Payment preferences are requests for the shop to confirm, not transactions. Environment settings still control the WhatsApp number and public origin.
+
+The small footer credit links Basit to https://basitbashir.vercel.app/ and Sharik to https://portfolio-isharik.vercel.app/. Documentary photo attribution remains available through `/image-credits.html`.
+
+Verification: TypeScript, production build and 15 checkout/fit/cart tests. Desktop and phone product layouts and isolated checkout/artwork previews were inspected. These visual checks do not constitute an end-to-end WhatsApp send or payment test.
+
+Latest menu treatment: the generated textile details blend into each dropdown introduction as a faint background, with a simple menu crossfade. Separate illustration badges and drawing needles have been removed. Navigation links have been moved slightly right per the final positioning request.
+
+The size guide opens with Size chart, followed by How to measure and Find my size. Live measuring guides respond to the bust, waist and hip entries. Custom has been removed from all size selectors and bag validation; out-of-range measurements request a fit check without inventing an available size. The homepage holds the main slide for 10 seconds and the two other slides for 8 seconds each, with a progress line and no manual slideshow controls.

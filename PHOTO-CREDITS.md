@@ -10,3 +10,11 @@ These are documentary reference photographs of Kashmir, not photographs of this 
 | kashmir-embroidery.webp | Kritzolina | [Embroidery on a woollen shawl from Kashmir](https://commons.wikimedia.org/wiki/File:Embroidery_on_a_wollen_shawl_from_Kashmir_02.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 The craft animation is an original SVG/CSS illustration of the traditional pashmina process. It is educational, and does not assert the fibre composition or manufacturing process of any listed product. Process reference: [District Kathua, Government of Jammu & Kashmir](https://kathua.nic.in/odopbasohli-paintings-pashmina/).
+
+## Additional homepage media
+
+| Asset | Source | License / provenance |
+| --- | --- | --- |
+| home-pashmina.webp | [Handwoven-kashmir-pashmina.jpg](https://commons.wikimedia.org/wiki/File:Handwoven-kashmir-pashmina.jpg), AG (Alex.VG79) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); resized, WebP conversion and display crop. Adapted asset remains under this license. |
+| home-traditional-textiles.webp | Generated traditional textile editorial | Built-in image generation; brand illustration, not a documentary photograph of the shop. |
+| nav-craft-collection/suits/shawls/jackets.webp | Generated embroidery atlas | Built-in image generation; original brand illustration studies. |

@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {buildCheckoutMessage,checkoutErrors,type CheckoutCustomer} from '../src/checkout.ts';
+import {whatsappOrderUrl} from '../src/shop.ts';
+const customer:CheckoutCustomer={name:'Test Customer',phone:'9876543210',address:'Test house, sample street',city:'Srinagar',state:'Jammu & Kashmir',pincode:'190001',payment:'UPI'};
+test('complete customer details can reach review',()=>assert.deepEqual(checkoutErrors(customer),{}));
+test('incomplete details and a malformed PIN are rejected',()=>{const errors=checkoutErrors({...customer,name:'',address:'',pincode:'01234',payment:''});for(const field of ['name','address','pincode','payment'] as const)assert.ok(errors[field])});
+test('an order carries customer, product, size, payment and image details',()=>{const message=buildCheckoutMessage([{productId:'KK-008',size:'One size',quantity:2}],customer,'Gift wrap please','https://shop.example');for(const part of ['Test Customer','190001','UPI','KK-008','One size','Quantity: 2','https://shop.example/images/shawl-navy.webp','Gift wrap please'])assert.ok(message.includes(part))});
+test('local-only image URLs are not leaked into an order',()=>{const message=buildCheckoutMessage([{productId:'KK-001',size:'M',quantity:1}],customer,'',null);assert.ok(!message.includes('127.0.0.1'));assert.ok(!message.includes('Image:'))});
+test('special characters survive WhatsApp message encoding',()=>{const message=buildCheckoutMessage([{productId:'KK-001',size:'M',quantity:1}],{...customer,name:'Test & Customer'},'',null);const url=whatsappOrderUrl('919999999999',message)!;assert.equal(new URL(url).searchParams.get('text'),message)});

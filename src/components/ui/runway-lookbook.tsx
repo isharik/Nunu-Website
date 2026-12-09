@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import {useLenis} from "lenis/react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -42,6 +43,8 @@ export type RunwayLink = string | { label: string; href?: string }
 export type RunwayLook = {
   /** A cut-out figure on a transparent background. */
   src: string
+  sideSrc?: string
+  backSrc?: string
   alt?: string
   products?: RunwayProduct[]
 }
@@ -327,6 +330,10 @@ export default function RunwayLookbook({
   ariaLabel = "Runway lookbook",
   className = "",
 }: RunwayLookbookProps) {
+  const [turn,setTurn]=React.useState(0)
+  const lenis=useLenis()
+  const turnDrag=React.useRef({x:0,angle:0,moved:false})
+  React.useEffect(()=>setTurn(0),[looks])
   const count = looks.length
   const trackRef = React.useRef(null as HTMLDivElement | null)
   const stageRef = React.useRef(null as HTMLDivElement | null)
@@ -337,6 +344,7 @@ export default function RunwayLookbook({
   const st = React.useRef(null as ScrollTrigger | null)
   const size = React.useRef({ w: 1, h: 1, railH: 1 })
   const [index, setIndex] = React.useState(0)
+  React.useEffect(()=>setTurn(0),[index])
   const [narrow, setNarrow] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
   const onIndexRef = React.useRef(onIndexChange)
@@ -406,6 +414,7 @@ export default function RunwayLookbook({
         if (!f) continue
         const img = f.firstElementChild as HTMLImageElement | null
         if (img) img.style.height = base + "px"
+        f.style.setProperty("--figure-height",base+"px")
         const shadow = f.children[1] as HTMLElement | undefined
         if (shadow) {
           shadow.style.width = base * 0.36 + "px"
@@ -455,6 +464,17 @@ export default function RunwayLookbook({
       trigger.scroll(trigger.end - 1)
     }
     window.addEventListener("wheel", onWheel, { passive: true })
+    // The looks advance only while browsing the figures. Empty ground is an
+    // exit from the pinned sequence, rather than several screens of scrolling.
+    const leaveOnGround=(e:WheelEvent)=>{
+      if(loop||!trigger.isActive||Math.abs(e.deltaY)<3)return
+      const element=e.target as HTMLElement
+      if(element.closest('.rwl-hit,.runway-turn-controls,.rwl-rail'))return
+      e.preventDefault();e.stopPropagation();trigger.getTween(true)?.kill()
+      const destination=e.deltaY>0?trigger.end+8:trigger.start-8
+      if(lenis)lenis.scrollTo(destination,{immediate:true,force:true});else window.scrollTo({top:destination,behavior:'instant'})
+    }
+    track.addEventListener('wheel',leaveOnGround,{passive:false,capture:true})
     target = positionAt(trigger.progress, 0, steps)
     pos.current.v = target
     const tick = (_t: number, dt: number) => {
@@ -470,10 +490,11 @@ export default function RunwayLookbook({
     return () => {
       gsap.ticker.remove(tick)
       window.removeEventListener("wheel", onWheel)
+      track.removeEventListener('wheel',leaveOnGround,true)
       trigger.kill()
       st.current = null
     }
-  }, [count, steps, loop, reduced, render])
+  }, [count, steps, loop, reduced, render, lenis])
 
   /** Scroll so look `i` stands at the front. */
   const bringForward = (i: number) => {
@@ -561,18 +582,22 @@ export default function RunwayLookbook({
                 }}
                 className="rwl-fig"
               >
-                <img src={lk.src} alt={lk.alt ?? ""} draggable={false} decoding="async" />
+                <img src={i===index?([lk.src,lk.sideSrc||lk.src,lk.backSrc||lk.src,lk.sideSrc||lk.src][((Math.round(turn/90)%4)+4)%4]):lk.src} alt={lk.alt ?? ""} draggable={false} decoding="async"/>
                 <i />
                 <button
                   type="button"
                   className="rwl-hit"
-                  tabIndex={i === index ? -1 : 0}
+                  tabIndex={0}
                   aria-label={"Look " + (firstNumber + i) + (lk.alt ? ": " + lk.alt : "")}
-                  onClick={() => bringForward(i)}
-                />
-              </div>
+                  onPointerDown={event=>{if(i!==index)return;turnDrag.current={x:event.clientX,angle:turn,moved:false};event.currentTarget.setPointerCapture(event.pointerId)}}
+                  onPointerMove={event=>{if(i!==index||!event.currentTarget.hasPointerCapture(event.pointerId))return;const dx=event.clientX-turnDrag.current.x;if(Math.abs(dx)>8)turnDrag.current.moved=true;setTurn(turnDrag.current.angle+dx*.8)}}
+                  onPointerUp={()=>{if(i===index&&turnDrag.current.moved)setTurn(value=>Math.round(value/90)*90)}}
+                  onPointerCancel={()=>{turnDrag.current.moved=true}}
+                  onKeyDown={event=>{if(i===index&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();setTurn(value=>value+(event.key==='ArrowRight'?90:-90))}}}
+                  onClick={() => {if(turnDrag.current.moved){turnDrag.current.moved=false;return}i===index?onShopLook?.(i):bringForward(i)}}
+                />              </div>
             ))}
-            <div className="rwl-foot">
+            <div className="runway-turn-controls"><span>Drag to change the view · Click for details</span><div>{['Front','Side','Back'].map((label,face)=><button key={label} aria-pressed={((Math.round(turn/90)%4)+4)%4===face} onClick={()=>setTurn(face*90)}>{label}</button>)}</div><small>Studio views</small></div><div className="rwl-foot">
               <p className="rwl-look rwl-cap" aria-hidden="true">
                 <span>Look</span>
                 <span className="rwl-num">

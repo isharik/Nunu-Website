@@ -1,6 +1,8 @@
 "use client";
 import {motion,useScroll,useTransform,useReducedMotion,type MotionValue} from 'framer-motion';
 import {useRef} from 'react';
+import {QuickAdd} from '../storefront-extras';
+import type {Product} from '../../shop';
 
 type CharacterProps={char:string;index:number;centerIndex:number;scrollYProgress:MotionValue<number>;className?:string;};
 // The three transformation curves are retained exactly from the supplied reference.
@@ -34,7 +36,7 @@ export function ScrollWrapSection({images,onOpen}:{images:string[];onOpen:()=>vo
  const target=useRef<HTMLElement>(null),{scrollYProgress}=useScroll({target}),reduced=useReducedMotion();
  return <section ref={target} className="scroll-wrap-chapter"><div className="scroll-wrap-inner"><span className="panel-kicker">A study in texture</span><h2>The colours of Kashmir.</h2><div className="scroll-wrap-row" style={{perspective:'500px'}}>{images.map((src,index)=><button key={src} aria-label={`View the textile rail, wrap ${index+1}`} onClick={onOpen}>{reduced?<img className="scroll-product-image" src={src} alt="" width="425" height="638" loading="lazy"/>:<CharacterV3 char={src} index={index} centerIndex={Math.floor(images.length/2)} scrollYProgress={scrollYProgress}/>}</button>)}</div><button className="quiet-button" onClick={onOpen}>View the textile rail</button></div></section>;
 }
-export function ScrollCollection({items,onOpen}:{items:{image:string;name:string;color:string;id:string}[];onOpen:(id:string)=>void}){
+export function ScrollCollection({items,onOpen,onQuickAdd}:{items:Product[];onOpen:(id:string)=>void;onQuickAdd?:(item:Product,size:string)=>void}){
  const target=useRef<HTMLElement>(null),{scrollYProgress}=useScroll({target}),reduced=useReducedMotion();
- return <section id="collection" ref={target} className="scroll-collection-chapter"><div className="scroll-collection-inner"><div className="section-top"><div><span className="eyebrow">A closer look</span><h2>From the collection.</h2></div></div><div className="scroll-look-row">{items.map((item,index)=><article key={item.id}><button className="scroll-look-image" aria-label={`View ${item.name}`} onClick={()=>onOpen(item.id)}>{reduced?<img className="scroll-product-image" src={item.image} alt="" width="425" height="638" loading="lazy"/>:<CharacterV2 char={item.image} index={index} centerIndex={Math.floor(items.length/2)} scrollYProgress={scrollYProgress}/>}</button><button className="scroll-look-info" onClick={()=>onOpen(item.id)}><span>{item.name}</span><small>{item.color} · Price on request</small></button></article>)}</div></div></section>;
+ return <section id="collection" ref={target} className="scroll-collection-chapter"><div className="scroll-collection-inner"><div className="section-top"><div><span className="eyebrow">A closer look</span><h2>From the collection.</h2></div></div><div className="scroll-look-row">{items.map((item,index)=><article key={item.id} className="has-quick-add"><button className="scroll-look-image" aria-label={`View ${item.name}`} onClick={()=>onOpen(item.id)}>{reduced?<img className="scroll-product-image" src={item.image} alt="" width="425" height="638" loading="lazy"/>:<CharacterV2 char={item.image} index={index} centerIndex={Math.floor(items.length/2)} scrollYProgress={scrollYProgress}/>}</button>{onQuickAdd&&<QuickAdd article={item} add={size=>onQuickAdd(item,size)}/>}<button className="scroll-look-info" onClick={()=>onOpen(item.id)}><span>{item.name}</span><small>{item.color} · Price on request</small></button></article>)}</div></div></section>;
 }

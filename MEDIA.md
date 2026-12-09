@@ -1,0 +1,16 @@
+# New visual assets
+
+Generated with the built-in image generation tool. These images are editorial brand studies, not documentary photographs or verified inventory.
+
+- `public/images/nav-craft-collection.webp`, `nav-craft-suits.webp`, `nav-craft-shawls.webp`, `nav-craft-jackets.webp`: four quadrant crops from the generated textile atlas, converted to WebP. Used as faint menu backgrounds.
+- `public/images/home-traditional-textiles.webp`: the second homepage slide.
+- `public/images/home-pashmina.webp`: licensed documentary detail; see PHOTO-CREDITS.md.
+- `public/images/*-hd.webp`: full-resolution copies of existing generated front references, with the established cutout masks; no invented resolution increase.
+
+## Textile atlas prompt
+
+Create a single square 2-by-2 atlas of FOUR museum-quality Kashmiri textile specimen photographs for a luxury handicrafts shop navigation menu. Photography of real hand embroidery, not drawings, vector art, icons, cartoons, logos or a web mockup. No text, frames or grid lines. Four equal square quadrants with generous identical margins around one centered subject per quadrant. The same clean pale warm cream ivory fine wool ground throughout, seamless flat lighting at the outer edges, no dark backgrounds or vignettes. Upper left: one botanically convincing seven-lobed Kashmir Chinar leaf in exquisite hand-stitched Sozni embroidery, serrated pointed lobes, branching veins, fine warm muted taupe and ivory silk, raised satin and couching stitches. Upper right: an elegant floral vine in fine ecru, champagne and soft dusty rose silk, three botanically rich small flowers, curling foliage and overlapping leaves. Lower left: a folded ivory pashmina corner, narrow intricate tone-on-tone woven border and realistic hand-twisted fringe. Lower right: a richly detailed Kashmiri paisley with floral filling, fine seed stitches, champagne, taupe and ivory threads, an organically curved tip and handworked irregularity. Macro textile photography with individual thread filaments and plausible directional stitches, soft daylight from top left, physically correct contact shadows. No needles, hoops, hands, letters or props. Keep quadrants independent and motifs fully visible for square cropping.
+
+## Traditional textile hero prompt
+
+Photorealistic luxury editorial photograph for a Kashmiri handicrafts website hero, wide landscape 16:9 composition. A traditional cream pashmina-style shawl gently folded by an artisan's weathered hands at a walnut wood worktable, only hands and forearms visible entering from the upper right, no face or model. Textile and hands on the right half. Exquisite woven paisley and interlacing floral border in restrained ivory, muted champagne, dusty faded rose and a little smoky indigo, delicate twisted fringe. A second folded ivory textile beneath, realistic weave. A sliver of carved Kashmiri walnut wood at far right hints at cultural context. Left half mostly softly lit plain cream woven cloth with negative space for a dark headline; no blur, just fine textile texture. No mountains, landscape, lake, scenery, typography, labels, logos or props. Daylight from a high side window, clean soft shadows, natural fibres, meticulous thread detail, sophisticated cream grade with no orange/brown tint or dramatic vignette. Cultural editorial still, not a specific product catalogue photo.

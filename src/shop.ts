@@ -14,7 +14,7 @@ export const products:Product[]=[
 export const productById=(id:string)=>products.find(p=>p.id===id);
 export function safeCart(value:unknown):CartItem[]{
  if(!Array.isArray(value))return [];
- return value.filter((x):x is CartItem=>!!x&&typeof x==='object'&&!!productById(x.productId)&&(productById(x.productId)?.category==='Shawls'?['One size','Custom']:['XS','S','M','L','XL','Custom']).includes(x.size)&&Number.isInteger(x.quantity)&&x.quantity>0&&x.quantity<=9);
+ return value.filter((x):x is CartItem=>!!x&&typeof x==='object'&&!!productById(x.productId)&&(productById(x.productId)?.category==='Shawls'?['One size']:['XS','S','M','L','XL']).includes(x.size)&&Number.isInteger(x.quantity)&&x.quantity>0&&x.quantity<=9);
 }
 export const storeConfig={
  // Set the full international number, digits only; e.g. country code followed by the shop number.

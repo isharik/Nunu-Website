@@ -12,3 +12,6 @@ createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></Re
 import './navigation.css';
 import './size-guide.css';
 import './warm-navigation.css';
+import './storefront-update.css';
+
+import './cream-theme.css';
