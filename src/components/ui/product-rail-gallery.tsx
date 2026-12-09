@@ -52,6 +52,7 @@ export interface ClothingRailHeroProps extends React.ComponentProps<"section"> {
   hanger?: "wood" | "matte" | "none";
   labels?: ClothingRailHeroLabels;
   onOpenChange?: (index: number | null) => void;
+  onShopItem?: (item: RailGarment) => void;
 }
 
 const VB_W = 200;
@@ -534,6 +535,7 @@ export function ClothingRailHero({
   hanger = "wood",
   labels = DEFAULT_LABELS,
   onOpenChange,
+  onShopItem,
   className,
   ...rest
 }: ClothingRailHeroProps) {
@@ -1049,6 +1051,7 @@ export function ClothingRailHero({
           hanger={hanger}
           labels={labels}
           reduced={reduced}
+          onShop={onShopItem ? () => onShopItem(items[openIndex]) : undefined}
           source={() => turns.current[openIndex]?.getBoundingClientRect() ?? null}
           onLift={(lift) => setLifted(lift ? openIndex : null)}
           onClose={() => { const index = openIndex; returnFocus.current = index; close(); impulse(index, (index % 2 ? 1 : -1) * 44); }}
@@ -1058,7 +1061,7 @@ export function ClothingRailHero({
   );
 }
 
-function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLift, onClose }: {
+function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLift, onClose, onShop }: {
   uid: string;
   item: RailGarment;
   index: number;
@@ -1069,6 +1072,7 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
   source: () => DOMRect | null;
   onLift: (lifted: boolean) => void;
   onClose: () => void;
+  onShop?: () => void;
 }) {
   const dialogRef = React.useRef(null as HTMLDivElement | null);
   const figureRef = React.useRef(null as HTMLDivElement | null);
@@ -1215,6 +1219,7 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
           <p className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</p>
           <h3 id={titleId} className="text-2xl font-medium tracking-tight sm:text-3xl">{item.name}</h3>
           {item.description && <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>}
+          {onShop && <button type="button" className="shop-button rail-shop-action" onClick={() => { onClose(); requestAnimationFrame(onShop); }}>View product & add to bag <span aria-hidden="true">↗</span></button>}
           {item.details && item.details.length > 0 && (
             <ul className="flex flex-wrap justify-center gap-2 md:justify-start">
               {item.details.map((detail) => <li key={detail} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{detail}</li>)}

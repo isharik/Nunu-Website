@@ -44,3 +44,13 @@ The Our Kashmir section is a viewport-height four-photo bento gallery with the s
 Craftsmanship is a separate viewport-height section with four original animated SVG scenes: fibre gathering, spinning, weaving, and embroidery/finishing. Each selected scene loops and restarts when changed or when the section re-enters view; off-screen animations pause. Playback, replay and keyboard-operated chapter tabs are included. Reduced-motion preferences show still illustrations. The sequence describes traditional pashmina craft, without claiming a fibre composition for the shop's products.
 
 The new photo viewer, next-photo action, all four craft chapter controls, pause and resume were checked in the live Chrome window. Phone gallery and craft screenshots were checked at 390×844; initial-anchor scrolling was corrected to avoid applying the header offset twice.
+
+## Navigation, shawl ordering and fit guide
+
+The walnut-and-ivory navigation includes product previews, category links, colour shortcuts, search suggestions and a native mobile menu dialog. Search can start with a colour or article query from the navigation. The shawl rail now links each wrap to its full product gallery and bag flow; shawls use One size or Custom, while the runway remains the six apparel looks.
+
+Each apparel product offers a compact fit dialog with separate Fit, Chart and How to measure views. The photo-based measuring demo explains bust, waist and hip measurements. Optional height flags length checks; weight is context only and does not determine the result. Measurements are held in component state, not persisted or sent. A suggested size can be applied to the product picker.
+
+The chart in `src/fit.ts` is explicitly a provisional body-reference chart, not a universal Indian standard or verified garment dimensions. Replace it with the shop's confirmed sizing before promising an exact fit. Jacket shoulder/sleeve measurements and the dimensions of the shawls still require confirmation. No height/weight-only sizing claim is made.
+
+Run `node --experimental-strip-types --test tests/fit.test.ts` with Node 22.6+ to check reference boundaries, the largest-measurement rule, relaxed fit, unit rounding, out-of-range results and shawl bag validation. Nine checks pass. Live desktop testing verified navigation-to-product access and sample measurements → recommendation → product size selection. Compact phone fit layout was visually inspected.
