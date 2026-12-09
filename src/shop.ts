@@ -1,0 +1,33 @@
+export interface Product {id:string;name:string;category:string;color:string;description:string;image:string;sideImage?:string;backImage?:string;detail:string;}
+export interface CartItem {productId:string;size:string;quantity:number;}
+export const products:Product[]=[
+ {id:'KK-001',name:'Ivory & crimson suit',category:'Suits',color:'Ivory',description:'Ivory cloth, scattered crimson florals and a richly bordered dupatta. A coordinated suit with embroidery at the neckline, cuffs and hem.',image:'/images/model-0.webp',sideImage:'/images/model-0-side.webp',backImage:'/images/model-0-back.webp',detail:'Ivory trousers · Red floral dupatta'},
+ {id:'KK-002',name:'Rose garden suit',category:'Suits',color:'Rose',description:'A rose-pink suit with pastel floral embroidery around the neckline and along the cuffs. Finished with matching trousers and a floral dupatta.',image:'/images/model-1.webp',sideImage:'/images/model-1-side.webp',backImage:'/images/model-1-back.webp',detail:'Matching trousers · Floral dupatta'},
+ {id:'KK-003',name:'Ivory paisley suit',category:'Suits',color:'Ivory',description:'Multicolour florals over ivory, framed by a magenta paisley border and turquoise stripes at the hem. Paired with ivory trousers.',image:'/images/model-2.webp',sideImage:'/images/model-2-side.webp',backImage:'/images/model-2-back.webp',detail:'Ivory trousers · Patterned dupatta'},
+ {id:'KK-004',name:'Botanical co-ord',category:'Suits',color:'Ivory',description:'A button-front botanical tunic with coral and turquoise trim. Small floral motifs cover the ivory cloth, paired with plain ivory trousers.',image:'/images/model-3.webp',sideImage:'/images/model-3-side.webp',backImage:'/images/model-3-back.webp',detail:'Button-front tunic · Ivory trousers'},
+ {id:'KK-005',name:'Midnight floral suit',category:'Suits',color:'Navy',description:'Deep navy with gold-toned and rust floral embroidery. Circular floral borders run along the dupatta, echoing the neckline and hem.',image:'/images/model-4.webp',sideImage:'/images/model-4-side.webp',backImage:'/images/model-4-back.webp',detail:'Navy trousers · Bordered dupatta'},
+ {id:'KK-006',name:'Saffron vine jacket',category:'Jackets',color:'Burgundy',description:'A burgundy stand-collar jacket embroidered with saffron, pink and green leafy vines. The motif follows the front opening, cuffs and lower edge.',image:'/images/model-5.webp',sideImage:'/images/model-5-side.webp',backImage:'/images/model-5-back.webp',detail:'Stand collar · Embroidered cuffs'}
+];
+export const productById=(id:string)=>products.find(p=>p.id===id);
+export function safeCart(value:unknown):CartItem[]{
+ if(!Array.isArray(value))return [];
+ return value.filter((x):x is CartItem=>!!x&&typeof x==='object'&&!!productById(x.productId)&&['XS','S','M','L','XL','Custom'].includes(x.size)&&Number.isInteger(x.quantity)&&x.quantity>0&&x.quantity<=9);
+}
+export const storeConfig={
+ // Set the full international number, digits only; e.g. country code followed by the shop number.
+ whatsappNumber: String(import.meta.env?.VITE_WHATSAPP_NUMBER||'').replace(/\D/g,''),
+ // Set the public website origin after deployment. Localhost URLs are omitted from WhatsApp messages.
+ publicSiteUrl: String(import.meta.env?.VITE_PUBLIC_SITE_URL||''),
+};
+export function publicOrigin(configured=storeConfig.publicSiteUrl,current=typeof window!=='undefined'?window.location.origin:''){
+ const value=configured||current;
+ try{const u=new URL(value);if(!['https:','http:'].includes(u.protocol)||['localhost','127.0.0.1','::1','[::1]'].includes(u.hostname))return null;return u.origin}catch{return null}
+}
+export function buildOrderMessage(items:CartItem[],note='',origin:string|null=publicOrigin()){
+ const rows=items.map((item,i)=>{const p=productById(item.productId);if(!p)return '';return [
+ `${i+1}. ${p.name}`,`Article: ${p.id}`,`Colour: ${p.color}`,`Preferred size: ${item.size}`,`Quantity: ${item.quantity}`,
+ ...(origin?[`Product: ${origin}/?article=${encodeURIComponent(p.id)}`,`Image: ${origin}${p.image}`]:[]),
+ ].join('\n')}).filter(Boolean);
+ return ['Hello, I would like to enquire about these pieces from Kashmir Handicrafts Pahalgam.','',...rows.flatMap(x=>[x,'']),...(note.trim()?['My note: '+note.trim(),'']:[]),'Please confirm the price, size availability and delivery details.'].join('\n').trim();
+}
+export function whatsappOrderUrl(number:string,message:string){const digits=number.replace(/\D/g,'');return /^\d{7,15}$/.test(digits)?`https://wa.me/${digits}?text=${encodeURIComponent(message)}`:null;}

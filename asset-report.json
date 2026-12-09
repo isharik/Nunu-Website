@@ -1,0 +1,62 @@
+[
+  {
+    "file": "public\\images\\model-0.webp",
+    "bytes": 164798,
+    "width": 850,
+    "height": 1275
+  },
+  {
+    "file": "public\\images\\model-1.webp",
+    "bytes": 141384,
+    "width": 850,
+    "height": 1275
+  },
+  {
+    "file": "public\\images\\model-2.webp",
+    "bytes": 181996,
+    "width": 850,
+    "height": 1275
+  },
+  {
+    "file": "public\\images\\model-3.webp",
+    "bytes": 179434,
+    "width": 850,
+    "height": 1275
+  },
+  {
+    "file": "public\\images\\model-4.webp",
+    "bytes": 140270,
+    "width": 850,
+    "height": 1275
+  },
+  {
+    "file": "public\\images\\model-5.webp",
+    "bytes": 122062,
+    "width": 850,
+    "height": 1275
+  },
+  {
+    "file": "public\\images\\shawl-ivory.webp",
+    "bytes": 215864,
+    "width": 850,
+    "height": 1275
+  },
+  {
+    "file": "public\\images\\shawl-navy.webp",
+    "bytes": 244668,
+    "width": 850,
+    "height": 1275
+  },
+  {
+    "file": "public\\images\\shawl-red.webp",
+    "bytes": 378342,
+    "width": 850,
+    "height": 1275
+  },
+  {
+    "file": "public\\images\\valley.webp",
+    "bytes": 366734,
+    "width": 1672,
+    "height": 941
+  }
+]

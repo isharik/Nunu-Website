@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.taste-skill/
+shots/
+*.tar.gz
+.openai/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo

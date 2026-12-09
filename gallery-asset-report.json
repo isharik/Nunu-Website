@@ -1,0 +1,92 @@
+[
+  {
+    "name": "model-0",
+    "view": "side",
+    "bytes": 126950
+  },
+  {
+    "name": "model-0",
+    "view": "back",
+    "bytes": 158264
+  },
+  {
+    "name": "model-1",
+    "view": "side",
+    "bytes": 105944
+  },
+  {
+    "name": "model-1",
+    "view": "back",
+    "bytes": 142666
+  },
+  {
+    "name": "model-2",
+    "view": "side",
+    "bytes": 134896
+  },
+  {
+    "name": "model-2",
+    "view": "back",
+    "bytes": 175162
+  },
+  {
+    "name": "model-3",
+    "view": "side",
+    "bytes": 116420
+  },
+  {
+    "name": "model-3",
+    "view": "back",
+    "bytes": 169838
+  },
+  {
+    "name": "model-4",
+    "view": "side",
+    "bytes": 114834
+  },
+  {
+    "name": "model-4",
+    "view": "back",
+    "bytes": 137682
+  },
+  {
+    "name": "model-5",
+    "view": "side",
+    "bytes": 81352
+  },
+  {
+    "name": "model-5",
+    "view": "back",
+    "bytes": 125946
+  },
+  {
+    "name": "shawl-ivory",
+    "view": "side",
+    "bytes": 75442
+  },
+  {
+    "name": "shawl-ivory",
+    "view": "back",
+    "bytes": 225146
+  },
+  {
+    "name": "shawl-navy",
+    "view": "side",
+    "bytes": 102606
+  },
+  {
+    "name": "shawl-navy",
+    "view": "back",
+    "bytes": 183664
+  },
+  {
+    "name": "shawl-red",
+    "view": "side",
+    "bytes": 99412
+  },
+  {
+    "name": "shawl-red",
+    "view": "back",
+    "bytes": 345758
+  }
+]
