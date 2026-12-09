@@ -90,3 +90,9 @@ All 60 website image files are committed under `public/images` and are copied in
 The production build now runs `scripts/verify-assets.mjs --dist`, checking literal image references and verifying that every public image is present byte-for-byte in the output. This makes a missing asset fail the deployment build instead of silently shipping a blank image.
 
 Run `npm run check`, `npm test` and `npm run build`. There are 17 passing tests, including DOM interaction tests for invalid checkout errors, valid review opening/focus, exact message encoding, configured recipient number, image preview and preserved form entries on edit. No WhatsApp message was sent during verification.
+
+## Phone-only browsing refinement
+
+At widths up to 760px the runway hides the Front/Side/Back control group and reserves a separate text band above the figures, preventing the description from overlapping the models. Product dialogs use a shorter full-length image area, compact view tabs, tighter readable detail spacing and a smaller frame; desktop layout rules are unchanged. Visual checks covered the lookbook at 390×844 and 375×667 and the product dialog at 390×844.
+
+Phone footer credits use the desktop-style View portfolio tooltip with an SVG arrow. A first touch reveals it, a second follows the existing portfolio link, and a tap outside dismisses it. Desktop links retain direct click navigation. Three focused interaction tests cover these cases; the full suite now has 20 passing tests.
