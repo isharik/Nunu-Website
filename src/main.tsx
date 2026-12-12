@@ -8,6 +8,7 @@ import './refinements.css';
 import './edition.css';
 import './journal.css';
 import './atelier.css';
+import './shawl-film.css';
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
 import './navigation.css';
 import './size-guide.css';

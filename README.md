@@ -41,9 +41,7 @@ TypeScript and production build passed. All 27 front/side/back gallery WebP asse
 
 The Our Kashmir section is a viewport-height four-photo bento gallery with the supplied scroll transformation curves. Each tile opens a full-frame story viewer with previous/next controls, keyboard navigation, focus management and image credits. The photos document Kashmir; they are not presented as this shop's staff or workshop. See PHOTO-CREDITS.md for the source and license of each image.
 
-Craftsmanship is a separate viewport-height section with four original animated SVG scenes: fibre gathering, spinning, weaving, and embroidery/finishing. Each selected scene loops and restarts when changed or when the section re-enters view; off-screen animations pause. Playback, replay and keyboard-operated chapter tabs are included. Reduced-motion preferences show still illustrations. The sequence describes traditional pashmina craft, without claiming a fibre composition for the shop's products.
-
-The new photo viewer, next-photo action, all four craft chapter controls, pause and resume were checked in the live Chrome window. Phone gallery and craft screenshots were checked at 390×844; initial-anchor scrolling was corrected to avoid applying the header offset twice.
+Craftsmanship pairs an artisan photograph with the supplied illustrated film. The five captions in `src/components/shawl-film.tsx` follow playback time. The silent film loops in view without a player bar. Tap the image or focus it and press Space to pause or resume. Playback pauses off screen and respects reduced motion. The film illustrates pashmina making without claiming a fibre composition for the shop’s products.
 
 ## Navigation, shawl ordering and fit guide
 

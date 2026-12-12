@@ -1,6 +1,8 @@
 # New visual assets
 
-Generated with the built-in image generation tool. These images are editorial brand studies, not documentary photographs or verified inventory.
+The Craftsmanship film at `public/films/shawl-journey.mp4` is a web encode of the client-supplied `gemini_generated_video_5d01d39e.mp4` (H.264, 1024 × 576, original frame rate, silent loop, fast start). The poster at `public/images/shawl-journey.webp` is a frame from the same film at 2.8 seconds.
+
+The following images were generated with the built-in image generation tool. These images are editorial brand studies, not documentary photographs or verified inventory.
 
 - `public/images/nav-craft-collection.webp`, `nav-craft-suits.webp`, `nav-craft-shawls.webp`, `nav-craft-jackets.webp`: four quadrant crops from the generated textile atlas, converted to WebP. Used as faint menu backgrounds.
 - `public/images/home-traditional-textiles.webp`: the second homepage slide.
