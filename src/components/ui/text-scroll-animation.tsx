@@ -3,15 +3,9 @@ import {motion,useScroll,useTransform,useReducedMotion,type MotionValue} from 'f
 import {useRef} from 'react';
 import {QuickAdd} from '../storefront-extras';
 import type {Product} from '../../shop';
+export {default as ScrollTextSection} from './collection-weave';
 
 type CharacterProps={char:string;index:number;centerIndex:number;scrollYProgress:MotionValue<number>;className?:string;};
-// The three transformation curves are retained exactly from the supplied reference.
-export function CharacterV1({char,index,centerIndex,scrollYProgress}:CharacterProps){
- const distanceFromCenter=index-centerIndex;
- const x=useTransform(scrollYProgress,[0,.5],[distanceFromCenter*50,0]);
- const rotateX=useTransform(scrollYProgress,[0,.5],[distanceFromCenter*50,0]);
- return <motion.span className={'scroll-character '+(char===' '?'scroll-space':'')} style={{x,rotateX}}>{char}</motion.span>;
-}
 export function CharacterV2({char,index,centerIndex,scrollYProgress,className=''}:CharacterProps){
  const distanceFromCenter=index-centerIndex;
  const x=useTransform(scrollYProgress,[0,.5],[distanceFromCenter*50,0]);
@@ -26,11 +20,6 @@ export function CharacterV3({char,index,centerIndex,scrollYProgress,className=''
  const y=useTransform(scrollYProgress,[0,.5],[-Math.abs(distanceFromCenter)*20,0]);
  const scale=useTransform(scrollYProgress,[0,.5],[.75,1]);
  return <motion.img src={char} alt="" className={'scroll-product-image '+className} width="425" height="638" loading="lazy" style={{x,rotate,y,scale,transformOrigin:'center'}}/>;
-}
-export function ScrollTextSection({text}:{text:string}){
- const target=useRef<HTMLElement>(null),{scrollYProgress}=useScroll({target,offset:['start start','end end']}),reduced=useReducedMotion();
- const headlineProgress=useTransform(scrollYProgress,[0,.8],[.465,.5]);
- return <section id="kashmir-collection" ref={target} className="scroll-text-chapter" aria-label={text}><div className="collection-viewport"><div className="collection-atelier-background" aria-hidden="true"><img src="/images/collection-atelier.webp" alt="" width="1672" height="941" loading="lazy"/></div><div className="scroll-text-inner"><span className="panel-kicker">Suits & textiles · Pahalgam</span><h2 id="kashmir-collection-title" aria-label={text} style={{perspective:'500px'}}>{reduced?text:<span aria-hidden="true">{text.split('').map((char,index)=><CharacterV1 key={index} char={char} index={index} centerIndex={Math.floor(text.length/2)} scrollYProgress={headlineProgress}/>)}</span>}</h2><p className="collection-chapter-copy">Suits and wraps, seen in detail.</p><a className="collection-chapter-action" href="#runway">View the looks</a></div><div className="collection-chapter-foot"><span>Floral suits</span><span>Embroidered jackets</span><span>Botanical wraps</span></div></div></section>;
 }
 export function ScrollWrapSection({images,onOpen}:{images:string[];onOpen:()=>void}){
  const target=useRef<HTMLElement>(null),{scrollYProgress}=useScroll({target}),reduced=useReducedMotion();

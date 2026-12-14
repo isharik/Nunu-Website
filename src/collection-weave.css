@@ -1,0 +1,78 @@
+/* Keep the loom visible through the selvedges. The canvas and the resting
+   textile share one mask, so the page never gains a rectangular frame. */
+.scroll-text-chapter .collection-viewport {
+  top: 0;
+  height: 100svh;
+}
+.collection-weave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #0002 11%, #000d 25%, #000 46%, #000 72%, #000a 89%, transparent),
+              linear-gradient(transparent, #000 11%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+.collection-weave img, .collection-weave canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.collection-weave canvas {visibility: hidden;}
+.collection-weave img {opacity: .92;}
+.collection-viewport .scroll-text-inner {transform: none;}
+.collection-viewport .collection-chapter-action {
+  background: #fffaf075;
+  border-color: #57463070;
+  color: #393329;
+}
+.collection-viewport .collection-chapter-copy,
+.collection-viewport .panel-kicker,
+.collection-viewport .collection-chapter-foot {color: #564e43;}
+.collection-viewport h2 {color: #373129;}
+.collection-viewport h2 span {display: inline-block;}
+.collection-viewport h2 span + span {margin-left: .2em;}
+@media (max-aspect-ratio: 1/1) {
+  .collection-weave {
+    mask-image: linear-gradient(90deg, #0007, #000 24%, #000 82%, #0009),
+                linear-gradient(transparent, #000 11%, #000 88%, transparent);
+  }
+  .collection-viewport h2 {font-size: clamp(40px, 12vw, 72px); white-space: normal; line-height: .98;}
+  .collection-viewport h2 span:last-child {display: block; margin: 0;}
+  .collection-viewport .collection-chapter-copy {font-size: 13px;}
+}
+@media (max-height: 570px) {
+  .collection-viewport h2 {font-size: min(7vw, 10svh); margin: 10px 0;}
+  .collection-viewport .collection-chapter-action {margin-top: 12px; min-height: 36px; padding-block: 8px;}
+  .collection-chapter-foot {bottom: 10px;}
+}
+@media (max-height: 430px) {
+  .collection-viewport .panel-kicker, .collection-chapter-foot {display: none;}
+  .collection-viewport .collection-chapter-copy {font-size: 11px;}
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-weave]:not([data-weave="woven"]) .collection-weave canvas {visibility: visible; opacity: .92;}
+  :is([data-weave="ready"], [data-weave="weaving"]) :is(.collection-weave img, .scroll-text-inner, .collection-chapter-foot) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  [data-weave="lettering"] .collection-weave img {animation: finish-weave 620ms ease-in-out both;}
+  [data-weave="lettering"] .collection-weave canvas {animation: finish-weave 620ms ease-in-out reverse both;}
+  :is([data-weave="lettering"], [data-weave="woven"]) h2 span {
+    animation: woven-letters 1.05s cubic-bezier(.22,.68,.25,1) var(--delay, 0s) both;
+    mask-image: linear-gradient(100deg, #000 36%, transparent 61%);
+    mask-size: 310% 100%;
+  }
+  [data-weave] h2 span:nth-child(2) {--delay: .14s;}
+  [data-weave] h2 span:nth-child(3) {--delay: .28s;}
+  :is([data-weave="lettering"], [data-weave="woven"]) :is(.panel-kicker,.collection-chapter-copy,.collection-chapter-foot,.collection-chapter-action) {
+    animation: woven-copy .7s ease-out .4s both;
+  }
+  @keyframes finish-weave {from {opacity: 0;} to {opacity: .92;}}
+  @keyframes woven-letters {
+    from {opacity: 0; transform: translateY(7px); mask-position: 100% 0;}
+    to {opacity: 1; transform: translateY(0); mask-position: 0 0;}
+  }
+  @keyframes woven-copy {from {opacity: 0;} to {opacity: 1;}}
+}

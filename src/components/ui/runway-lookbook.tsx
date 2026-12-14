@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import {useLenis} from "lenis/react"
+import {ArrowLeft, ArrowRight} from "lucide-react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -226,6 +227,7 @@ const CSS =
   ".rwl-body{position:relative;flex:1;min-height:0;display:flex}" +
   ".rwl-stage{position:relative;flex:1;min-width:0;overflow:hidden;cursor:default;" +
   "background:linear-gradient(90deg,color-mix(in oklab,var(--color-foreground) 3%,var(--color-background)),color-mix(in oklab,var(--color-foreground) 6.5%,var(--color-background)) 62%,color-mix(in oklab,var(--color-foreground) 4.5%,var(--color-background)))}" +
+  ".rwl-floor{position:absolute;inset:0}" +
   ".rwl-fig{position:absolute;left:0;top:0;width:0;height:0;will-change:transform,filter,opacity;transform-origin:0 0}" +
   ".rwl-fig>img{position:absolute;bottom:0;left:0;width:auto;max-width:none;transform:translateX(-50%);pointer-events:none;user-select:none}" +
   ".rwl-fig>i{position:absolute;left:0;bottom:-1px;transform:translate(-50%,50%);border-radius:50%;pointer-events:none;" +
@@ -444,7 +446,10 @@ export default function RunwayLookbook({
       trigger: track,
       start: () => "top " + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header")) || 64) + "px",
       end: "bottom bottom",
-      snap: reduced ? undefined : { snapTo: 1 / steps, duration: { min: 0.45, max: 1.1 }, delay: 0.1, ease: "power2.inOut" },
+      // A stop can round to a fractional pixel. Never project a button's
+      // scroll velocity past the intended look or round to the following one.
+      snap: reduced ? undefined : { snapTo: 1 / steps, inertia: false, directional: false,
+        duration: { min: 0.45, max: 1.1 }, delay: 0.1, ease: "power2.inOut" },
       onUpdate: (self) => {
         // Looping: the bottom of the section looks like its top, so jump there unseen.
         if (loop && self.progress >= 1 && self.direction > 0) {
@@ -469,8 +474,8 @@ export default function RunwayLookbook({
     const leaveOnGround=(e:WheelEvent)=>{
       if(loop||!trigger.isActive||Math.abs(e.deltaY)<3)return
       const element=e.target as HTMLElement
-      if(element.closest('.rwl-hit,.runway-turn-controls,.rwl-rail'))return
-      e.preventDefault();e.stopPropagation();trigger.getTween(true)?.kill()
+      if(element.closest('.rwl-hit,.runway-turn-controls,.rwl-rail,.rwl-look-nav'))return
+      e.preventDefault();e.stopPropagation();trigger.getTween(true)?.kill?.()
       const destination=e.deltaY>0?trigger.end+8:trigger.start-8
       if(lenis)lenis.scrollTo(destination,{immediate:true,force:true});else window.scrollTo({top:destination,behavior:'instant'})
     }
@@ -504,6 +509,22 @@ export default function RunwayLookbook({
     if (loop && i < index) k = i + count
     const top = s.start + (Math.min(k, steps) / steps) * (s.end - s.start)
     window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" })
+  }
+
+  function stepLook(direction: -1 | 1) {
+    const trigger = st.current
+    if (!trigger || !steps) return
+    // Read the actual scroll stop, since the animated figure can lag a rapid tap.
+    const distance = (trigger.end - trigger.start) / steps
+    const current = Math.max(0, Math.min(count - 1, Math.round((window.scrollY - trigger.start) / distance)))
+    const next = loop ? wrapIndex(current + direction, count) : current + direction
+    if (next < 0 || next >= count) return
+    trigger.getTween(true)?.kill?.()
+    const top = trigger.start + next * distance
+    // The queue's existing ticker eases the figures into place.
+    if (lenis) lenis.scrollTo(top, {immediate: true})
+    else window.scrollTo({top, behavior: "instant"})
+    trigger.update()
   }
 
   const number = String(firstNumber + index)
@@ -569,43 +590,54 @@ export default function RunwayLookbook({
           ))}
         </nav>
         <div className="rwl-body">
-          <div ref={stageRef} className="rwl-stage">
+          <div className="rwl-stage">
             <div className="rwl-copy">
               <h2 className="rwl-title rwl-cap">{title}</h2>
               {blurb && <p className="rwl-blurb">{blurb}</p>}
             </div>
-            {looks.map((lk, i) => (
-              <div
-                key={i}
-                ref={(el) => {
-                  figRefs.current[i] = el
-                }}
-                className="rwl-fig"
-              >
-                <img src={i===index?([lk.src,lk.sideSrc||lk.src,lk.backSrc||lk.src,lk.sideSrc||lk.src][((Math.round(turn/90)%4)+4)%4]):lk.src} alt={lk.alt ?? ""} draggable={false} decoding="async"/>
-                <i />
-                <button
-                  type="button"
-                  className="rwl-hit"
-                  tabIndex={0}
-                  aria-label={"Look " + (firstNumber + i) + (lk.alt ? ": " + lk.alt : "")}
-                  onPointerDown={event=>{if(i!==index)return;turnDrag.current={x:event.clientX,angle:turn,moved:false};event.currentTarget.setPointerCapture(event.pointerId)}}
-                  onPointerMove={event=>{if(i!==index||!event.currentTarget.hasPointerCapture(event.pointerId))return;const dx=event.clientX-turnDrag.current.x;if(Math.abs(dx)>8)turnDrag.current.moved=true;setTurn(turnDrag.current.angle+dx*.8)}}
-                  onPointerUp={()=>{if(i===index&&turnDrag.current.moved)setTurn(value=>Math.round(value/90)*90)}}
-                  onPointerCancel={()=>{turnDrag.current.moved=true}}
-                  onKeyDown={event=>{if(i===index&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();setTurn(value=>value+(event.key==='ArrowRight'?90:-90))}}}
-                  onClick={() => {if(turnDrag.current.moved){turnDrag.current.moved=false;return}i===index?onShopLook?.(i):bringForward(i)}}
-                />              </div>
-            ))}
-            <div className="runway-turn-controls"><span>Drag to change the view · Click for details</span><div>{['Front','Side','Back'].map((label,face)=><button key={label} aria-pressed={((Math.round(turn/90)%4)+4)%4===face} onClick={()=>setTurn(face*90)}>{label}</button>)}</div><small>Studio views</small></div><div className="rwl-foot">
-              <p className="rwl-look rwl-cap" aria-hidden="true">
-                <span>Look</span>
-                <span className="rwl-num">
-                  {number.split("").map((ch, i) => (
-                    <Digit key={number.length + "-" + i} ch={ch} reduced={reduced} />
-                  ))}
-                </span>
-              </p>
+            <div className="rwl-floor" ref={stageRef}>
+              {looks.map((lk, i) => (
+                <div
+                  key={i}
+                  ref={(el) => {
+                    figRefs.current[i] = el
+                  }}
+                  className="rwl-fig"
+                >
+                  <img src={i===index?([lk.src,lk.sideSrc||lk.src,lk.backSrc||lk.src,lk.sideSrc||lk.src][((Math.round(turn/90)%4)+4)%4]):lk.src} alt={lk.alt ?? ""} draggable={false} decoding="async"/>
+                  <i />
+                  <button
+                    type="button"
+                    className="rwl-hit"
+                    tabIndex={0}
+                    aria-label={"Look " + (firstNumber + i) + (lk.alt ? ": " + lk.alt : "")}
+                    onPointerDown={event=>{if(i!==index)return;turnDrag.current={x:event.clientX,angle:turn,moved:false};event.currentTarget.setPointerCapture(event.pointerId)}}
+                    onPointerMove={event=>{if(i!==index||!event.currentTarget.hasPointerCapture(event.pointerId))return;const dx=event.clientX-turnDrag.current.x;if(Math.abs(dx)>8)turnDrag.current.moved=true;setTurn(turnDrag.current.angle+dx*.8)}}
+                    onPointerUp={()=>{if(i===index&&turnDrag.current.moved)setTurn(value=>Math.round(value/90)*90)}}
+                    onPointerCancel={()=>{turnDrag.current.moved=true}}
+                    onKeyDown={event=>{if(i===index&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();setTurn(value=>value+(event.key==='ArrowRight'?90:-90))}}}
+                    onClick={() => {if(turnDrag.current.moved){turnDrag.current.moved=false;return}i===index?onShopLook?.(i):bringForward(i)}}
+                  />                </div>
+              ))}
+            </div>
+            <div className="runway-turn-controls"><span>Drag to change the view · Click for details</span><div>{['Front','Side','Back'].map((label,face)=><button key={label} aria-pressed={((Math.round(turn/90)%4)+4)%4===face} onClick={()=>setTurn(face*90)}>{label}</button>)}</div><small>Studio views</small></div>
+            <div className="rwl-foot">
+              <div className="rwl-look-nav" role="group" aria-label="Browse outfits">
+                {count > 1 && <button type="button" aria-label="Previous look" disabled={!loop && index === 0} onClick={() => stepLook(-1)}>
+                  <ArrowLeft size={19} strokeWidth={1.5} aria-hidden="true"/>
+                </button>}
+                <p className="rwl-look rwl-cap" aria-hidden="true">
+                  <span>Look</span>
+                  <span className="rwl-num">
+                    {number.split("").map((ch, i) => (
+                      <Digit key={number.length + "-" + i} ch={ch} reduced={reduced} />
+                    ))}
+                  </span>
+                </p>
+                {count > 1 && <button type="button" aria-label="Next look" disabled={!loop && index === count - 1} onClick={() => stepLook(1)}>
+                  <ArrowRight size={19} strokeWidth={1.5} aria-hidden="true"/>
+                </button>}
+              </div>
               <button type="button" className="rwl-shop rwl-cap" onClick={() => onShopLook?.(index)}>
                 {ctaLabel}
               </button>

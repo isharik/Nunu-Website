@@ -117,10 +117,12 @@ body{color:var(--ink);background:var(--paper)}
  .product-modal .size-picker legend>span{display:block;margin:5px 0 0;font-size:9px}
  .product-modal .angle-thumbnails button{min-width:43px;padding:5px 7px}
 }
-@media(max-width:760px){
- .runway-section .rwl-body{padding-top:132px;overflow:hidden}
- .runway-section .rwl-stage{overflow:visible}
- .runway-section .rwl-copy{top:-116px!important;left:22px!important;right:22px;max-width:none!important}
+@media (max-width:760px), (max-height:520px) and (max-width:960px) {
+ .runway-section .rwl-body{overflow:hidden}
+ .runway-section .runway-turn-controls,.runway-section .rwl-rail {display:none!important;}
+ .runway-section .rwl-stage{display:flex;flex-direction:column;}
+ .runway-section .rwl-copy{position:static;max-width:none!important;padding:16px 22px 0;background:var(--color-background)}
+ .runway-section .rwl-floor{position:relative;flex:1;order:2;min-height:0;overflow:hidden}
  .runway-section .rwl-title{font-size:30px!important;line-height:1.1!important;letter-spacing:-.04em!important;margin:0 0 10px!important;max-width:none!important}
  .runway-section .rwl-blurb{font-size:12px!important;line-height:1.65!important;max-width:320px!important;margin:0!important;letter-spacing:0}
 }
@@ -132,3 +134,58 @@ body{color:var(--ink);background:var(--paper)}
  .designer-credit a[data-credit-open=true]>span{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 }
 @media(max-width:760px){.designer-credit a>span{display:flex}}
+
+.rwl-look-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rwl-look-nav > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #fffdf680;
+  border: 1px solid #47433950;
+  border-radius: 50%;
+  touch-action: manipulation;
+  transition: background-color .18s, border-color .18s, transform .14s;
+}
+.rwl-look-nav > button:disabled {opacity: .38; cursor: default;}
+.rwl-look-nav > button:focus-visible {outline: 2px solid currentColor; outline-offset: 3px;}
+.rwl-look-nav > button:enabled:active {transform: scale(.95);}
+@media (hover:hover) and (pointer:fine) {
+  .rwl-look-nav > button:enabled:hover {background: #fffdf6; border-color: #4743399c;}
+}
+.runway-section .rwl-look {font-size: 15px!important; gap: .4em;}
+.runway-section .rwl-foot {text-align: center;}
+.runway-section .rwl-shop {margin-top: 2px;}
+@media (max-width:760px), (max-height:520px) and (max-width:960px) {
+  /* Keep controls in the header, outside the measured model floor. */
+  .runway-section .rwl-foot {
+    position: static;
+    order: 1;
+    background: var(--color-background);
+    padding: 10px clamp(14px, 5vw, 22px) 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .runway-section .rwl-look {font-size: 12px!important; letter-spacing: .06em;}
+  .runway-section .rwl-look-nav {gap: clamp(6px, 2.5vw, 14px);}
+  .runway-section .rwl-shop {margin: 0; font-size: 11px!important; min-height: 44px;}
+}
+@media (max-height:520px) and (min-width:540px) and (max-width:960px) {
+  .runway-section .rwl-stage {display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr);}
+  .runway-section .rwl-floor {grid-column:1/-1;}
+  .runway-section .rwl-title {font-size:22px!important;}
+  .runway-section .rwl-copy {padding:10px 0 10px 16px;}
+  .runway-section .rwl-title {margin-bottom:4px!important;}
+  .runway-section .rwl-blurb {font-size:11px!important;line-height:1.45!important;}
+  .runway-section .rwl-foot {padding:6px 16px;gap:18px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .rwl-look-nav > button {transition: none;}
+  .rwl-look-nav > button:enabled:active {transform: none;}
+}
