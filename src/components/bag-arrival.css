@@ -1,0 +1,102 @@
+.bag-arrival {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  cursor: pointer;
+  --pack-time: 2.1s;
+}
+.bag-arrival[open] {display: grid; place-items: center;}
+.bag-arrival::backdrop {
+  background: rgba(44,37,27,.22);
+  backdrop-filter: blur(10px);
+  animation: kh-veil 2.1s ease both;
+}
+.bag-arrival > svg {
+  width: min(92vw, 73dvh, 475px);
+  overflow: visible;
+  animation: kh-leave var(--pack-time) ease both;
+}
+.bag-rise, .bag-ground, .bag-hanger, .bag-piece, .bag-cord {
+  animation: var(--pack-time) cubic-bezier(.22,.72,.32,1) both;
+}
+.bag-rise {animation-name: kh-rise; transform-origin: 180px 426px;}
+.bag-ground {animation-name: kh-ground; transform-origin: 180px 426px;}
+.bag-hanger {animation-name: kh-hanger;}
+.bag-piece {animation-name: kh-pack; filter: drop-shadow(1px 5px 4px #30231726);}
+.bag-cord {
+  stroke: #35312c;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  fill: none;
+  filter: drop-shadow(1px 2px 1px #29251d42);
+}
+.bag-front {animation-name: kh-front;}
+.bag-back {animation-name: kh-back;}
+@keyframes kh-veil {
+  0%,100% {opacity: 0;}
+  11%,88% {opacity: 1;}
+}
+@keyframes kh-leave {
+  0%,38% {opacity: 1; transform: translateY(0);}
+  69%,87% {opacity: 1; transform: translateY(-19%);}
+  100% {opacity: 0; transform: translateY(-26%);}
+}
+@keyframes kh-rise {
+  0%,6% {transform: translateY(235px) rotate(5deg);opacity: 0;}
+  14% {opacity: 1;}
+  23% {transform: translateY(-9px) rotate(-2deg);}
+  31%,48% {transform: none;}
+  53% {transform: translateY(4px) rotate(1deg) scaleY(.976);}
+  61% {transform: translateY(-2px) rotate(-.7deg);}
+  70%,100% {transform: none;}
+}
+@keyframes kh-ground {
+  0%,7%,100% {opacity:0; transform: scale(.6);}
+  25%,86% {opacity:1; transform: scale(1);}
+}
+@keyframes kh-hanger {
+  0% {opacity:0;transform: translate(115px,101px) scale(.8);}
+  11% {opacity:1;transform: translate(115px,78px);}
+  19% {transform: translate(115px,62px) rotate(-4deg);}
+  32%,39% {opacity:1;transform: translate(180px,60px) scale(.78);}
+  52%,100% {opacity:0;transform: translate(180px,31px) scale(.73);}
+}
+@keyframes kh-pack {
+  0% {opacity:0; transform: translate(115px,101px) scale(.8);}
+  11% {opacity:1;transform: translate(115px,78px);}
+  19% {transform: translate(115px,62px) rotate(-4deg);}
+  32% {transform: translate(180px,60px) rotate(4deg) scale(.78);}
+  36% {transform: translate(180px,65px) rotate(-2deg) scale(.78);animation-timing-function:cubic-bezier(.5,0,.84,.5);}
+  49% {transform: translate(178px,202px) rotate(2deg) scale(.68,.73);}
+  54% {transform: translate(183px,250px) rotate(-6deg) scale(.67,.54);}
+  60% {transform: translate(181px,235px) rotate(-4deg) scale(.72,.59);}
+  68%,100% {transform: translate(182px,241px) rotate(-5deg) scale(.72,.56);}
+}
+@keyframes kh-front {
+  0%,15% {d:path("M155 286 Q200 354 222 279");}
+  24% {d:path("M155 286 Q127 132 222 279");}
+  33% {d:path("M155 286 Q239 224 222 279");}
+  46% {d:path("M155 286 Q182 179 222 279");}
+  55% {d:path("M155 286 Q229 245 222 279");}
+  65% {d:path("M155 286 Q186 189 222 279");}
+  77%,100% {d:path("M155 286 Q207 208 222 279");}
+}
+@keyframes kh-back {
+  0%,15% {d:path("M130 266 Q140 245 197 259");}
+  23% {d:path("M130 266 Q206 110 197 259");}
+  34% {d:path("M130 266 Q121 182 197 259");}
+  47% {d:path("M130 266 Q158 153 197 259");}
+  55% {d:path("M130 266 Q100 225 197 259");}
+  68% {d:path("M130 266 Q162 143 197 259");}
+  80%,100% {d:path("M130 266 Q145 165 197 259");}
+}
