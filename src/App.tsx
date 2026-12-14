@@ -42,7 +42,21 @@ export default function App(){
  useEffect(()=>{if(!toast)return;const id=setTimeout(()=>setToast(''),2800);return()=>clearTimeout(id)},[toast]);
  useEffect(()=>{const id=new URLSearchParams(window.location.search).get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSelected(index);setView('product')}},[]);
  const open=(v:ShopView)=>{if(v==='wishlist')setCategory('All pieces');setView(v)};
- const select=(i:number)=>{const url=new URL(location.href);url.searchParams.set('article',products[i].id);history.pushState({},'',url);setSelected(i);open('product')};
+ const select=(i:number)=>{
+   const url=new URL(location.href);
+   const phone=matchMedia('(max-width: 760px)').matches;
+   const browsing=phone && url.searchParams.has('article');
+   if(browsing && !history.state?.phoneProduct){
+     // A shared product link has no underlying collection entry yet.
+     url.searchParams.delete('article');
+     history.replaceState(history.state,'',url);
+   }
+   url.searchParams.set('article',products[i].id);
+   if(browsing && history.state?.phoneProduct) history.replaceState(history.state,'',url);
+   else history.pushState(phone?{phoneProduct:true}:{},'',url);
+   setSelected(i);
+   open('product');
+ };
  const catalog=(c='All pieces')=>{setSearchSeed('');setCategory(c);open('catalog')};
  const go=(id:string)=>{if(id==='luxury'){navigateLuxury();return}if(luxury){leaveLuxury(id);return}setView(null);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))};
  const quickAdd=(article:Product,size:string)=>{setCart(previous=>{const exists=previous.some(item=>item.productId===article.id&&item.size===size);return exists?previous.map(item=>item.productId===article.id&&item.size===size?{...item,quantity:Math.min(9,item.quantity+1)}:item):[...previous,{productId:article.id,size,quantity:1}]});commerceFeedback('bag',article);notify('Added to your selection')};
