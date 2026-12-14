@@ -684,11 +684,13 @@ export default function RunwayLookbook({
                     className="rwl-hit"
                     tabIndex={0}
                     aria-label={"Look " + (firstNumber + i) + (lk.alt ? ": " + lk.alt : "")}
-                    onPointerDown={event=>{if(i!==index)return;turnDrag.current={x:event.clientX,angle:turn,moved:false};event.currentTarget.setPointerCapture(event.pointerId)}}
+                    onPointerDown={event=>{
+                      event.currentTarget.toggleAttribute('data-touch',event.pointerType==='touch')
+                      if(i!==index)return;turnDrag.current={x:event.clientX,angle:turn,moved:false};event.currentTarget.setPointerCapture(event.pointerId)}}
                     onPointerMove={event=>{if(i!==index||!event.currentTarget.hasPointerCapture(event.pointerId))return;const dx=event.clientX-turnDrag.current.x;if(Math.abs(dx)>8)turnDrag.current.moved=true;setTurn(turnDrag.current.angle+dx*.8)}}
                     onPointerUp={()=>{if(i===index&&turnDrag.current.moved)setTurn(value=>Math.round(value/90)*90)}}
                     onPointerCancel={()=>{turnDrag.current.moved=true}}
-                    onKeyDown={event=>{if(i===index&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();setTurn(value=>value+(event.key==='ArrowRight'?90:-90))}}}
+                    onKeyDown={event=>{event.currentTarget.removeAttribute('data-touch');if(i===index&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();setTurn(value=>value+(event.key==='ArrowRight'?90:-90))}}}
                     onClick={() => {if(turnDrag.current.moved){turnDrag.current.moved=false;return}i===index?onShopLook?.(i):bringForward(i)}}
                   />                </div>
               ))}

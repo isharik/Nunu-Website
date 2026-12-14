@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ArrowUpRight } from "lucide-react";
 import ProductGallery from "../product-gallery";
 import { createPortal } from "react-dom";
 
@@ -1219,7 +1220,7 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
           <p className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</p>
           <h3 id={titleId} className="text-2xl font-medium tracking-tight sm:text-3xl">{item.name}</h3>
           {item.description && <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>}
-          {onShop && <button type="button" className="shop-button rail-shop-action" onClick={() => { onClose(); requestAnimationFrame(onShop); }}>View product & add to bag <span aria-hidden="true">↗</span></button>}
+          {onShop && <button type="button" className="shop-button rail-shop-action" onClick={() => { onClose(); requestAnimationFrame(onShop); }}>View product & add to bag <span aria-hidden="true">↗</span><ArrowUpRight className="rail-phone-arrow" aria-hidden="true" size={18} strokeWidth={1.6}/></button>}
           {item.details && item.details.length > 0 && (
             <ul className="flex flex-wrap justify-center gap-2 md:justify-start">
               {item.details.map((detail) => <li key={detail} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{detail}</li>)}
