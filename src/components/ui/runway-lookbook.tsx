@@ -347,6 +347,15 @@ export default function RunwayLookbook({
   const size = React.useRef({ w: 1, h: 1, railH: 1 })
   const [index, setIndex] = React.useState(0)
   React.useEffect(()=>setTurn(0),[index])
+  const desktop = React.useMemo(() => window.matchMedia("(pointer: fine) and (min-width: 720px)"), [])
+  const [finePointer, setFinePointer] = React.useState(desktop.matches)
+  React.useEffect(() => {
+    const update = () => setFinePointer(desktop.matches)
+    desktop.addEventListener("change", update)
+    return () => desktop.removeEventListener("change", update)
+  }, [desktop])
+  const wheelMode = finePointer && !loop && count > 1
+  const destination = React.useRef(0)
   const [narrow, setNarrow] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
   const onIndexRef = React.useRef(onIndexChange)
@@ -435,13 +444,80 @@ export default function RunwayLookbook({
     return () => ro.disconnect()
   }, [render])
 
+  // On desktop the runway occupies one viewport. The page never has to
+  // skip a hidden scroll range when the pointer is outside the figures.
+  React.useEffect(() => {
+    const track = trackRef.current
+    const stage = stageRef.current
+    if (!wheelMode || !track || !stage) return
+    destination.current = Math.min(count - 1, Math.round(pos.current.v))
+    let last = -Infinity
+    let direction = 0
+    let distance = 0
+    let lastStep = -Infinity
+    const browse = (event: WheelEvent) => {
+      if (event.ctrlKey || event.defaultPrevented || !event.cancelable ||
+          !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) || lenis?.isStopped) return
+      const rect = stage.getBoundingClientRect()
+      const x = (event.clientX - rect.left) / rect.width
+      const y = (event.clientY - rect.top) / rect.height
+      const now = performance.now()
+      const continuing = now - last < 170
+      // A small margin keeps a trackpad gesture engaged across figure changes.
+      const margin = continuing ? .055 : 0
+      if (x < .33 - margin || x > .92 + margin || y < .09 - margin || y > .9) return
+      const offset = track.getBoundingClientRect().top - (innerHeight - rect.height)
+      const sign = Math.sign(event.deltaY)
+      if (Math.abs(offset) > rect.height * .19 || (offset * sign < -80 && !continuing)) return
+      if (!continuing || sign !== direction) {
+        distance = 0
+        lastStep = -Infinity
+      }
+      const delta = Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.height : 1)
+      // Sustained wheel input can advance again after the figure settles.
+      // Ignore the tiny decaying deltas at the end of a trackpad swipe.
+      const stepped = now - lastStep < 430 || (continuing && delta < 4 && lastStep !== -Infinity)
+      const next = destination.current + sign
+      // Let a fresh gesture leave the first or final look. Absorb only
+      // the tail of the gesture which brought that look into view.
+      if (!stepped && (next < 0 || next >= count)) return
+      event.preventDefault()
+      event.stopPropagation()
+      last = now
+      direction = sign
+      if (stepped) return
+      distance += delta
+      if (distance < 18) return
+      distance = 0
+      lastStep = now
+      const top = window.scrollY + offset
+      if (lenis) lenis.scrollTo(top, { immediate: reduced, duration: .28 })
+      else window.scrollTo({top, behavior: reduced ? "instant" : "smooth"})
+      destination.current = next
+    }
+    track.addEventListener("wheel", browse, {passive: false, capture: true})
+    return () => track.removeEventListener("wheel", browse, true)
+  }, [wheelMode, lenis, count, reduced])
+
   // The page scroll walks the queue; letting go settles on the nearest look.
   const steps = spans(count, loop)
   React.useEffect(() => {
     const track = trackRef.current
     if (!track || count < 2) return
+    const tick = (_t: number, dt: number) => {
+      const target = destination.current
+      const p = pos.current.v
+      if (p === target) return
+      const next = reduced ? target : p + (target - p) * (1 - Math.exp(-dt / 160))
+      pos.current.v = Math.abs(target - next) < 1e-4 ? target : next
+      render()
+    }
+    gsap.ticker.add(tick)
+    if (wheelMode) {
+      ScrollTrigger.refresh()
+      return () => { gsap.ticker.remove(tick) }
+    }
     let laps = 0
-    let target = 0
     const trigger = ScrollTrigger.create({
       trigger: track,
       start: () => "top " + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header")) || 64) + "px",
@@ -457,7 +533,7 @@ export default function RunwayLookbook({
           self.scroll(self.start + 1)
           return
         }
-        target = positionAt(self.progress, laps, steps)
+        destination.current = positionAt(self.progress, laps, steps)
       },
     })
     // At the very top there is no scroll left to fire onUpdate, so a wheel up wraps.
@@ -480,16 +556,8 @@ export default function RunwayLookbook({
       if(lenis)lenis.scrollTo(destination,{immediate:true,force:true});else window.scrollTo({top:destination,behavior:'instant'})
     }
     track.addEventListener('wheel',leaveOnGround,{passive:false,capture:true})
-    target = positionAt(trigger.progress, 0, steps)
-    pos.current.v = target
-    const tick = (_t: number, dt: number) => {
-      const p = pos.current.v
-      const next = reduced ? target : p + (target - p) * (1 - Math.exp(-dt / 160))
-      if (Math.abs(next - p) < 1e-4 && next === target) return
-      pos.current.v = Math.abs(target - next) < 1e-4 ? target : next
-      render()
-    }
-    gsap.ticker.add(tick)
+    destination.current = positionAt(trigger.progress, 0, steps)
+    pos.current.v = destination.current
     st.current = trigger
     render()
     return () => {
@@ -499,10 +567,11 @@ export default function RunwayLookbook({
       trigger.kill()
       st.current = null
     }
-  }, [count, steps, loop, reduced, render, lenis])
+  }, [count, steps, loop, reduced, render, lenis, wheelMode])
 
   /** Scroll so look `i` stands at the front. */
   const bringForward = (i: number) => {
+    if (wheelMode) { destination.current = i; return }
     const s = st.current
     if (!s || !steps) return
     let k = i
@@ -512,6 +581,10 @@ export default function RunwayLookbook({
   }
 
   function stepLook(direction: -1 | 1) {
+    if (wheelMode) {
+      destination.current = Math.max(0, Math.min(count - 1, destination.current + direction))
+      return
+    }
     const trigger = st.current
     if (!trigger || !steps) return
     // Read the actual scroll stop, since the animated figure can lag a rapid tap.
@@ -534,7 +607,7 @@ export default function RunwayLookbook({
       ref={trackRef}
       className={"rwl-track " + className}
       data-narrow={narrow ? "" : undefined}
-      style={{ height: "calc(" + height + " * " + (1 + steps * scrollPerLook) + ")" }}
+      style={{ height: wheelMode ? height : "calc(" + height + " * " + (1 + steps * scrollPerLook) + ")" }}
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
