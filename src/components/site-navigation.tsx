@@ -1,10 +1,10 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useEffectEvent,useRef,useState} from 'react';
 import {Search,ShoppingBag,Heart,Menu,X,ChevronRight,ChevronDown,ArrowRight,ArrowUpRight,Ruler} from 'lucide-react';
 import BrandMark from './brand-mark';
 import NavigationCraft from './navigation-craft';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
 import {products} from '../shop';
-type Props={bagCount:number;savedCount:number;catalog:(category?:string)=>void;select:(index:number)=>void;go:(id:string)=>void;search:(query:string)=>void;open:(view:'bag'|'wishlist'|'contact')=>void;onMobileChange:(open:boolean)=>void;};
+type Props={luxury:boolean;bagCount:number;savedCount:number;catalog:(category?:string)=>void;select:(index:number)=>void;go:(id:string)=>void;search:(query:string)=>void;open:(view:'bag'|'wishlist'|'contact')=>void;onMobileChange:(open:boolean)=>void;};
 const categories=['Collection','Suits','Shawls','Jackets'];
 export default function SiteNavigation(p:Props){
  const [hidden,setHidden]=useState(false),reduced=useReducedMotion();
@@ -19,17 +19,18 @@ export default function SiteNavigation(p:Props){
  useEffect(()=>{if(panel==='Search')input.current?.focus()},[panel]);
  useEffect(()=>{p.onMobileChange(mobile);if(mobile){drawer.current?.showModal()}else drawer.current?.close();return()=>p.onMobileChange(false)},[mobile,p.onMobileChange]);
  useEffect(()=>{const ids=['home','runway','shawls','kashmir','craftsmanship'];const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible[0])setSection(visible[0].target.id)},{rootMargin:'-15% 0px -45% 0px',threshold:[0,.2,.5]});ids.forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el)});return()=>observer.disconnect()},[]);
+ const returnFromEdit=useEffectEvent(()=>{if(p.luxury)p.go('home')});
  // Observe gestures without taking over vertical scrolling or image swipes.
  useEffect(()=>{
-   if(mobile)return;
    let start:Touch|null=null;
    const reset=()=>{start=null};
    const begin=(e:TouchEvent)=>{
      reset();
      if(e.touches.length!==1 || !matchMedia('(max-width: 760px)').matches ||
        window.visualViewport && window.visualViewport.scale>1 ||
-       document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]') ||
-       (e.target as Element).closest('input,textarea,select,video,.shawl-rail,.rwl-hit,[role="slider"],[data-lenis-prevent]'))return;
+       (e.target as Element).closest('input,textarea,select,video,.shawl-rail,.rwl-hit,[role="slider"]'))return;
+     if(!mobile && (document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]') ||
+       (e.target as Element).closest('[data-lenis-prevent]')))return;
      start=e.touches[0];
    };
    const finish=(e:TouchEvent)=>{
@@ -38,7 +39,11 @@ export default function SiteNavigation(p:Props){
      const last=e.changedTouches[0];
      if(!first || !last || first.identifier!==last.identifier)return;
      const dx=first.clientX-last.clientX;
-     if(dx>Math.max(64,innerWidth*.18) && dx>Math.abs(first.clientY-last.clientY)*2.5){
+     if(Math.abs(dx)<=Math.max(64,innerWidth*.18) || Math.abs(dx)<=Math.abs(first.clientY-last.clientY)*2.5)return;
+     if(dx<0){
+       if(mobile)setMobile(false);
+       else returnFromEdit();
+     }else if(!mobile){
        setPanel(null);
        setMobile(true);
      }

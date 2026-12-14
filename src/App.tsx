@@ -26,8 +26,13 @@ export default function App(){
  useEffect(()=>{const previous=history.scrollRestoration;history.scrollRestoration='manual';return()=>{history.scrollRestoration=previous}},[]);
  useEffect(()=>{if(luxury)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))},[luxury]);
  useEffect(()=>{const sync=()=>{const params=new URLSearchParams(location.search);setLuxury(params.get('collection')==='luxury');const id=params.get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSelected(index);setView('product')}else setView(null)};window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
- const navigateLuxury=()=>{history.pushState({},'', '?collection=luxury');setLuxury(true);setView(null);requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))};
- const leaveLuxury=(id='home')=>{history.pushState({},'',location.pathname);setLuxury(false);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}))};
+ // Mobile swipes switch views in place so Forward cannot reopen the edit.
+ const setCollectionUrl=(url:string)=>{
+   if(matchMedia('(max-width: 760px)').matches) history.replaceState(history.state,'',url);
+   else history.pushState({},'',url);
+ };
+ const navigateLuxury=()=>{setCollectionUrl('?collection=luxury');setLuxury(true);setView(null);requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))};
+ const leaveLuxury=(id='home')=>{setCollectionUrl(location.pathname);setLuxury(false);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}))};
  const [journalOpen,setJournalOpen]=useState(false),[mobileNavOpen,setMobileNavOpen]=useState(false),[searchSeed,setSearchSeed]=useState('');
  const [view,setView]=useState<ShopView>(null),[selected,setSelected]=useState(0),[category,setCategory]=useState('All pieces'),[activeLook,setActiveLook]=useState(0),[toast,setToast]=useState('');
  const [cart,setCart]=useStored<CartItem[]>('kk-cart-v2',[],safeCart);
@@ -44,7 +49,7 @@ export default function App(){
  const toggleWish=(id:string)=>{const exists=wishlist.includes(id);if(!exists){const article=products.find(p=>p.id===id);if(article)commerceFeedback('wish',article)}setWishlist(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);notify(exists?'Removed from saved pieces':'Saved to your collection')};
  return <SmoothScroll locked={view!==null||journalOpen||mobileNavOpen}>
   <a className="skip-link" href="#main">Skip to content</a>
-  <SiteNavigation bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} onMobileChange={setMobileNavOpen} search={query=>{setSearchSeed(query);setCategory('All pieces');setView('search')}}/>
+  <SiteNavigation luxury={luxury} bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} onMobileChange={setMobileNavOpen} search={query=>{setSearchSeed(query);setCategory('All pieces');setView('search')}}/>
   {luxury?<LuxuryPage back={()=>leaveLuxury()} contact={()=>open('contact')}/>:<main id="main">
    <HeroSlideshow go={go}/>
    <ScrollTextSection text="The Kashmir collection"/>
