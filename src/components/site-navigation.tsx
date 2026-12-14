@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {Search,ShoppingBag,Heart,Menu,X,ChevronDown,ArrowRight,ArrowUpRight,Ruler} from 'lucide-react';
+import {Search,ShoppingBag,Heart,Menu,X,ChevronRight,ChevronDown,ArrowRight,ArrowUpRight,Ruler} from 'lucide-react';
 import BrandMark from './brand-mark';
 import NavigationCraft from './navigation-craft';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
@@ -19,12 +19,72 @@ export default function SiteNavigation(p:Props){
  useEffect(()=>{if(panel==='Search')input.current?.focus()},[panel]);
  useEffect(()=>{p.onMobileChange(mobile);if(mobile){drawer.current?.showModal()}else drawer.current?.close();return()=>p.onMobileChange(false)},[mobile,p.onMobileChange]);
  useEffect(()=>{const ids=['home','runway','shawls','kashmir','craftsmanship'];const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible[0])setSection(visible[0].target.id)},{rootMargin:'-15% 0px -45% 0px',threshold:[0,.2,.5]});ids.forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el)});return()=>observer.disconnect()},[]);
+ // Observe gestures without taking over vertical scrolling or image swipes.
+ useEffect(()=>{
+   if(mobile)return;
+   let start:Touch|null=null;
+   const reset=()=>{start=null};
+   const begin=(e:TouchEvent)=>{
+     reset();
+     if(e.touches.length!==1 || !matchMedia('(max-width: 760px)').matches ||
+       window.visualViewport && window.visualViewport.scale>1 ||
+       document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]') ||
+       (e.target as Element).closest('input,textarea,select,video,.shawl-rail,.rwl-hit,[role="slider"],[data-lenis-prevent]'))return;
+     start=e.touches[0];
+   };
+   const finish=(e:TouchEvent)=>{
+     const first=start;
+     reset();
+     const last=e.changedTouches[0];
+     if(!first || !last || first.identifier!==last.identifier)return;
+     const dx=first.clientX-last.clientX;
+     if(dx>Math.max(64,innerWidth*.18) && dx>Math.abs(first.clientY-last.clientY)*2.5){
+       setPanel(null);
+       setMobile(true);
+     }
+   };
+   document.addEventListener('touchstart',begin,{passive:true});
+   document.addEventListener('touchend',finish,{passive:true});
+   document.addEventListener('touchcancel',reset);
+   return ()=>{
+     document.removeEventListener('touchstart',begin);
+     document.removeEventListener('touchend',finish);
+     document.removeEventListener('touchcancel',reset);
+   };
+ },[mobile]);
  const matches=products.filter(item=>`${item.name} ${item.color} ${item.id}`.toLowerCase().includes(query.trim().toLowerCase()));
- const searchForm=<form className="heritage-nav-search" onSubmit={e=>{e.preventDefault();act(()=>p.search(query.trim()))}}><Search size={18}/><input ref={mobile?undefined:input} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Try ivory, floral, or an article number" aria-label="Search products"/><button type="submit" aria-label="Show search results"><ArrowRight size={18}/></button></form>;
+ const searchForm=<form className="heritage-nav-search" onSubmit={e=>{e.preventDefault();act(()=>p.search(query.trim()))}}><Search size={18}/><input ref={mobile?undefined:input} value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search products" placeholder={mobile?'Search by name or colour':'Try ivory, floral, or an article number'}/><button type="submit" aria-label="Show search results"><ArrowRight size={18}/></button></form>;
  const card=(index:number)=>{const item=products[index];return <button className="nav-product" key={item.id} onClick={()=>act(()=>p.select(index))}><span className="nav-product-photo"><img src={item.image} alt={item.name} width="180" height="220"/></span><span>{item.name}<ArrowUpRight size={13}/></span><small>{item.color} · View piece</small></button>};
  return <><header ref={root} className={'heritage-nav '+(panel?'has-panel':'')+(hidden&&!panel&&!mobile?' nav-hidden':'')} onPointerLeave={()=>{cancelHover();timer.current=setTimeout(()=>setPanel(null),280)}} onPointerEnter={cancelHover} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setPanel(null)}}>
   <div className="heritage-nav-bar"><button className="heritage-mobile-trigger" onClick={()=>setMobile(true)} aria-label="Open navigation" aria-expanded={mobile}><Menu size={21}/><span>Menu</span></button><a className="heritage-nav-brand" href="#home" aria-label="Kashmir Handicrafts home" onClick={event=>{event.preventDefault();act(()=>p.go('home'))}}><BrandMark/></a><nav className="heritage-nav-links" aria-label="Main navigation">{categories.map(name=><button key={name} aria-expanded={panel===name} aria-controls="heritage-navigation-panel" className={panel===name?'is-open':''} onPointerEnter={e=>{if(e.pointerType!=='mouse')return;cancelHover();timer.current=setTimeout(()=>setPanel(name),150)}} onClick={e=>{cancelHover();trigger.current=e.currentTarget;setPanel(panel===name?null:name)}} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();trigger.current=e.currentTarget;setPanel(name);requestAnimationFrame(()=>root.current?.querySelector<HTMLButtonElement>('.heritage-nav-panel button')?.focus())}}}>{name}<ChevronDown size={12}/></button>)}<button className="nav-luxury-link" onPointerEnter={()=>{cancelHover();setPanel(null)}} onClick={()=>act(()=>p.go('luxury'))}>Luxury <span>✧</span></button><span className="nav-link-rule"/>{[['Our Kashmir','kashmir'],['Craftsmanship','craftsmanship']].map(([label,id])=><button key={id} aria-current={section===id?'location':undefined} onPointerEnter={()=>{cancelHover();setPanel(null)}} onClick={()=>act(()=>p.go(id))}>{label}</button>)}</nav><div className="heritage-nav-utilities"><button className={panel==='Search'?'is-open':''} aria-label="Search products" aria-expanded={panel==='Search'} onClick={e=>{trigger.current=e.currentTarget;cancelHover();setPanel(panel==='Search'?null:'Search')}}><Search size={19}/><span className="nav-search-word">Find a piece</span></button><button className="heritage-save" aria-label={`Saved pieces, ${p.savedCount}`} onClick={()=>act(()=>p.open('wishlist'))}><Heart size={19}/>{p.savedCount>0&&<i/>}</button><button className="heritage-bag" aria-label={`Shopping bag, ${p.bagCount} pieces`} onClick={()=>act(()=>p.open('bag'))}><ShoppingBag size={18}/><span className="bag-word">Bag</span><b>{p.bagCount}</b></button></div></div>
   <AnimatePresence initial={false} mode="wait">{panel&&<motion.div key={panel} initial={{opacity:0,y:-5}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-3}} transition={{duration:reduced?0:.18}} className="heritage-nav-panel" id="heritage-navigation-panel">{panel!=='Search'&&<NavigationCraft section={panel}/>}<button className="nav-panel-close" onClick={()=>{setPanel(null);trigger.current?.focus()}} aria-label="Close navigation panel"><X size={18}/></button>{panel==='Search'?<div className="nav-search-content"><span className="nav-small-label">Find something to make your own</span>{searchForm}<div className="nav-search-suggestions">{(query?matches:products.slice(0,3)).slice(0,3).map(item=><button key={item.id} onClick={()=>act(()=>p.select(products.indexOf(item)))}><img src={item.image} alt=""/><span>{item.name}<small>{item.id} · {item.color}</small></span><ArrowUpRight size={15}/></button>)}{query&&!matches.length&&<p>No pieces match “{query}”. Try a colour or browse the collection.</p>}</div></div>:<><div className="nav-panel-intro"><span className="nav-small-label">Kashmir Handicrafts · Pahalgam</span><div className="nav-title-row"><h2>{panel==='Collection'?'Find your piece.':panel==='Shawls'?'A study in texture.':panel==='Jackets'?'The embroidered layer.':'Florals, beautifully worn.'}</h2></div><button className="nav-primary-action" onClick={()=>browse(panel)}>Explore {panel.toLowerCase()}<ArrowRight size={15}/></button></div><div className="nav-browse-links"><span className="nav-small-label">Browse the collection</span>{(panel==='Collection'?['All pieces','Suits & co-ords','Shawls & wraps','Embroidered jackets']:panel==='Shawls'?['Explore the shawl rail','Ivory botanical wrap','Midnight floral wrap','Crimson botanical wrap']:panel==='Jackets'?['All embroidered jackets','Saffron vine jacket']:['All suits & co-ords','Ivory & crimson suit','Rose garden suit','Midnight floral suit']).map((label,i)=><button key={label} onClick={()=>{if(panel==='Collection')act(()=>i===2?p.go('shawls'):p.catalog(i===1?'Suits':i===3?'Jackets':'All pieces'));else if(panel==='Shawls')act(()=>p.go('shawls'));else if(i===0)browse(panel);else act(()=>p.select(panel==='Jackets'?5:i===1?0:i===2?1:4))}}>{label}<ArrowUpRight size={14}/></button>)}<div className="nav-colour-links"><span>Find a colour</span>{['Ivory','Rose','Navy'].map(colour=><button key={colour} onClick={()=>act(()=>p.search(colour))}><i style={{background:colour==='Ivory'?'#dfd5ba':colour==='Rose'?'#bc7c88':'#26394b'}}/>{colour}</button>)}</div></div><div className="nav-featured-pieces">{panel==='Shawls'?<button className="nav-rail-feature" onClick={()=>act(()=>p.go('shawls'))}><img src="/images/shawl-ivory.webp" alt="Ivory botanical wrap on the interactive textile rail"/><span>Explore the textile rail <ArrowRight size={15}/></span></button>: (panel==='Jackets'?[5]:panel==='Suits'?[0,1]:[4,5]).map(card)}</div><div className="nav-panel-foot"><span>Details worth a closer look.</span><button onClick={()=>act(()=>p.open('contact'))}>Need a hand choosing?<ArrowUpRight size={13}/></button></div></>}</motion.div>}</AnimatePresence>
  </header>{panel&&<button className="heritage-nav-scrim" tabIndex={-1} aria-label="Close navigation" onClick={()=>setPanel(null)}/>}
- <dialog ref={drawer} className="heritage-mobile-dialog" data-lenis-prevent aria-labelledby="mobile-nav-title" onCancel={e=>{e.preventDefault();setMobile(false)}} onClose={()=>setMobile(false)}><div className="mobile-nav-top"><span id="mobile-nav-title">Your Kashmir collection</span><button autoFocus onClick={()=>setMobile(false)} aria-label="Close navigation"><X size={22}/></button></div>{searchForm}<div className="mobile-nav-categories">{categories.map((name,index)=><button key={name} onClick={()=>browse(name)}><span><small>0{index+1}</small>{name==='Collection'?'Shop all pieces':name}</span><ArrowUpRight size={18}/></button>)}</div><div className="mobile-nav-photo-row">{card(0)}{card(5)}</div><div className="mobile-nav-story-links"><button className="mobile-luxury-link" onClick={()=>act(()=>p.go('luxury'))}>The Luxury Edit<ArrowUpRight size={15}/></button><button onClick={()=>act(()=>p.go('kashmir'))}>Our Kashmir<ArrowRight size={15}/></button><button onClick={()=>act(()=>p.go('craftsmanship'))}>Craftsmanship<ArrowRight size={15}/></button><button onClick={()=>act(()=>p.open('contact'))}>Contact & help<ArrowRight size={15}/></button><button onClick={()=>act(()=>p.open('wishlist'))}>Saved pieces ({p.savedCount})<Heart size={15}/></button></div><span className="mobile-nav-place">Kashmir Handicrafts · Pahalgam</span></dialog></>;
+ <dialog ref={drawer} className="heritage-mobile-dialog shop-menu" data-lenis-prevent aria-labelledby="mobile-nav-title"
+   onClick={e=>{if(e.target===drawer.current && e.clientX<e.currentTarget.getBoundingClientRect().left)close()}}
+   onCancel={e=>{e.preventDefault();close()}} onClose={()=>setMobile(false)}>
+   <div className="menu-heading">
+     <span id="mobile-nav-title">Kashmir Handicrafts</span>
+     <button autoFocus onClick={close} aria-label="Close navigation"><X size={21}/></button>
+   </div>
+   {searchForm}
+   <div className="menu-shortcuts">
+     <button onClick={()=>act(()=>p.open('wishlist'))}><Heart size={18}/>Saved <span>{p.savedCount}</span></button>
+     <button onClick={()=>act(()=>p.open('bag'))}><ShoppingBag size={18}/>Bag <span>{p.bagCount}</span></button>
+   </div>
+   <nav className="menu-shop" aria-label="Shop by category">
+     {categories.map(name=><button key={name} onClick={()=>act(()=>p.catalog(name==='Collection'?'All pieces':name))}>
+       <img src={'/images/nav-craft-'+name.toLowerCase()+'.webp'} width="46" height="46" alt=""/>
+       {name==='Collection'?'Shop all pieces':name}<ChevronRight size={17}/>
+     </button>)}
+     <button className="menu-edit" onClick={()=>act(()=>p.go('luxury'))}>The Luxury Edit<ArrowUpRight size={18}/></button>
+   </nav>
+   <nav className="menu-links" aria-label="Explore Kashmir">
+     <button onClick={()=>act(()=>p.go('home'))}>Home</button>
+     <button onClick={()=>act(()=>p.go('runway'))}>Florals in motion</button>
+     <button onClick={()=>act(()=>p.go('shawls'))}>Shawl rail</button>
+     <button onClick={()=>act(()=>p.go('kashmir'))}>Our Kashmir</button>
+     <button onClick={()=>act(()=>p.go('craftsmanship'))}>Craftsmanship</button>
+     <button onClick={()=>act(()=>p.open('contact'))}>Contact & help</button>
+   </nav>
+ </dialog></>;
 }
