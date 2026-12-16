@@ -1,8 +1,6 @@
 import {useEffect,useRef,useState,type ImgHTMLAttributes} from 'react';
 const empty='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/%3E';
-export function productThumbnail(src:string){
- return /^\/images\/(?:bags\/|cotton-suits\/|model-5(?:-|\.)|shawl-(?:ivory|navy|red)(?:-|\.))/.test(src)?src.replace('/images/','/images/thumbs/'):null;
-}
+import {productThumbnail} from '../lib/image-variants.mjs';
 export default function ProductImage({src,loading='lazy',className='',onLoad,onError,sizes,...props}:ImgHTMLAttributes<HTMLImageElement>){
  const ref=useRef<HTMLImageElement>(null);
  const [ready,setReady]=useState<string|null>(null),[failed,setFailed]=useState(false),[thumbnailFailed,setThumbnailFailed]=useState(false);

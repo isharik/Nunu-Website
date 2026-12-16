@@ -1,5 +1,9 @@
 Product image delivery
 
-Catalog cards use 480px WebP thumbnails via srcset. Product galleries retain full-resolution source files. Bag images are precomputed transparent cutouts, so visitors do not perform canvas background removal. All bag and cotton source images remain below 200 KB.
+Every npm run build (including Vercel deployment) and npm run dev automatically runs image preparation first. Add local product images under public/images in any category or subfolder and use the shared ProductImage component for catalog cards. No separate optimization command or category-specific code change is needed.
 
-After adding or replacing product WebPs, run npm run prepare:images and commit the generated public/images/thumbs files. The production build verifies thumbnail references and size limits. New bags should be prepared as transparent cutouts before adding them to the catalog.
+WebP, JPEG, PNG and AVIF sources receive 480px WebP catalog variants below 99 KB. The browser and build use the same URL mapping. Originals are retained for detailed galleries, small sources are never enlarged, camera orientation is corrected, and existing transparency is preserved. New bags still require correctly prepared transparent source images; optimization cannot infer missing product detail or remove photographic backgrounds.
+
+The build checks that every supported local image has a generated thumbnail and validates the size limits before deployment. If an image cannot fit the thumbnail budget within the quality range, the build reports the source filename instead of silently reducing its quality further. Use appropriately prepared high-resolution originals for galleries.
+
+npm run prepare:images is also available for explicitly refreshing previews. Generated variants are included automatically in the deployment even when they have not been separately committed.

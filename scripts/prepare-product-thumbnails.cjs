@@ -1,12 +1,39 @@
-const fs=require('fs'),path=require('path'),sharp=require('sharp');
-(async()=>{
- const report=[];
- const files=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)]);
- const sources=files('public/images').filter(f=>!f.includes(path.sep+'thumbs'+path.sep)&&/\.webp$/.test(f)&&(/[/\\](bags|cotton-suits)[/\\]/.test(f)||/[/\\](model-5(?:-|\.)|shawl-(ivory|navy|red)(?:-|\.))/.test(f)));
- for(const file of sources){
-  const target=path.join('public/images/thumbs',path.relative('public/images',file));fs.mkdirSync(path.dirname(target),{recursive:true});
-  let quality=84,buffer;do{buffer=await sharp(file).resize({width:480,withoutEnlargement:true}).webp({quality,alphaQuality:95,effort:5}).toBuffer();quality-=4}while(buffer.length>99000&&quality>=52);
-  fs.writeFileSync(target,buffer);report.push({file:target.replaceAll('\\','/'),bytes:buffer.length});
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const sharp = require('sharp');
+
+async function prepareProductThumbnails(root = process.cwd()) {
+ const {productThumbnail} = await import('../src/lib/image-variants.mjs');
+ const images = path.join(root, 'public/images');
+ const report = [];
+ async function files(dir) {
+  return (await Promise.all((await fs.readdir(dir, {withFileTypes:true})).map(entry => {
+   if (entry.name === 'thumbs' && dir === images) return [];
+   const file = path.join(dir, entry.name);
+   return entry.isDirectory() ? files(file) : [file];
+  }))).flat();
  }
- fs.writeFileSync('docs/product-thumbnails.json',JSON.stringify(report,null,2));console.log(report.length+' thumbnails; largest '+Math.max(...report.map(x=>x.bytes))+' bytes');
-})().catch(e=>{console.error(e);process.exitCode=1});
+ for (const file of (await files(images)).sort()) {
+  const source = '/images/' + path.relative(images, file).split(path.sep).join('/');
+  const thumbnail = productThumbnail(source);
+  if (!thumbnail) continue;
+  const target = path.join(root, 'public', thumbnail);
+  await fs.mkdir(path.dirname(target), {recursive:true});
+  let buffer;
+  for (let quality = 84; quality >= 52; quality -= 4) {
+   buffer = await sharp(file).rotate().resize({width:480, withoutEnlargement:true})
+    .webp({quality, alphaQuality:95, effort:5}).toBuffer();
+   if (buffer.length <= 99000) break;
+  }
+  if (buffer.length > 99000) throw new Error('Thumbnail exceeds 99 KB after optimization: ' + source);
+  await fs.writeFile(target, buffer);
+  report.push({file:'public' + thumbnail, bytes:buffer.length});
+ }
+ await fs.mkdir(path.join(root, 'docs'), {recursive:true});
+ await fs.writeFile(path.join(root, 'docs/product-thumbnails.json'), JSON.stringify(report, null, 2));
+ console.log(report.length + ' thumbnails; largest ' + Math.max(0, ...report.map(x => x.bytes)) + ' bytes');
+ return report;
+}
+
+module.exports = {prepareProductThumbnails};
+if (require.main === module) prepareProductThumbnails().catch(error => {console.error(error);process.exitCode=1;});

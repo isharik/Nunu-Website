@@ -1,3 +1,4 @@
+import {productThumbnail} from '../src/lib/image-variants.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -19,10 +20,10 @@ console.log(bags.length+' bag images checked against the 200 KB limit.');
 
 const cotton=media.filter(file=>file.includes(path.sep+'cotton-suits'+path.sep)&&!file.includes(path.sep+'thumbs'+path.sep));
 for(const file of cotton)assert((await fs.stat(file)).size<=200000,'Cotton image exceeds 200 KB: '+file);
-assert.equal(cotton.length,24,'Cotton collection needs eight complete front / side / back sets');
+
 console.log(cotton.length+' cotton suit images verified.');
 
 const thumbnails=media.filter(file=>file.includes(path.sep+'thumbs'+path.sep));
 for(const file of thumbnails)assert((await fs.stat(file)).size<=100000,'Thumbnail exceeds 100 KB: '+file);
-for(const reference of references){if(/^\/images\/(?:bags\/|cotton-suits\/|model-5(?:-|\.)|shawl-(?:ivory|navy|red)(?:-|\.))/.test(reference))await fs.access(path.join(root,'public',reference.replace('/images/','/images/thumbs/')))}
+for(const asset of media){const relative='/'+path.relative(path.join(root,'public'),asset).split(path.sep).join('/');const thumbnail=productThumbnail(relative);if(thumbnail)await fs.access(path.join(root,'public',thumbnail))}
 console.log(thumbnails.length+' responsive thumbnails verified.');

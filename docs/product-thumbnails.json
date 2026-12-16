@@ -128,6 +128,34 @@
     "bytes": 35200
   },
   {
+    "file": "public/images/thumbs/campaign.webp",
+    "bytes": 62044
+  },
+  {
+    "file": "public/images/thumbs/chinar-home.webp",
+    "bytes": 19662
+  },
+  {
+    "file": "public/images/thumbs/chinar-mobile.webp",
+    "bytes": 59424
+  },
+  {
+    "file": "public/images/thumbs/chinar-wide.webp",
+    "bytes": 11782
+  },
+  {
+    "file": "public/images/thumbs/collection-atelier.webp",
+    "bytes": 18154
+  },
+  {
+    "file": "public/images/thumbs/collection-weave-tall.webp",
+    "bytes": 73008
+  },
+  {
+    "file": "public/images/thumbs/collection-weave.webp",
+    "bytes": 11654
+  },
+  {
     "file": "public/images/thumbs/cotton-suits/cs-001-back.webp",
     "bytes": 31866
   },
@@ -224,6 +252,102 @@
     "bytes": 30298
   },
   {
+    "file": "public/images/thumbs/home-pashmina.webp",
+    "bytes": 98190
+  },
+  {
+    "file": "public/images/thumbs/home-traditional-textiles.webp",
+    "bytes": 24724
+  },
+  {
+    "file": "public/images/thumbs/kashmir-embroidery.webp",
+    "bytes": 71300
+  },
+  {
+    "file": "public/images/thumbs/kashmir-weaver.webp",
+    "bytes": 44930
+  },
+  {
+    "file": "public/images/thumbs/model-0-back.webp",
+    "bytes": 48860
+  },
+  {
+    "file": "public/images/thumbs/model-0-hd.webp",
+    "bytes": 55376
+  },
+  {
+    "file": "public/images/thumbs/model-0-side.webp",
+    "bytes": 40046
+  },
+  {
+    "file": "public/images/thumbs/model-0.webp",
+    "bytes": 53460
+  },
+  {
+    "file": "public/images/thumbs/model-1-back.webp",
+    "bytes": 41806
+  },
+  {
+    "file": "public/images/thumbs/model-1-hd.webp",
+    "bytes": 45528
+  },
+  {
+    "file": "public/images/thumbs/model-1-side.webp",
+    "bytes": 32434
+  },
+  {
+    "file": "public/images/thumbs/model-1.webp",
+    "bytes": 43254
+  },
+  {
+    "file": "public/images/thumbs/model-2-back.webp",
+    "bytes": 51602
+  },
+  {
+    "file": "public/images/thumbs/model-2-hd.webp",
+    "bytes": 58690
+  },
+  {
+    "file": "public/images/thumbs/model-2-side.webp",
+    "bytes": 40936
+  },
+  {
+    "file": "public/images/thumbs/model-2.webp",
+    "bytes": 55962
+  },
+  {
+    "file": "public/images/thumbs/model-3-back.webp",
+    "bytes": 54684
+  },
+  {
+    "file": "public/images/thumbs/model-3-hd.webp",
+    "bytes": 59544
+  },
+  {
+    "file": "public/images/thumbs/model-3-side.webp",
+    "bytes": 37984
+  },
+  {
+    "file": "public/images/thumbs/model-3.webp",
+    "bytes": 57200
+  },
+  {
+    "file": "public/images/thumbs/model-4-back.webp",
+    "bytes": 40940
+  },
+  {
+    "file": "public/images/thumbs/model-4-hd.webp",
+    "bytes": 45074
+  },
+  {
+    "file": "public/images/thumbs/model-4-side.webp",
+    "bytes": 35084
+  },
+  {
+    "file": "public/images/thumbs/model-4.webp",
+    "bytes": 43694
+  },
+  {
     "file": "public/images/thumbs/model-5-back.webp",
     "bytes": 38762
   },
@@ -240,12 +364,68 @@
     "bytes": 40212
   },
   {
+    "file": "public/images/thumbs/nav-craft-collection.webp",
+    "bytes": 51742
+  },
+  {
+    "file": "public/images/thumbs/nav-craft-jackets.webp",
+    "bytes": 53104
+  },
+  {
+    "file": "public/images/thumbs/nav-craft-shawls.webp",
+    "bytes": 42850
+  },
+  {
+    "file": "public/images/thumbs/nav-craft-suits.webp",
+    "bytes": 44402
+  },
+  {
+    "file": "public/images/thumbs/pahalgam-archive.webp",
+    "bytes": 18510
+  },
+  {
+    "file": "public/images/thumbs/pahalgam-river.webp",
+    "bytes": 67376
+  },
+  {
+    "file": "public/images/thumbs/pahalgam-valley.webp",
+    "bytes": 30680
+  },
+  {
+    "file": "public/images/thumbs/reference-0.webp",
+    "bytes": 51334
+  },
+  {
+    "file": "public/images/thumbs/reference-1.webp",
+    "bytes": 49334
+  },
+  {
+    "file": "public/images/thumbs/reference-2.webp",
+    "bytes": 58366
+  },
+  {
+    "file": "public/images/thumbs/reference-3.webp",
+    "bytes": 62008
+  },
+  {
+    "file": "public/images/thumbs/reference-4.webp",
+    "bytes": 54646
+  },
+  {
+    "file": "public/images/thumbs/reference-5.webp",
+    "bytes": 89198
+  },
+  {
     "file": "public/images/thumbs/shawl-ivory-hd.webp",
     "bytes": 70990
   },
   {
     "file": "public/images/thumbs/shawl-ivory.webp",
     "bytes": 69006
+  },
+  {
+    "file": "public/images/thumbs/shawl-journey.webp",
+    "bytes": 27110
   },
   {
     "file": "public/images/thumbs/shawl-navy-hd.webp",
@@ -262,5 +442,13 @@
   {
     "file": "public/images/thumbs/shawl-red.webp",
     "bytes": 95248
+  },
+  {
+    "file": "public/images/thumbs/sozni-artisan.webp",
+    "bytes": 42180
+  },
+  {
+    "file": "public/images/thumbs/valley.webp",
+    "bytes": 33804
   }
 ]
