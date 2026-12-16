@@ -6,7 +6,7 @@ export const bagProducts = [
     "subcategory": "Crewel hand bags",
     "color": "Ivory",
     "price": 250,
-    "image": "/images/bags/bag-001.webp",
+    "image": "/images/bags/bag-001-cutout.webp",
     "description": "An ivory crewel handbag with a shaped cut-out handle, blue edging and multicoloured floral embroidery.",
     "detail": "Crewel embroidery · Cut-out handle"
   },
@@ -18,7 +18,7 @@ export const bagProducts = [
     "color": "Charcoal",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-002.webp",
+    "image": "/images/bags/bag-002-cutout.webp",
     "description": "A charcoal leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -30,7 +30,7 @@ export const bagProducts = [
     "color": "Tan",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-003.webp",
+    "image": "/images/bags/bag-003-cutout.webp",
     "description": "A tan leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -42,7 +42,7 @@ export const bagProducts = [
     "color": "Black",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-004.webp",
+    "image": "/images/bags/bag-004-cutout.webp",
     "description": "A black leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -54,7 +54,7 @@ export const bagProducts = [
     "color": "Black",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-005.webp",
+    "image": "/images/bags/bag-005-cutout.webp",
     "description": "A black leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -66,7 +66,7 @@ export const bagProducts = [
     "color": "Tan",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-006.webp",
+    "image": "/images/bags/bag-006-cutout.webp",
     "description": "A tan leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -78,7 +78,7 @@ export const bagProducts = [
     "color": "Ivory",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-007.webp",
+    "image": "/images/bags/bag-007-cutout.webp",
     "description": "A ivory leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -90,7 +90,7 @@ export const bagProducts = [
     "color": "Ivory",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-008.webp",
+    "image": "/images/bags/bag-008-cutout.webp",
     "description": "A ivory leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -102,7 +102,7 @@ export const bagProducts = [
     "color": "Ivory",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-009.webp",
+    "image": "/images/bags/bag-009-cutout.webp",
     "description": "A ivory leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -114,7 +114,7 @@ export const bagProducts = [
     "color": "Charcoal",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-010.webp",
+    "image": "/images/bags/bag-010-cutout.webp",
     "description": "A charcoal leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -126,7 +126,7 @@ export const bagProducts = [
     "color": "Ivory",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-011.webp",
+    "image": "/images/bags/bag-011-cutout.webp",
     "description": "A ivory leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -138,7 +138,7 @@ export const bagProducts = [
     "color": "Brown",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-012.webp",
+    "image": "/images/bags/bag-012-cutout.webp",
     "description": "A brown leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -150,7 +150,7 @@ export const bagProducts = [
     "color": "Taupe",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-013.webp",
+    "image": "/images/bags/bag-013-cutout.webp",
     "description": "A taupe leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -162,7 +162,7 @@ export const bagProducts = [
     "color": "Teal",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-014.webp",
+    "image": "/images/bags/bag-014-cutout.webp",
     "description": "A teal leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -174,7 +174,7 @@ export const bagProducts = [
     "color": "Charcoal",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-015.webp",
+    "image": "/images/bags/bag-015-cutout.webp",
     "description": "A charcoal leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -186,7 +186,7 @@ export const bagProducts = [
     "color": "Tan",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-016.webp",
+    "image": "/images/bags/bag-016-cutout.webp",
     "description": "A tan leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -198,7 +198,7 @@ export const bagProducts = [
     "color": "Tan",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-017.webp",
+    "image": "/images/bags/bag-017-cutout.webp",
     "description": "A tan leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -210,7 +210,7 @@ export const bagProducts = [
     "color": "Brown",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-018.webp",
+    "image": "/images/bags/bag-018-cutout.webp",
     "description": "A brown leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -222,7 +222,7 @@ export const bagProducts = [
     "color": "Navy",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-019.webp",
+    "image": "/images/bags/bag-019-cutout.webp",
     "description": "A navy leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -234,7 +234,7 @@ export const bagProducts = [
     "color": "Brown",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-020.webp",
+    "image": "/images/bags/bag-020-cutout.webp",
     "description": "A brown leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -246,7 +246,7 @@ export const bagProducts = [
     "color": "Brown",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-021.webp",
+    "image": "/images/bags/bag-021-cutout.webp",
     "description": "A brown leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -258,7 +258,7 @@ export const bagProducts = [
     "color": "Teal",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-022.webp",
+    "image": "/images/bags/bag-022-cutout.webp",
     "description": "A teal leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -270,7 +270,7 @@ export const bagProducts = [
     "color": "Black",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-024.webp",
+    "image": "/images/bags/bag-024-cutout.webp",
     "description": "A black leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -282,7 +282,7 @@ export const bagProducts = [
     "color": "Ivory",
     "price": 450,
     "mrp": 600,
-    "image": "/images/bags/bag-025.webp",
+    "image": "/images/bags/bag-025-cutout.webp",
     "description": "A ivory leather sling bag with Kashmiri Aari floral embroidery and a curved front flap.",
     "detail": "Leather · Aari embroidery · Sling strap"
   },
@@ -294,7 +294,7 @@ export const bagProducts = [
     "color": "Black",
     "price": 300,
     "mrp": 450,
-    "image": "/images/bags/bag-026.webp",
+    "image": "/images/bags/bag-026-cutout.webp",
     "description": "A black leather pouch with Kashmiri Aari embroidery and a rounded flap.",
     "detail": "Leather · Aari embroidery · Rounded pouch"
   },
@@ -306,7 +306,7 @@ export const bagProducts = [
     "color": "Grey",
     "price": 300,
     "mrp": 450,
-    "image": "/images/bags/bag-027.webp",
+    "image": "/images/bags/bag-027-cutout.webp",
     "description": "A grey leather pouch with Kashmiri Aari embroidery and a rounded flap.",
     "detail": "Leather · Aari embroidery · Rounded pouch"
   },
@@ -318,7 +318,7 @@ export const bagProducts = [
     "color": "Navy",
     "price": 300,
     "mrp": 450,
-    "image": "/images/bags/bag-028.webp",
+    "image": "/images/bags/bag-028-cutout.webp",
     "description": "A navy leather pouch with Kashmiri Aari embroidery and a rounded flap.",
     "detail": "Leather · Aari embroidery · Rounded pouch"
   },
@@ -330,7 +330,7 @@ export const bagProducts = [
     "color": "Black",
     "price": 300,
     "mrp": 450,
-    "image": "/images/bags/bag-029.webp",
+    "image": "/images/bags/bag-029-cutout.webp",
     "description": "A black leather pouch with Kashmiri Aari embroidery and a rounded flap.",
     "detail": "Leather · Aari embroidery · Rounded pouch"
   },
@@ -342,7 +342,7 @@ export const bagProducts = [
     "color": "Tan",
     "price": 300,
     "mrp": 450,
-    "image": "/images/bags/bag-030.webp",
+    "image": "/images/bags/bag-030-cutout.webp",
     "description": "A tan leather pouch with Kashmiri Aari embroidery and a rounded flap.",
     "detail": "Leather · Aari embroidery · Rounded pouch"
   },
@@ -354,7 +354,7 @@ export const bagProducts = [
     "color": "Tan",
     "price": 300,
     "mrp": 450,
-    "image": "/images/bags/bag-031.webp",
+    "image": "/images/bags/bag-031-cutout.webp",
     "description": "A tan leather pouch with Kashmiri Aari embroidery and a rounded flap.",
     "detail": "Leather · Aari embroidery · Rounded pouch"
   },
@@ -366,7 +366,7 @@ export const bagProducts = [
     "color": "Charcoal",
     "price": 300,
     "mrp": 450,
-    "image": "/images/bags/bag-032.webp",
+    "image": "/images/bags/bag-032-cutout.webp",
     "description": "A charcoal leather pouch with Kashmiri Aari embroidery and a rounded flap.",
     "detail": "Leather · Aari embroidery · Rounded pouch"
   },
@@ -378,7 +378,7 @@ export const bagProducts = [
     "color": "Black",
     "price": 300,
     "mrp": 450,
-    "image": "/images/bags/bag-033.webp",
+    "image": "/images/bags/bag-033-cutout.webp",
     "description": "A black leather pouch with Kashmiri Aari embroidery and a rounded flap.",
     "detail": "Leather · Aari embroidery · Rounded pouch"
   }

@@ -1,3 +1,4 @@
+import ProductImage from '../product-image';
 "use client"
 
 import * as React from "react"
@@ -677,7 +678,7 @@ export default function RunwayLookbook({
                   }}
                   className="rwl-fig"
                 >
-                  <img src={i===index?([lk.src,lk.sideSrc||lk.src,lk.backSrc||lk.src,lk.sideSrc||lk.src][((Math.round(turn/90)%4)+4)%4]):lk.src} alt={lk.alt ?? ""} draggable={false} decoding="async"/>
+                  <ProductImage sizes="(max-width:760px) 65vw, 480px" src={i===index?([lk.src,lk.sideSrc||lk.src,lk.backSrc||lk.src,lk.sideSrc||lk.src][((Math.round(turn/90)%4)+4)%4]):lk.src} alt={lk.alt ?? ""} width="900" height="1350" loading="lazy" fetchPriority={i===index?'auto':'low'} draggable={false} decoding="async"/>
                   <i />
                   <button
                     type="button"
@@ -740,8 +741,9 @@ export default function RunwayLookbook({
                   >
                     <Heart className="rwl-heart" />
                     <div className="rwl-pic">
-                      <img
+                      <ProductImage sizes="220px"
                         src={c.src}
+                        loading="lazy"
                         alt=""
                         draggable={false}
                         decoding="async"

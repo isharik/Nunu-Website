@@ -1,226 +1,226 @@
 [
   {
-    "file": "public/images/bags/bag-001.webp",
-    "bytes": 183778,
+    "file": "public/images/bags/bag-001-cutout.webp",
+    "bytes": 171962,
     "quality": 76,
     "width": 1100,
-    "height": 1375
+    "height": 999
   },
   {
-    "file": "public/images/bags/bag-002.webp",
-    "bytes": 174350,
+    "file": "public/images/bags/bag-002-cutout.webp",
+    "bytes": 170938,
     "quality": 80,
-    "width": 1100,
-    "height": 1375
+    "width": 1031,
+    "height": 1233
   },
   {
-    "file": "public/images/bags/bag-003.webp",
-    "bytes": 186400,
+    "file": "public/images/bags/bag-003-cutout.webp",
+    "bytes": 184224,
+    "quality": 84,
+    "width": 982,
+    "height": 835
+  },
+  {
+    "file": "public/images/bags/bag-004-cutout.webp",
+    "bytes": 181622,
     "quality": 84,
     "width": 1100,
-    "height": 1375
+    "height": 753
   },
   {
-    "file": "public/images/bags/bag-004.webp",
-    "bytes": 181224,
+    "file": "public/images/bags/bag-005-cutout.webp",
+    "bytes": 170378,
+    "quality": 76,
+    "width": 1100,
+    "height": 923
+  },
+  {
+    "file": "public/images/bags/bag-006-cutout.webp",
+    "bytes": 179472,
+    "quality": 76,
+    "width": 1014,
+    "height": 898
+  },
+  {
+    "file": "public/images/bags/bag-007-cutout.webp",
+    "bytes": 192966,
+    "quality": 80,
+    "width": 1071,
+    "height": 929
+  },
+  {
+    "file": "public/images/bags/bag-008-cutout.webp",
+    "bytes": 189018,
+    "quality": 80,
+    "width": 1050,
+    "height": 889
+  },
+  {
+    "file": "public/images/bags/bag-009-cutout.webp",
+    "bytes": 184492,
+    "quality": 80,
+    "width": 1058,
+    "height": 931
+  },
+  {
+    "file": "public/images/bags/bag-010-cutout.webp",
+    "bytes": 186290,
+    "quality": 76,
+    "width": 1056,
+    "height": 859
+  },
+  {
+    "file": "public/images/bags/bag-011-cutout.webp",
+    "bytes": 188720,
+    "quality": 80,
+    "width": 1038,
+    "height": 820
+  },
+  {
+    "file": "public/images/bags/bag-012-cutout.webp",
+    "bytes": 182232,
     "quality": 84,
-    "width": 1100,
-    "height": 1375
+    "width": 953,
+    "height": 760
   },
   {
-    "file": "public/images/bags/bag-005.webp",
-    "bytes": 192688,
-    "quality": 80,
-    "width": 1100,
-    "height": 1375
-  },
-  {
-    "file": "public/images/bags/bag-006.webp",
-    "bytes": 175728,
+    "file": "public/images/bags/bag-013-cutout.webp",
+    "bytes": 170464,
     "quality": 76,
-    "width": 1100,
-    "height": 1375
+    "width": 1096,
+    "height": 924
   },
   {
-    "file": "public/images/bags/bag-007.webp",
-    "bytes": 184406,
-    "quality": 76,
-    "width": 1100,
-    "height": 1375
-  },
-  {
-    "file": "public/images/bags/bag-008.webp",
-    "bytes": 186326,
+    "file": "public/images/bags/bag-014-cutout.webp",
+    "bytes": 194274,
     "quality": 80,
     "width": 1100,
-    "height": 1375
+    "height": 987
   },
   {
-    "file": "public/images/bags/bag-009.webp",
-    "bytes": 176192,
+    "file": "public/images/bags/bag-015-cutout.webp",
+    "bytes": 193786,
     "quality": 80,
-    "width": 1100,
-    "height": 1375
+    "width": 1070,
+    "height": 854
   },
   {
-    "file": "public/images/bags/bag-010.webp",
-    "bytes": 184050,
-    "quality": 76,
-    "width": 1100,
-    "height": 1375
-  },
-  {
-    "file": "public/images/bags/bag-011.webp",
-    "bytes": 181498,
+    "file": "public/images/bags/bag-016-cutout.webp",
+    "bytes": 181156,
     "quality": 80,
-    "width": 1100,
-    "height": 1375
+    "width": 986,
+    "height": 841
   },
   {
-    "file": "public/images/bags/bag-012.webp",
-    "bytes": 190080,
-    "quality": 84,
-    "width": 1100,
-    "height": 1375
-  },
-  {
-    "file": "public/images/bags/bag-013.webp",
-    "bytes": 170266,
-    "quality": 76,
-    "width": 1100,
-    "height": 1375
-  },
-  {
-    "file": "public/images/bags/bag-014.webp",
-    "bytes": 168974,
-    "quality": 76,
-    "width": 1100,
-    "height": 1375
-  },
-  {
-    "file": "public/images/bags/bag-015.webp",
-    "bytes": 191958,
-    "quality": 80,
-    "width": 1100,
-    "height": 1375
-  },
-  {
-    "file": "public/images/bags/bag-016.webp",
-    "bytes": 183514,
-    "quality": 80,
-    "width": 1100,
-    "height": 1375
-  },
-  {
-    "file": "public/images/bags/bag-017.webp",
-    "bytes": 186574,
+    "file": "public/images/bags/bag-017-cutout.webp",
+    "bytes": 183754,
     "quality": 88,
-    "width": 1100,
-    "height": 1375
+    "width": 943,
+    "height": 866
   },
   {
-    "file": "public/images/bags/bag-018.webp",
-    "bytes": 189418,
+    "file": "public/images/bags/bag-018-cutout.webp",
+    "bytes": 183106,
     "quality": 88,
-    "width": 1100,
-    "height": 1375
+    "width": 923,
+    "height": 743
   },
   {
-    "file": "public/images/bags/bag-019.webp",
-    "bytes": 180890,
+    "file": "public/images/bags/bag-019-cutout.webp",
+    "bytes": 178136,
     "quality": 80,
-    "width": 1100,
-    "height": 1375
+    "width": 952,
+    "height": 840
   },
   {
-    "file": "public/images/bags/bag-020.webp",
-    "bytes": 168606,
-    "quality": 84,
-    "width": 1100,
-    "height": 1375
+    "file": "public/images/bags/bag-020-cutout.webp",
+    "bytes": 194610,
+    "quality": 88,
+    "width": 998,
+    "height": 789
   },
   {
-    "file": "public/images/bags/bag-021.webp",
-    "bytes": 165428,
-    "quality": 84,
-    "width": 1100,
-    "height": 1375
+    "file": "public/images/bags/bag-021-cutout.webp",
+    "bytes": 185312,
+    "quality": 88,
+    "width": 880,
+    "height": 717
   },
   {
-    "file": "public/images/bags/bag-022.webp",
-    "bytes": 181888,
+    "file": "public/images/bags/bag-022-cutout.webp",
+    "bytes": 179452,
     "quality": 80,
-    "width": 1100,
-    "height": 1375
+    "width": 1063,
+    "height": 864
   },
   {
-    "file": "public/images/bags/bag-024.webp",
-    "bytes": 182758,
+    "file": "public/images/bags/bag-024-cutout.webp",
+    "bytes": 175888,
     "quality": 80,
-    "width": 1100,
-    "height": 1375
+    "width": 989,
+    "height": 802
   },
   {
-    "file": "public/images/bags/bag-025.webp",
-    "bytes": 178188,
+    "file": "public/images/bags/bag-025-cutout.webp",
+    "bytes": 182688,
     "quality": 84,
-    "width": 1100,
-    "height": 1375
+    "width": 1015,
+    "height": 793
   },
   {
-    "file": "public/images/bags/bag-026.webp",
-    "bytes": 192828,
+    "file": "public/images/bags/bag-026-cutout.webp",
+    "bytes": 185624,
     "quality": 84,
-    "width": 1100,
-    "height": 1375
+    "width": 1051,
+    "height": 675
   },
   {
-    "file": "public/images/bags/bag-027.webp",
-    "bytes": 184796,
+    "file": "public/images/bags/bag-027-cutout.webp",
+    "bytes": 177954,
     "quality": 92,
-    "width": 1100,
-    "height": 1375
+    "width": 988,
+    "height": 645
   },
   {
-    "file": "public/images/bags/bag-028.webp",
-    "bytes": 178910,
+    "file": "public/images/bags/bag-028-cutout.webp",
+    "bytes": 175034,
     "quality": 84,
-    "width": 1100,
-    "height": 1375
+    "width": 1013,
+    "height": 697
   },
   {
-    "file": "public/images/bags/bag-029.webp",
-    "bytes": 185386,
+    "file": "public/images/bags/bag-029-cutout.webp",
+    "bytes": 178838,
     "quality": 88,
-    "width": 1100,
-    "height": 1375
+    "width": 1008,
+    "height": 703
   },
   {
-    "file": "public/images/bags/bag-030.webp",
-    "bytes": 163124,
-    "quality": 88,
-    "width": 1100,
-    "height": 1375
+    "file": "public/images/bags/bag-030-cutout.webp",
+    "bytes": 185876,
+    "quality": 92,
+    "width": 974,
+    "height": 654
   },
   {
-    "file": "public/images/bags/bag-031.webp",
-    "bytes": 162488,
-    "quality": 88,
-    "width": 1100,
-    "height": 1375
+    "file": "public/images/bags/bag-031-cutout.webp",
+    "bytes": 183702,
+    "quality": 92,
+    "width": 989,
+    "height": 592
   },
   {
-    "file": "public/images/bags/bag-032.webp",
-    "bytes": 180064,
+    "file": "public/images/bags/bag-032-cutout.webp",
+    "bytes": 171092,
     "quality": 88,
-    "width": 1100,
-    "height": 1375
+    "width": 971,
+    "height": 644
   },
   {
-    "file": "public/images/bags/bag-033.webp",
-    "bytes": 177910,
+    "file": "public/images/bags/bag-033-cutout.webp",
+    "bytes": 173342,
     "quality": 88,
-    "width": 1100,
-    "height": 1375
+    "width": 998,
+    "height": 679
   }
 ]

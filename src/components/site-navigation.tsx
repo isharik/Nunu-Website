@@ -86,7 +86,7 @@ export default function SiteNavigation(p:Props){
        <img src={'/images/nav-craft-'+name.toLowerCase()+'.webp'} width="46" height="46" alt=""/>
        {name==='Collection'?'Shop all pieces':name}<ChevronRight size={17}/>
      </button>)}
-     <button onClick={()=>act(()=>p.go('bags'))}><img src="/images/bags/bag-001.webp" width="46" height="46" alt=""/>Bags<ChevronRight size={17}/></button>
+     <button onClick={()=>act(()=>p.go('bags'))}><img src="/images/bags/bag-001-cutout.webp" width="46" height="46" alt=""/>Bags<ChevronRight size={17}/></button>
      <div className="mobile-bag-subcategories">{bagCategories.map(c=><button key={c} onClick={()=>act(()=>p.catalog(c))}>{c}</button>)}</div>
      <button className="menu-edit" onClick={()=>act(()=>p.go('luxury'))}>The Luxury Edit<ArrowUpRight size={18}/></button>
    </nav>

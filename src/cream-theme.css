@@ -365,3 +365,14 @@ body{color:var(--ink);background:var(--paper)}
 .shop-card>.quick-add .quick-add-options>div>button{min-width:38px;min-height:44px;font-size:12px}
 .shop-card>.quick-add .quick-add-confirm{min-height:44px;font-size:13px}
 .shop-card>.shop-card-info{position:relative;align-items:flex-start;padding-top:12px}
+
+.progressive-product-image{transition:opacity 150ms ease}
+.progressive-product-image[data-image-ready=false]{opacity:0!important}
+.progressive-product-image[data-image-ready=true]{opacity:1}
+.gallery-main>img.angle-loading{opacity:0!important}
+@media(prefers-reduced-motion:reduce){.progressive-product-image{transition:none}}
+
+:is(.shop-card-image,.bag-tile-image):has([data-image-failed=true])::after{
+ content:"Photo unavailable";position:absolute;inset:0;display:grid;place-items:center;
+ font-size:12px;color:#777064;pointer-events:none;
+}

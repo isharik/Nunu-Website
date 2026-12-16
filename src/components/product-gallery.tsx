@@ -1,4 +1,4 @@
-import {useBagCutout} from './bag-cutout';
+import ProductImage from './product-image';
 import {useEffect,useRef,useState} from 'react';
 import {ChevronLeft,ChevronRight,Minus,Plus,RotateCcw,ImageOff} from 'lucide-react';
 type View='front'|'side'|'back';
@@ -44,19 +44,19 @@ export default function ProductGallery({name,front,side,back,previous,next}:Prop
  },[]);
  const drag=useRef<{x:number;y:number;px:number;py:number}|null>(null);
  const views:View[]=['front',...(side?['side' as const]:[]),...(back?['back' as const]:[])];const sources={front,side,back},src=sources[view]||front;
- useEffect(()=>{for(const source of [front,side,back]){if(!source)continue;const image=new Image();image.src=source;image.decode?.().catch(()=>{})}},[front,side,back]);
+ useEffect(()=>{if(loaded!==front)return;for(const source of [side,back]){if(!source)continue;const image=new Image();image.fetchPriority='low';image.src=source;image.decode?.().catch(()=>{})}},[front,side,back,loaded]);
  const choose=(v:View)=>{setView(v);setZoom(1);setPan({x:0,y:0})};
  const step=(delta:number)=>choose(views[(views.indexOf(view)+delta+views.length)%views.length]);
  const changeZoom=(value:number)=>{setZoom(Math.max(1,Math.min(3,value)));setPan({x:0,y:0})};
- const display=useBagCutout(src);
+ const display=src;
  const hd=src.replace(/(model-\d|shawl-(ivory|navy|red))\.webp$/,'$1-hd.webp');
  return <div className={'refined-gallery product-angle-gallery '+(views.length===1?'single-view ':'')+(zoom>1?'zoomed':'')} role="group" aria-label={`${name} gallery`} tabIndex={0} onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}if(e.key==='+'||e.key==='='){e.preventDefault();changeZoom(zoom+.5)}if(e.key==='-'){e.preventDefault();changeZoom(zoom-.5)}}}>
   <div ref={main} className="gallery-main" style={{cursor:zoom>1?'grab':undefined}} onDoubleClick={()=>changeZoom(zoom>1?1:2)} onPointerDown={e=>{if((e.target as HTMLElement).closest('button'))return;drag.current={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y};if(zoom>1)e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(pinching.current||!drag.current||zoom<=1)return;const r=e.currentTarget.getBoundingClientRect(),limitX=r.width*(zoom-1)/2,limitY=r.height*(zoom-1)/2;setPan({x:Math.max(-limitX,Math.min(limitX,drag.current.px+e.clientX-drag.current.x)),y:Math.max(-limitY,Math.min(limitY,drag.current.py+e.clientY-drag.current.y))})}} onPointerUp={e=>{if(!pinching.current&&drag.current&&zoom===1){const delta=e.clientX-drag.current.x;if(Math.abs(delta)>60)step(delta<0?1:-1)}drag.current=null}} onPointerCancel={()=>{drag.current=null}}>
-   {failed===src?<div className="gallery-unavailable"><ImageOff size={24}/><span>This view is unavailable.</span></div>:<img key={src} src={src.startsWith('/images/bags/')?(display||undefined):(zoom>1?hd:src)} alt={`${name}, ${view} view`} width="1024" height="1536" draggable={false} onLoad={()=>setLoaded(src)} onError={e=>{if(e.currentTarget.src.endsWith('-hd.webp')){e.currentTarget.src=src;return}setFailed(src)}} className={(display&&loaded===src)?'angle-loaded':'angle-loading'} style={{transform:`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}}/>}
+   {failed===src?<div className="gallery-unavailable"><ImageOff size={24}/><span>This view is unavailable.</span></div>:<img key={src} src={src.startsWith('/images/bags/')?(display||undefined):(zoom>1?hd:src)} alt={`${name}, ${view} view`} width="1024" height="1536" fetchPriority="high" draggable={false} onLoad={()=>setLoaded(src)} onError={e=>{if(e.currentTarget.src.endsWith('-hd.webp')){e.currentTarget.src=src;return}setFailed(src)}} className={(display&&loaded===src)?'angle-loaded':'angle-loading'} style={{transform:`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}}/>}
    {views.length>1&&<><button className="gallery-view-arrow view-previous" aria-label="Previous product view" onClick={()=>step(-1)}><ChevronLeft size={22}/></button><button className="gallery-view-arrow view-next" aria-label="Next product view" onClick={()=>step(1)}><ChevronRight size={22}/></button></>}
    <span className="gallery-gesture-hint"><span>Scroll to zoom</span><span>Pinch to zoom</span></span>
    <span className="gallery-caption">{view[0].toUpperCase()+view.slice(1)} view{zoom>1?' · Drag to explore':''}</span>
   </div>
-  <div className="angle-gallery-footer"><div className="angle-thumbnails" role="group" aria-label="Choose a product view">{views.map(v=><button key={v} aria-label={`${v[0].toUpperCase()+v.slice(1)} view`} aria-pressed={view===v} onClick={()=>choose(v)}><img src={sources[v]} alt="" width="56" height="84" loading="lazy"/><span>{v}</span></button>)}</div>{(previous||next)&&<div className="angle-product-navigation" aria-label="Browse other products"><button aria-label="Previous article" disabled={!previous} onClick={previous}><ChevronLeft size={16}/><span>Previous piece</span></button><button aria-label="Next article" disabled={!next} onClick={next}><span>Next piece</span><ChevronRight size={16}/></button></div>}</div>
+  <div className="angle-gallery-footer"><div className="angle-thumbnails" role="group" aria-label="Choose a product view">{views.map(v=><button key={v} aria-label={`${v[0].toUpperCase()+v.slice(1)} view`} aria-pressed={view===v} onClick={()=>choose(v)}><ProductImage src={sources[v]} sizes="56px" alt="" width="56" height="84" loading="lazy"/><span>{v}</span></button>)}</div>{(previous||next)&&<div className="angle-product-navigation" aria-label="Browse other products"><button aria-label="Previous article" disabled={!previous} onClick={previous}><ChevronLeft size={16}/><span>Previous piece</span></button><button aria-label="Next article" disabled={!next} onClick={next}><span>Next piece</span><ChevronRight size={16}/></button></div>}</div>
  </div>;
 }
