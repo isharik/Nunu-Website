@@ -1,3 +1,4 @@
+import ProductImage from './product-image';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import ShawlFilm from './shawl-film';
@@ -14,7 +15,7 @@ const source=(file:string)=>'https://commons.wikimedia.org/wiki/File:'+encodeURI
 function JournalTile({index,progress,onOpen}:{index:number;progress:MotionValue<number>;onOpen:()=>void}){
  const photo=photographs[index],distance=index-1.5,reduced=useReducedMotion();
  const x=useTransform(progress,[0,.5],[distance*50,0]),y=useTransform(progress,[0,.5],[Math.abs(distance)*50,0]),scale=useTransform(progress,[0,.5],[.9,1]);
- return <motion.button className={'journal-tile journal-tile-'+index} style={reduced?undefined:{x,y,scale}} onClick={onOpen} aria-label={'Read the story: '+photo.title}><img src={'/images/'+photo.image+'.webp'} alt={photo.place} loading="lazy" data-source="licensed-wikimedia"/><span className="journal-tile-number">0{index+1}</span><span className="journal-tile-open"><ArrowUpRight size={17}/></span><span className="journal-tile-copy"><small>{photo.place}</small><strong>{photo.title}</strong></span></motion.button>;
+ return <motion.button className={'journal-tile journal-tile-'+index} style={reduced?undefined:{x,y,scale}} onClick={onOpen} aria-label={'Read the story: '+photo.title}><ProductImage sizes="(max-width:760px) 80vw, 600px" src={'/images/'+photo.image+'.webp'} alt={photo.place} loading="lazy" data-source="licensed-wikimedia"/><span className="journal-tile-number">0{index+1}</span><span className="journal-tile-open"><ArrowUpRight size={17}/></span><span className="journal-tile-copy"><small>{photo.place}</small><strong>{photo.title}</strong></span></motion.button>;
 }
 export function KashmirJournal({onModalChange}:{onModalChange:(open:boolean)=>void}){
  const ref=useRef<HTMLElement>(null),{scrollYProgress}=useScroll({target:ref,offset:['start end','start start']}),[selected,setSelected]=useState<number|null>(null);
@@ -28,7 +29,7 @@ export function KashmirJournal({onModalChange}:{onModalChange:(open:boolean)=>vo
 
 export function Craftsmanship(){
  return <section id="craftsmanship" className="craftsmanship craft-photo-edition" aria-labelledby="craft-title">
-  <div className="craft-maker-photo"><img src="/images/sozni-artisan.webp" alt="Close-up of a shawl maker's hands working fine embroidery into patterned cloth" loading="lazy" width="1080" height="1920" data-source="client"/><div className="craft-photo-shade"/><div className="craft-photo-heading"><span className="eyebrow">Craftsmanship / Kashmir</span><h2 id="craft-title">The work<br/>of the hand.</h2></div><div className="craft-photo-caption"><span>Sozni · Hand embroidery</span><p>A quiet conversation<br/>between needle and cloth.</p></div></div>
+  <div className="craft-maker-photo"><ProductImage sizes="(max-width:760px) 100vw, 700px" src="/images/sozni-artisan.webp" alt="Close-up of a shawl maker's hands working fine embroidery into patterned cloth" loading="lazy" width="1080" height="1920" data-source="client"/><div className="craft-photo-shade"/><div className="craft-photo-heading"><span className="eyebrow">Craftsmanship / Kashmir</span><h2 id="craft-title">The work<br/>of the hand.</h2></div><div className="craft-photo-caption"><span>Sozni · Hand embroidery</span><p>A quiet conversation<br/>between needle and cloth.</p></div></div>
   <ShawlFilm/>
  </section>;
 }
