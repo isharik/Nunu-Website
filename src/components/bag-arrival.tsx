@@ -20,7 +20,7 @@ const cuts: Record<string, [number, number, number, string]> = {
 export default function BagArrival({article, dismiss}: {article: Product; dismiss: () => void}) {
   const display=article.image;
   const dialog = useRef<HTMLDialogElement>(null);
-  const [x,y,scale,outline] = cuts[article.id] ?? (article.id.startsWith('CS-')?[140,72,.82,'M107 77 Q140 106 170 77 L190 83 211 182 185 192 184 220 197 340 82 340 96 192 70 179 91 83Z'] as [number,number,number,string]:undefined) ?? [140,0,.59,'M0 0H280V420H0Z'];
+  const [x,y,scale,outline] = cuts[article.id] ?? (article.id.startsWith('LX-')?[140,16,.57,'M42 21 Q140 29 238 21 L238 390 Q140 384 42 390Z'] as [number,number,number,string]:undefined) ?? (article.id.startsWith('CS-')?[140,72,.82,'M107 77 Q140 106 170 77 L190 83 211 182 185 192 184 220 197 340 82 340 96 192 70 179 91 83Z'] as [number,number,number,string]:undefined) ?? [140,0,.59,'M0 0H280V420H0Z'];
   useLayoutEffect(() => {
     const node = dialog.current!;
     node.showModal();

@@ -38,16 +38,16 @@ export default function LuxuryPage({piece,show,back,close,add}:Props){
  const item=pieces.find(p=>p.id===piece);
  return <main id="main" className="lx">
   <section className="lx-cover">
-   <img src={pieces[0].image} fetchPriority="high" alt="Celadon Jama shawl with rose and teal medallions"/>
+   <img src="/images/luxury-cover.webp" fetchPriority="high" alt=""/>
    <button className="lx-back" onClick={back}><ArrowLeft size={16}/> Main collection</button>
-   <div><span className="lx-label">Kashmir Handicrafts &nbsp; / &nbsp; Pahalgam</span>
+   <div><span className="lx-label">Pahalgam &nbsp; · &nbsp; Kashmir</span>
    <h1>The Luxury <em>Edit</em></h1>
    <nav aria-label="Luxury shawls">{['Jama with Zari','Kani Border'].map((name,i)=><button key={name} onClick={()=>document.getElementById('lx-'+i)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>{name}<ArrowDown size={15}/></button>)}</nav></div>
   </section>
   {['Jama with Zari','Kani Border'].map((name,i)=><section key={name} className="lx-set" id={'lx-'+i}>
    <header><span className="lx-label">0{i+1}</span><h2>{name}</h2><span className="lx-label">Semi Pashmina</span></header>
    <div className="lx-grid">{pieces.slice(i*3,i*3+3).map(p=><button key={p.id} onClick={()=>show(p.id)} aria-label={'View '+p.name}>
-    <span className="lx-frame"><ProductImage src={p.image} sizes="(max-width: 700px) 65vw, 300px" alt={p.name} width="720" height="1080"/><ArrowUpRight/></span>
+    <span className="lx-frame" data-piece={p.id}><ProductImage src={p.image} sizes="(max-width: 700px) 48vw, 300px" alt={p.name} width="720" height="1080"/><ArrowUpRight/></span>
     <span className="lx-name">{p.color}</span><Price item={p}/>
    </button>)}</div>
   </section>)}
