@@ -1,3 +1,4 @@
+import {useBagCutout} from './bag-cutout';
 import {useLayoutEffect, useRef} from 'react';
 import BrandMark from './brand-mark';
 import type {Product} from '../shop';
@@ -18,6 +19,7 @@ const cuts: Record<string, [number, number, number, string]> = {
 };
 
 export default function BagArrival({article, dismiss}: {article: Product; dismiss: () => void}) {
+  const display=useBagCutout(article.image);
   const dialog = useRef<HTMLDialogElement>(null);
   const [x,y,scale,outline] = cuts[article.id] ?? [140,0,.59,'M0 0H280V420H0Z'];
   useLayoutEffect(() => {
@@ -47,14 +49,14 @@ export default function BagArrival({article, dismiss}: {article: Product; dismis
         <path fill="#746a5d" d="M94 278L249 260 265 270 110 299Z"/>
         <path className="bag-cord bag-back" d="M130 266 Q136 159 197 259"/>
       </g>
-      <g className="bag-hanger">
+      {article.category!=='Bags'&&<g className="bag-hanger">
         <path d="M0 0V-7C0-13 10-12 10-21C10-35-10-35-10-22" stroke="#716859" strokeWidth="1.8" fill="none"/>
         <path d="M-70 25Q-70 21-63 18L-16 0Q0-12 16 0L63 18Q70 21 70 25Q32 16 0 8Q-33 16-70 25" fill="url(#kh-wood)"/>
-      </g>
+      </g>}
       <g className="bag-piece">
         <g transform={`scale(${scale}) translate(${-x} ${-y})`}>
           <g clipPath="url(#kh-cut)">
-            <image href={article.image} width="280" height="420"/>
+            <image href={display||undefined} width="280" height="420"/>
             {article.id==='KK-001' && <image href={article.image} width="280" height="420" y="-61" clipPath="inset(213px 0 157px 0)"/>}
           </g>
         </g>

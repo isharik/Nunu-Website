@@ -282,3 +282,31 @@ body{color:var(--ink);background:var(--paper)}
 .bag-tile-image .quick-add-options>span{font-size:12px;color:#4e473d}
 .bag-tile-image .quick-add-options>div>button{font-size:12px;min-height:38px}
 .bag-tile-image .quick-add-confirm{min-height:44px;font-size:13px}
+
+/* A single studio surface and softer shapes for the bag collection. */
+.bag-product-modal{border-radius:20px;background:#fbf7ee}
+.bag-product-modal .refined-gallery,.bag-product-modal .gallery-main,.bag-product-modal .angle-gallery-footer{background:#fbf7ee!important}
+.bag-product-modal .gallery-main img{transition:opacity 160ms}
+.bag-tile,.bag-tile-image{border-radius:16px}
+.bag-tile-image{overflow:hidden}
+.bag-collection{padding-top:48px;padding-bottom:48px}
+.bag-collection>header{margin-bottom:18px}
+.bag-collection h2{font-size:clamp(38px,4vw,58px);margin:8px 0}
+.bag-collection header p{margin:0}
+.bag-category-tabs{padding-bottom:16px}
+.bag-collection-grid{gap:18px}
+.bag-tile-image img{aspect-ratio:1/1;object-fit:contain}
+.bag-tile-copy{padding:10px 0}
+.bag-tile-copy h3{margin:3px 0}
+.product-price{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px}
+.product-price>strong{font-size:20px;font-weight:750;color:#302a21;line-height:1.5}
+.price-savings{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;padding:4px 8px;border-radius:7px;background:linear-gradient(110deg,#efe2c7,#faf2e3);color:#67502b}
+.price-savings del{font-size:13px!important;color:#6b5a3e!important;font-weight:550}
+.price-savings b{font-size:13px;font-weight:750;color:#5b4320}
+.bag-tile-copy>span{flex-wrap:wrap}
+.bag-tile-copy .product-price{gap:7px}
+.bag-tile-copy .price-savings{gap:6px}
+.bag-product-modal .product-availability{gap:10px}
+@media(max-width:760px){.bag-collection{padding:32px 16px}.bag-collection-grid{gap:14px 12px}.bag-collection header p{display:none}.bag-collection>header .text-link{margin-top:8px}.bag-tile-copy .product-price>strong{font-size:18px}.bag-tile-copy .price-savings{padding:3px 6px}.bag-tile-copy .price-savings del,.bag-tile-copy .price-savings b{font-size:11px!important}.bag-product-modal{border-radius:20px 20px 0 0}}
+
+@media(min-width:761px){.bag-tile-image img{aspect-ratio:4/3}.bag-collection{padding-top:32px;padding-bottom:32px}}
