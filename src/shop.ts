@@ -16,6 +16,10 @@ export const colourValue=(color:string)=>({
 } as Record<string,string>)[color]||'#b0a58f';
 export const money=(value:number)=>'₹'+value.toLocaleString('en-IN');
 export const productPrice=(p:Product)=>p.price===undefined?'Price on request':money(p.price);
+export const matchesSearch=(p:Product,query:string)=>{
+ const text=[p.name,p.color,p.id,p.category,p.subcategory||''].join(' ').toLowerCase();
+ return query.trim().toLowerCase().split(/\s+/).every(term=>text.includes(term));
+};
 export const matchesCategory=(p:Product,category:string)=>category==='All pieces'||p.category===category||p.subcategory===category;
 export const bagCategories=['Crewel hand bags','Leather sling bags','Leather pouches'];
 export const productById=(id:string)=>products.find(p=>p.id===id);

@@ -313,14 +313,35 @@ body{color:var(--ink);background:var(--paper)}
 
 .gallery-gesture-hint{position:absolute;left:16px;top:18px;font-size:11px;color:#615b51;pointer-events:none;z-index:2}
 .gallery-gesture-hint>span+span{display:none}
-.shop-card:has(img[src^="/images/bags/"]) .quick-add{position:relative;left:auto;right:auto;bottom:auto;opacity:1;transform:none;margin:0;z-index:3}
-.shop-card:has(img[src^="/images/bags/"]) .shop-card-image{border-radius:14px 14px 0 0;overflow:hidden;background:#f6f1e8}
-.shop-card:has(img[src^="/images/bags/"]) .shop-card-image>button:first-child img{object-fit:contain}
-.shop-card:has(img[src^="/images/bags/"]) .quick-add-trigger{min-height:44px;border-color:#e4ddd0;color:#39332b;background:#fffcf5;font-size:12px;backdrop-filter:none}
-.shop-card:has(img[src^="/images/bags/"]) .quick-add-options{position:absolute;bottom:44px;left:0;right:0;font-size:13px}
-.shop-card:has(img[src^="/images/bags/"]) .shop-card-info{align-items:flex-start;padding-top:12px}
-.shop-card:has(img[src^="/images/bags/"]) .shop-card-info>button:first-child{min-width:0}
-.shop-card:has(img[src^="/images/bags/"]) .product-price{margin-top:5px;gap:8px}
+.shop-card:has(img[data-product-src^="/images/bags/"]) .quick-add{position:relative;left:auto;right:auto;bottom:auto;opacity:1;transform:none;margin:0;z-index:3}
+.shop-card:has(img[data-product-src^="/images/bags/"]) .shop-card-image{border-radius:14px 14px 0 0;overflow:hidden;background:#f6f1e8}
+.shop-card:has(img[data-product-src^="/images/bags/"]) .shop-card-image>button:first-child img{object-fit:contain}
+.shop-card:has(img[data-product-src^="/images/bags/"]) .quick-add-trigger{min-height:44px;border-color:#e4ddd0;color:#39332b;background:#fffcf5;font-size:12px;backdrop-filter:none}
+.shop-card:has(img[data-product-src^="/images/bags/"]) .quick-add-options{position:absolute;bottom:44px;left:0;right:0;font-size:13px}
+.shop-card:has(img[data-product-src^="/images/bags/"]) .shop-card-info{align-items:flex-start;padding-top:12px}
+.shop-card:has(img[data-product-src^="/images/bags/"]) .shop-card-info>button:first-child{min-width:0}
+.shop-card:has(img[data-product-src^="/images/bags/"]) .product-price{margin-top:5px;gap:8px}
 @media(pointer:coarse){.gallery-gesture-hint>span:first-child{display:none}.gallery-gesture-hint>span+span{display:inline}}
 
 .shop-card-info .product-price{display:flex;align-items:center;gap:8px}.shop-card-info .price-savings{display:inline-flex;align-items:center;gap:8px;width:fit-content}.shop-card-info .price-savings b{white-space:nowrap}
+
+.bag-tile-image,.shop-card:has(img[src^="data:image/png"]) .shop-card-image{background:#fbf7ee}
+.shop-card:has(.product-price) .shop-card-image{background:#fbf7ee}
+.mobile-search-suggestions{margin-top:10px;border:1px solid #e7e1d6;border-radius:9px;padding:5px 9px;background:#fffdf8}
+.mobile-search-suggestions>button{width:100%;gap:10px;text-align:left;min-height:55px;padding:4px 0;font-size:13px}
+.mobile-search-suggestions img{object-fit:contain;flex:none}
+.mobile-search-suggestions span{flex:1;min-width:0}
+.mobile-search-suggestions small{display:block;font-size:11px;color:#746c5f;margin-top:3px}
+.mobile-search-suggestions .search-all{border-top:1px solid #e7e1d6;justify-content:space-between;min-height:44px;font-weight:650}
+.mobile-search-suggestions p{font-size:13px;color:#655c4f}
+
+.checkout-delivery-recap{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #e1dace;background:#faf6ed;padding:14px 16px;border-radius:10px;margin-bottom:20px;font-size:14px}
+.checkout-delivery-recap strong,.checkout-delivery-recap span{display:block;line-height:1.6}
+.checkout-delivery-recap span{font-size:13px;color:#6a6256}
+.checkout-delivery-recap button{min-height:44px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.checkout-compact .checkout-payment{margin-top:0}
+.checkout-compact .checkout-fields{gap:14px 18px}
+.checkout-compact .checkout-field input{min-height:44px;font-size:15px}
+.checkout-compact .checkout-payment label{min-height:52px;border-radius:8px;font-size:14px}
+.checkout-compact .checkout-payment label:has(:checked){background:#f4ead8;border-color:#8d7753;color:#30291e}
+@media(max-width:760px){.checkout-compact .checkout-topbar{flex-wrap:wrap;gap:12px}.checkout-compact .checkout-steps{width:100%;justify-content:space-between;gap:5px}.checkout-compact .checkout-steps li{font-size:12px}.checkout-compact .checkout-field input{font-size:16px}.checkout-compact .checkout-heading p{font-size:14px;line-height:1.6}}
