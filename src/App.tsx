@@ -27,7 +27,7 @@ export default function App(){
  const [luxury,setLuxury]=useState(()=>new URLSearchParams(location.search).get('collection')==='luxury');
  useEffect(()=>{const previous=history.scrollRestoration;history.scrollRestoration='manual';return()=>{history.scrollRestoration=previous}},[]);
  useEffect(()=>{if(luxury)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))},[luxury]);
- useEffect(()=>{const sync=()=>{const params=new URLSearchParams(location.search);setLuxury(params.get('collection')==='luxury');const id=params.get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSelected(index);setView('product')}else setView(null)};window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
+ useEffect(()=>{const sync=()=>{const params=new URLSearchParams(location.search);setLuxury(params.get('collection')==='luxury');const id=params.get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSelected(index);setView('product')}else {const state=history.state;setView(['catalog','search','wishlist','bag'].includes(state?.shopView)?state.shopView:null);if(state?.shopCategory)setCategory(state.shopCategory)}};window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
  // Mobile swipes switch views in place so Forward cannot reopen the edit.
  const setCollectionUrl=(url:string)=>{
    if(matchMedia('(max-width: 760px)').matches) history.replaceState(history.state,'',url);
@@ -46,18 +46,23 @@ export default function App(){
  const open=(v:ShopView)=>{if(v==='wishlist')setCategory('All pieces');setView(v)};
  const select=(i:number)=>{
    const url=new URL(location.href);
-   const phone=matchMedia('(max-width: 760px)').matches;
-   const browsing=phone && url.searchParams.has('article');
-   if(browsing && !history.state?.phoneProduct){
-     // A shared product link has no underlying collection entry yet.
-     url.searchParams.delete('article');
+   const browsing=view==='product' && history.state?.productOverlay;
+   if(browsing) {
+     url.searchParams.set('article',products[i].id);
      history.replaceState(history.state,'',url);
+   } else {
+     const underlying=new URL(location.href);underlying.searchParams.delete('article');
+     history.replaceState({...history.state,shopView:view==='product'?null:view,shopCategory:category},'',underlying);
+     url.searchParams.set('article',products[i].id);
+     history.pushState({productOverlay:true},'',url);
    }
-   url.searchParams.set('article',products[i].id);
-   if(browsing && history.state?.phoneProduct) history.replaceState(history.state,'',url);
-   else history.pushState(phone?{phoneProduct:true}:{},'',url);
    setSelected(i);
    open('product');
+ };
+ const closePanel=()=>{
+   if(view==='product' && history.state?.productOverlay){history.back();return}
+   const url=new URL(location.href);url.searchParams.delete('article');
+   history.replaceState({...history.state,shopView:null},'',url);setView(null);
  };
  const catalog=(c='All pieces')=>{setSearchSeed('');setCategory(c);open('catalog')};
  const go=(id:string)=>{if(id==='luxury'){navigateLuxury();return}if(luxury){leaveLuxury(id);return}setView(null);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))};
@@ -81,6 +86,6 @@ export default function App(){
    <ScrollCollection onQuickAdd={quickAdd} items={[runwayProducts[0],runwayProducts[4],products.find(p=>p.category==='Jackets')!]} onOpen={id=>select(products.findIndex(p=>p.id===id))}/>
   </main>}
   <SiteFooter open={open} catalog={catalog} go={go}/>
-  <ShopPanel initialQuery={searchSeed} view={view} setView={setView} selected={selected} select={select} category={category} setCategory={setCategory} wishlist={wishlist} toggleWish={toggleWish} cart={cart} setCart={setCart} notify={notify} go={go} message={toast}/><CommerceFeedback/><div className={'refined-toast '+(toast?'visible':'')} role="status"><Check size={15}/><span>{toast}</span></div>
+  <ShopPanel closePanel={closePanel} initialQuery={searchSeed} view={view} setView={setView} selected={selected} select={select} category={category} setCategory={setCategory} wishlist={wishlist} toggleWish={toggleWish} cart={cart} setCart={setCart} notify={notify} go={go} message={toast}/><CommerceFeedback/><div className={'refined-toast '+(toast?'visible':'')} role="status"><Check size={15}/><span>{toast}</span></div>
  </SmoothScroll>;
 }

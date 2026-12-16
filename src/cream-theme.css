@@ -376,3 +376,21 @@ body{color:var(--ink);background:var(--paper)}
  content:"Photo unavailable";position:absolute;inset:0;display:grid;place-items:center;
  font-size:12px;color:#777064;pointer-events:none;
 }
+
+/* Expanded product details stay inside the sheet instead of resizing it. */
+.product-modal{height:min(820px,calc(100dvh - 40px));overflow:hidden}
+.product-modal .shop-modal-frame{height:100%;min-height:0;display:grid;grid-template-rows:52px minmax(0,1fr)}
+.product-modal .shop-modal-header{height:52px;min-height:0}
+.product-modal .shop-modal-body{min-height:0;overflow:hidden}
+@media(min-width:761px){
+ .product-modal .refined-product{height:100%;min-height:0;overflow:hidden}
+ .product-modal .refined-product-copy{height:100%;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain}
+ .product-modal .refined-gallery{height:100%;min-height:0}
+ .product-modal .gallery-main{min-height:0}
+}
+@media(max-width:760px){
+ .product-modal{height:min(820px,calc(100dvh - max(12px,env(safe-area-inset-top))))}
+ .product-modal .shop-modal-frame{grid-template-rows:48px minmax(0,1fr)}
+ .product-modal .shop-modal-header{height:48px}
+ .product-modal .shop-modal-body{overflow:auto;overscroll-behavior:contain;scroll-padding-block:12px 88px}
+}
