@@ -6,6 +6,7 @@ import InkHeadline from './components/ui/ink-headline';
 import SmoothScroll from './components/smooth-scroll';
 import {ScrollTextSection,ScrollWrapSection,ScrollCollection} from './components/ui/text-scroll-animation';
 import SiteNavigation from './components/site-navigation';
+import BagCollection from './components/bag-collection';
 import SiteFooter from './components/site-footer';
 import ChapterDivider from './components/chapter-divider';
 import {KashmirJournal,Craftsmanship} from './components/kashmir-journal';
@@ -18,7 +19,7 @@ const wraps:RailGarment[]=[
  {id:'navy-border',name:'Midnight floral wrap',image:'/images/shawl-navy.webp',sideImage:'/images/shawl-navy-side.webp',backImage:'/images/shawl-navy-back.webp',color:'#15243b',description:'Navy, rust and gold-toned floral borders. A hanging textile study based on the navy suit’s dupatta.',details:['Textile concept','Generated studio views','Based on the navy dupatta']},
  {id:'crimson-border',name:'Crimson botanical wrap',image:'/images/shawl-red.webp',sideImage:'/images/shawl-red-side.webp',backImage:'/images/shawl-red-back.webp',color:'#e8e0c9',description:'Fine red flowers and flowing vines over ivory. A hanging textile study based on the red suit’s dupatta.',details:['Textile concept','Generated studio views','Based on the crimson dupatta']}
 ];
-const looks=products.filter(p=>p.category!=='Shawls').map(p=>({src:p.image,sideSrc:p.sideImage,backSrc:p.backImage,alt:p.name,products:[{name:p.name,price:'Price on request',crop:{top:.12,bottom:.79}},{name:p.category==='Jackets'?'Embroidery detail':'Border & textile detail',price:p.color,crop:{top:.29,bottom:.57}}]}));
+const looks=products.filter(p=>['Suits','Jackets'].includes(p.category)).map(p=>({src:p.image,sideSrc:p.sideImage,backSrc:p.backImage,alt:p.name,products:[{name:p.name,price:'Price on request',crop:{top:.12,bottom:.79}},{name:p.category==='Jackets'?'Embroidery detail':'Border & textile detail',price:p.color,crop:{top:.29,bottom:.57}}]}));
 function useStored<T>(key:string,fallback:T,validate:(v:unknown)=>T){const [value,setValue]=useState<T>(()=>{try{return validate(JSON.parse(localStorage.getItem(key)||'null'))}catch{return fallback}});useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{/* Still usable when storage is disabled. */}},[key,value]);return [value,setValue] as const;}
 
 export default function App(){
@@ -70,6 +71,7 @@ export default function App(){
    <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>The shawl rail</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Ivory, rose, midnight blue. See the embroidery, the borders and the way each suit falls." fontSrc={null} tabs={[]} nav={[]} onShopLook={select} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{products[activeLook].name}</span><button className="text-link" onClick={()=>catalog()}>View all pieces</button><span>Six looks · One collection</span></div></section>
    <ScrollWrapSection images={wraps.map(w=>w.image!)} onOpen={()=>go('shawls')}/>
    <section id="shawls" className="shawl-section"><div className="section-top"><div><span className="eyebrow">The textile rail</span><h2>Shawls, within reach.</h2></div><p>Brush across a wrap. Slide a hanger.<br/>Lift a piece to see its details.</p></div><ClothingRailHero onShopItem={item=>{const index=products.findIndex(product=>product.image===item.image);if(index>=0)select(index)}} items={wraps} hanger="none" autoplay={false} caption="Touch a textile to bring it forward" className="shawl-rail"/><div className="rail-note"><span>Textile studies</span><p>Wrap concepts based on your reference textiles. The final shawl collection will use dedicated shawl photographs.</p></div></section>
+   <BagCollection select={select} add={quickAdd} catalog={catalog}/>
    <ChapterDivider number="01" label="Our story" line="A landscape remembered in thread."/>
    <KashmirJournal onModalChange={setJournalOpen}/>
    <ChapterDivider number="02" label="The making" line="Before a shawl, there is a pair of hands."/>

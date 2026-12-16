@@ -249,3 +249,36 @@ body{color:var(--ink);background:var(--paper)}
  html,body{overscroll-behavior-x:none}
  .shop-menu,.luxury-page{touch-action:pan-y pinch-zoom}
 }
+
+.product-mrp{font-size:12px;font-weight:400;color:#70695e;margin-left:12px}
+.bag-collection{padding:90px clamp(20px,5vw,90px);background:#fcfaf5;scroll-margin-top:70px}
+.bag-collection>header{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.bag-collection h2{font:clamp(42px,5vw,72px)/1.05 'Cormorant Garamond',serif;letter-spacing:-.035em;margin:14px 0}
+.bag-collection header p{color:#625c52;font-size:14px;line-height:1.7}
+.bag-category-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 24px}
+.bag-category-tabs button{display:flex;align-items:center;gap:10px;flex:none;min-height:44px;border:1px solid #ded8cc;border-radius:24px;padding:10px 18px;font-size:13px}
+.bag-category-tabs button[aria-pressed=true]{background:#302d26;color:#fffdf8;border-color:#302d26}
+.bag-category-tabs span{font-size:11px;opacity:.7}
+.bag-collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px}
+.bag-tile-image{position:relative;background:#f5efe5;overflow:hidden;border-radius:3px}
+.bag-tile-image>button{display:block;width:100%}
+.bag-tile-image img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain}
+.bag-tile-copy{display:block;width:100%;text-align:left;padding:16px 0}
+.bag-tile-copy small{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#746b5d}
+.bag-tile-copy h3{font-size:14px;font-weight:550;line-height:1.5;margin:6px 0}
+.bag-tile-copy>span{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:650}
+.bag-tile-copy del{font-size:11px;color:#756d62;font-weight:400}
+.bag-tile-copy svg{margin-left:auto}
+.mobile-bag-subcategories{display:grid;padding:4px 0 10px 60px}
+.mobile-bag-subcategories button{font-size:12px;min-height:40px}
+@media(max-width:1000px){.bag-collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.bag-collection{padding:48px 18px}.bag-collection>header{display:block}.bag-collection header .text-link{margin-top:15px}.bag-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.bag-category-tabs button{padding:9px 13px}.bag-tile-copy h3{font-size:13px}.bag-tile-copy small{font-size:9px}.bag-tile-copy>span{flex-wrap:wrap;gap:6px}.bag-tile-copy del{font-size:10px}.bag-tile-copy svg{display:none}.bag-tile-image .quick-add{opacity:1;transform:none}.bag-tile-image .quick-add-options{min-width:0}}
+
+.bag-view-all{display:flex;align-items:center;justify-content:center;gap:16px;margin:25px auto 0;min-height:48px;padding:12px 24px}.single-view .angle-thumbnails,.single-view .gallery-caption{display:none}
+
+.bag-tile-image .quick-add{position:relative;left:0;right:auto;bottom:auto;opacity:1;transform:none;margin:0}
+.bag-tile-image .quick-add-trigger{min-height:44px;font-size:12px;color:#3b362e;background:#fffcf5;border-color:#e4ddd0;backdrop-filter:none}
+.bag-tile-image .quick-add-options{position:absolute;bottom:44px;left:0;right:0;z-index:6}
+.bag-tile-image .quick-add-options>span{font-size:12px;color:#4e473d}
+.bag-tile-image .quick-add-options>div>button{font-size:12px;min-height:38px}
+.bag-tile-image .quick-add-confirm{min-height:44px;font-size:13px}
