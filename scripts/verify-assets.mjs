@@ -16,3 +16,8 @@ console.log(`${references.size} media references resolve; ${media.length} media 
 const bags=media.filter(file=>file.includes(path.sep+'bags'+path.sep));
 for(const file of bags)assert((await fs.stat(file)).size<=200000,'Bag image exceeds 200 KB: '+file);
 console.log(bags.length+' bag images checked against the 200 KB limit.');
+
+const cotton=media.filter(file=>file.includes(path.sep+'cotton-suits'+path.sep));
+for(const file of cotton)assert((await fs.stat(file)).size<=200000,'Cotton image exceeds 200 KB: '+file);
+assert.equal(cotton.length,24,'Cotton collection needs eight complete front / side / back sets');
+console.log(cotton.length+' cotton suit images verified.');

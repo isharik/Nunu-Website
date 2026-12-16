@@ -5,6 +5,43 @@ type View='front'|'side'|'back';
 type Props={name:string;front:string;side?:string;back?:string;previous?:()=>void;next?:()=>void;};
 export default function ProductGallery({name,front,side,back,previous,next}:Props){
  const [view,setView]=useState<View>('front'),[zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0}),[loaded,setLoaded]=useState(''),[failed,setFailed]=useState('');
+ const main=useRef<HTMLDivElement>(null);
+ const current=useRef({zoom,pan});current.current={zoom,pan};
+ const pinching=useRef(false);
+ useEffect(()=>{
+  const el=main.current;if(!el)return;
+  const clamp=(n:number,max:number)=>Math.max(-max,Math.min(max,n));
+  const apply=(value:number,x:number,y:number,base=current.current)=>{
+   const z=Math.max(1,Math.min(3,value)),r=el.getBoundingClientRect();
+   setZoom(z);
+   setPan({x:clamp(x-(x-base.pan.x)*z/base.zoom,r.width*(z-1)/2),y:clamp(y-(y-base.pan.y)*z/base.zoom,r.height*(z-1)/2)});
+  };
+  let start:{distance:number;zoom:number;pan:{x:number;y:number};x:number;y:number}|null=null;
+  const touchStart=(e:TouchEvent)=>{
+   if(e.touches.length!==2)return;
+   const [a,b]=Array.from(e.touches),r=el.getBoundingClientRect();
+   pinching.current=true;drag.current=null;
+   start={distance:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),...current.current,x:(a.clientX+b.clientX)/2-r.left-r.width/2,y:(a.clientY+b.clientY)/2-r.top-r.height/2};
+  };
+  const touchMove=(e:TouchEvent)=>{
+   if(!start||e.touches.length!==2)return;
+   if(e.cancelable)e.preventDefault();
+   const [a,b]=Array.from(e.touches);
+   apply(start.zoom*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/Math.max(1,start.distance),start.x,start.y,start);
+  };
+  const touchEnd=()=>{start=null;pinching.current=false;drag.current=null};
+  const wheel=(e:WheelEvent)=>{
+   if(!matchMedia('(pointer:fine)').matches|| (e.target as Element).closest('button'))return;
+   e.preventDefault();e.stopPropagation();
+   const r=el.getBoundingClientRect(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);
+   apply(current.current.zoom*Math.exp(-delta*.002),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
+  };
+  el.addEventListener('wheel',wheel,{passive:false});
+  el.addEventListener('touchstart',touchStart,{passive:true});
+  el.addEventListener('touchmove',touchMove,{passive:false});
+  el.addEventListener('touchend',touchEnd);el.addEventListener('touchcancel',touchEnd);
+  return()=>{el.removeEventListener('wheel',wheel);el.removeEventListener('touchstart',touchStart);el.removeEventListener('touchmove',touchMove);el.removeEventListener('touchend',touchEnd);el.removeEventListener('touchcancel',touchEnd)};
+ },[]);
  const drag=useRef<{x:number;y:number;px:number;py:number}|null>(null);
  const views:View[]=['front',...(side?['side' as const]:[]),...(back?['back' as const]:[])];const sources={front,side,back},src=sources[view]||front;
  useEffect(()=>{for(const source of [front,side,back]){if(!source)continue;const image=new Image();image.src=source;image.decode?.().catch(()=>{})}},[front,side,back]);
@@ -14,10 +51,10 @@ export default function ProductGallery({name,front,side,back,previous,next}:Prop
  const display=useBagCutout(src);
  const hd=src.replace(/(model-\d|shawl-(ivory|navy|red))\.webp$/,'$1-hd.webp');
  return <div className={'refined-gallery product-angle-gallery '+(views.length===1?'single-view ':'')+(zoom>1?'zoomed':'')} role="group" aria-label={`${name} gallery`} tabIndex={0} onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}if(e.key==='+'||e.key==='='){e.preventDefault();changeZoom(zoom+.5)}if(e.key==='-'){e.preventDefault();changeZoom(zoom-.5)}}}>
-  <div className="gallery-main" style={{cursor:zoom>1?'grab':undefined}} onDoubleClick={()=>changeZoom(zoom>1?1:2)} onPointerDown={e=>{if((e.target as HTMLElement).closest('button'))return;drag.current={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y};if(zoom>1)e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(!drag.current||zoom<=1)return;const r=e.currentTarget.getBoundingClientRect(),limitX=r.width*(zoom-1)/2,limitY=r.height*(zoom-1)/2;setPan({x:Math.max(-limitX,Math.min(limitX,drag.current.px+e.clientX-drag.current.x)),y:Math.max(-limitY,Math.min(limitY,drag.current.py+e.clientY-drag.current.y))})}} onPointerUp={e=>{if(drag.current&&zoom===1){const delta=e.clientX-drag.current.x;if(Math.abs(delta)>60)step(delta<0?1:-1)}drag.current=null}} onPointerCancel={()=>{drag.current=null}}>
+  <div ref={main} className="gallery-main" style={{cursor:zoom>1?'grab':undefined}} onDoubleClick={()=>changeZoom(zoom>1?1:2)} onPointerDown={e=>{if((e.target as HTMLElement).closest('button'))return;drag.current={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y};if(zoom>1)e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(pinching.current||!drag.current||zoom<=1)return;const r=e.currentTarget.getBoundingClientRect(),limitX=r.width*(zoom-1)/2,limitY=r.height*(zoom-1)/2;setPan({x:Math.max(-limitX,Math.min(limitX,drag.current.px+e.clientX-drag.current.x)),y:Math.max(-limitY,Math.min(limitY,drag.current.py+e.clientY-drag.current.y))})}} onPointerUp={e=>{if(!pinching.current&&drag.current&&zoom===1){const delta=e.clientX-drag.current.x;if(Math.abs(delta)>60)step(delta<0?1:-1)}drag.current=null}} onPointerCancel={()=>{drag.current=null}}>
    {failed===src?<div className="gallery-unavailable"><ImageOff size={24}/><span>This view is unavailable.</span></div>:<img key={src} src={src.startsWith('/images/bags/')?(display||undefined):(zoom>1?hd:src)} alt={`${name}, ${view} view`} width="1024" height="1536" draggable={false} onLoad={()=>setLoaded(src)} onError={e=>{if(e.currentTarget.src.endsWith('-hd.webp')){e.currentTarget.src=src;return}setFailed(src)}} className={(display&&loaded===src)?'angle-loaded':'angle-loading'} style={{transform:`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}}/>}
    {views.length>1&&<><button className="gallery-view-arrow view-previous" aria-label="Previous product view" onClick={()=>step(-1)}><ChevronLeft size={22}/></button><button className="gallery-view-arrow view-next" aria-label="Next product view" onClick={()=>step(1)}><ChevronRight size={22}/></button></>}
-   <div className="gallery-zoom-tools" role="group" aria-label="Image magnification"><button aria-label="Zoom out" disabled={zoom===1} onClick={()=>changeZoom(zoom-.5)}><Minus size={16}/></button><span aria-live="polite">{Math.round(zoom*100)}%</span><button aria-label="Zoom in" disabled={zoom===3} onClick={()=>changeZoom(zoom+.5)}><Plus size={16}/></button><button aria-label="Reset image position and zoom" onClick={()=>changeZoom(1)}><RotateCcw size={15}/></button></div>
+   <span className="gallery-gesture-hint"><span>Scroll to zoom</span><span>Pinch to zoom</span></span><div className="gallery-zoom-tools" role="group" aria-label="Image magnification"><button aria-label="Zoom out" disabled={zoom===1} onClick={()=>changeZoom(zoom-.5)}><Minus size={16}/></button><span aria-live="polite">{Math.round(zoom*100)}%</span><button aria-label="Zoom in" disabled={zoom===3} onClick={()=>changeZoom(zoom+.5)}><Plus size={16}/></button><button aria-label="Reset image position and zoom" onClick={()=>changeZoom(1)}><RotateCcw size={15}/></button></div>
    <span className="gallery-caption">{view[0].toUpperCase()+view.slice(1)} view{zoom>1?' · Drag to explore':''}</span>
   </div>
   <div className="angle-gallery-footer"><div className="angle-thumbnails" role="group" aria-label="Choose a product view">{views.map(v=><button key={v} aria-label={`${v[0].toUpperCase()+v.slice(1)} view`} aria-pressed={view===v} onClick={()=>choose(v)}><img src={sources[v]} alt="" width="56" height="84" loading="lazy"/><span>{v}</span></button>)}</div>{(previous||next)&&<div className="angle-product-navigation" aria-label="Browse other products"><button aria-label="Previous article" disabled={!previous} onClick={previous}><ChevronLeft size={16}/><span>Previous piece</span></button><button aria-label="Next article" disabled={!next} onClick={next}><span>Next piece</span><ChevronRight size={16}/></button></div>}</div>
