@@ -313,11 +313,11 @@ body{color:var(--ink);background:var(--paper)}
 
 .gallery-gesture-hint{position:absolute;left:16px;top:18px;font-size:11px;color:#615b51;pointer-events:none;z-index:2}
 .gallery-gesture-hint>span+span{display:none}
-.shop-card:has(img[data-product-src^="/images/bags/"]) .quick-add{position:relative;left:auto;right:auto;bottom:auto;opacity:1;transform:none;margin:0;z-index:3}
+
 .shop-card:has(img[data-product-src^="/images/bags/"]) .shop-card-image{border-radius:14px 14px 0 0;overflow:hidden;background:#f6f1e8}
 .shop-card:has(img[data-product-src^="/images/bags/"]) .shop-card-image>button:first-child img{object-fit:contain}
-.shop-card:has(img[data-product-src^="/images/bags/"]) .quick-add-trigger{min-height:44px;border-color:#e4ddd0;color:#39332b;background:#fffcf5;font-size:12px;backdrop-filter:none}
-.shop-card:has(img[data-product-src^="/images/bags/"]) .quick-add-options{position:absolute;bottom:44px;left:0;right:0;font-size:13px}
+
+
 .shop-card:has(img[data-product-src^="/images/bags/"]) .shop-card-info{align-items:flex-start;padding-top:12px}
 .shop-card:has(img[data-product-src^="/images/bags/"]) .shop-card-info>button:first-child{min-width:0}
 .shop-card:has(img[data-product-src^="/images/bags/"]) .product-price{margin-top:5px;gap:8px}
@@ -345,3 +345,23 @@ body{color:var(--ink);background:var(--paper)}
 .checkout-compact .checkout-payment label{min-height:52px;border-radius:8px;font-size:14px}
 .checkout-compact .checkout-payment label:has(:checked){background:#f4ead8;border-color:#8d7753;color:#30291e}
 @media(max-width:760px){.checkout-compact .checkout-topbar{flex-wrap:wrap;gap:12px}.checkout-compact .checkout-steps{width:100%;justify-content:space-between;gap:5px}.checkout-compact .checkout-steps li{font-size:12px}.checkout-compact .checkout-field input{font-size:16px}.checkout-compact .checkout-heading p{font-size:14px;line-height:1.6}}
+
+/* Catalog actions participate in layout for every product category. */
+.shop-card>.quick-add{
+ position:relative;inset:auto;display:block;opacity:1;transform:none;
+ width:100%;margin:0;z-index:auto;transition:none;
+}
+.shop-card>.quick-add>.quick-add-trigger{
+ min-height:44px;width:100%;font-size:12px;color:#39332b;
+ background:#fffcf5;border:1px solid #e4ddd0;backdrop-filter:none;
+}
+.shop-card>.quick-add>.quick-add-options{
+ position:static;inset:auto;width:100%;padding:12px;
+ background:#fffcf5;border:1px solid #e4ddd0;border-top:0;
+ box-shadow:none;border-radius:0 0 8px 8px;
+}
+.shop-card>.quick-add .quick-add-options>span{font-size:12px;color:#5c554b}
+.shop-card>.quick-add .quick-add-options>div{gap:6px}
+.shop-card>.quick-add .quick-add-options>div>button{min-width:38px;min-height:44px;font-size:12px}
+.shop-card>.quick-add .quick-add-confirm{min-height:44px;font-size:13px}
+.shop-card>.shop-card-info{position:relative;align-items:flex-start;padding-top:12px}
