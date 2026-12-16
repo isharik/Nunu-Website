@@ -1,0 +1,64 @@
+.lx,.lx-dialog{--gold:#ddc69c;--ivory:#fff6e3;--ink:#141c21;color:var(--ivory);background:var(--ink);font:14px 'Manrope Variable',sans-serif}
+.lx{padding-top:0;padding-bottom:8vw}
+.lx button{color:inherit;cursor:pointer}
+.lx h1,.lx h2,.lx-name{font:400 clamp(46px,5vw,86px)/1 'Cormorant Garamond',serif;letter-spacing:-.04em;color:inherit;margin:0}
+.lx-label,.lx-bar span{font-size:10px;text-transform:uppercase;letter-spacing:.19em;color:var(--gold)}
+.lx-cover{isolation:isolate;position:relative;overflow:hidden;height:clamp(400px,56svh,720px);display:flex;align-items:center;padding:4vw 7vw;background:#10171d}
+.lx-cover>img{position:absolute;width:68%;height:100%;right:0;top:0;object-fit:cover;object-position:50% 44%;z-index:-2;transform:scale(1.13) rotate(-4deg)}
+.lx-cover:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(93deg,#10171d 25%,#10171de0 40%,#10171d11 81%),linear-gradient(15deg,#0b141b85,transparent 70%)}
+.lx-cover h1{font-size:clamp(72px,8.3vw,158px);margin:22px 0 35px}
+.lx-cover em{color:var(--gold);font-weight:400}
+.lx-back,.lx-cover nav,.lx-cover nav button,.lx-buy,.lx-bar,.lx-bar button{display:flex;align-items:center;gap:14px}
+.lx-back{position:absolute;top:6%;left:7%;font-size:12px;min-height:42px}
+.lx-cover nav{gap:34px}
+.lx-cover nav button{min-height:44px;font-size:13px;border-bottom:1px solid #ddc69c85}
+.lx-cover nav svg{color:var(--gold)}
+.lx-set{margin:0 6vw;scroll-margin-top:var(--header);padding-top:clamp(40px,5vw,100px)}
+.lx-set header{display:flex;align-items:center;gap:22px;margin-bottom:32px}
+.lx-set header:after{content:'';flex:1;height:1px;background:#ddc69c50}
+.lx-set header span:last-child{order:1}
+.lx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4vw}
+.lx-grid button{text-align:left;min-width:0}
+.lx-frame{position:relative;display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;background:radial-gradient(ellipse at 45% 40%,#444744,#232c30 68%,#20282c);border:1px solid #ecdab01a}
+.lx-frame img{height:86%;width:auto;max-width:91%;object-fit:contain;box-shadow:5px 14px 25px #0006;transition:transform .48s cubic-bezier(.2,.7,.2,1),opacity .18s}
+.lx-frame svg{position:absolute;bottom:4%;right:5%;width:19px;stroke-width:1.3;color:var(--gold)}
+.lx-name{display:block;font-size:clamp(32px,3vw,58px);margin:20px 0 12px}
+.lx-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;font-weight:550;font-size:16px}
+.lx-price del,.lx-price small{font-size:12px;font-weight:450;color:#c4c3bb}
+.lx-price small{color:var(--gold)}
+.lx-dialog{padding:0;margin:auto;width:min(980px,94vw);height:min(710px,92dvh);max-height:96dvh;border:1px solid #ddc69c40;border-radius:12px;overflow:hidden}
+.lx-dialog::backdrop{background:#070e13b8;backdrop-filter:blur(9px)}
+.lx-bar{height:56px;padding:0 16px 0 26px;gap:0;border-bottom:1px solid #ddc69c30}
+.lx-bar span{margin-right:auto}
+.lx-bar button{width:44px;height:44px;justify-content:center}
+.lx-bar svg{width:19px;stroke-width:1.4}
+.lx-interior{height:calc(100% - 56px);display:grid;grid-template-columns:1fr 1fr;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.lx-dialog .refined-gallery,.lx-dialog .gallery-main{height:100%;min-height:0;min-width:0;background:radial-gradient(ellipse,#454947,#242d31);position:relative;top:0;padding:0}
+.lx-dialog .gallery-main>img{position:absolute;inset:0;margin:auto;max-height:91%;height:91%;width:auto;max-width:92%;object-fit:contain}
+.lx-dialog .angle-gallery-footer,.lx-dialog .gallery-caption{display:none}
+.lx-dialog .gallery-gesture-hint{color:#fff6e3;background:#141c21bf;padding:5px 8px}
+.lx-copy{padding:10%;align-self:center;max-height:100%;overflow:auto;scrollbar-width:none}
+.lx-copy h2{font-size:clamp(42px,5vw,78px);margin:14px 0 20px}
+.lx-copy p{color:#d2d1c9;line-height:1.8;margin:24px 0}
+.lx-copy dl div{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #ddc69c40;font-size:13px}
+.lx-copy dt{color:var(--gold)}
+.lx .lx-buy{margin-top:24px;justify-content:center;background:var(--gold);color:#141c21;width:100%;height:50px;font-weight:650;border-radius:4px}
+@media(hover:hover){.lx-grid button:hover img{transform:scale(1.045)}.lx button:hover{color:var(--gold)}.lx .lx-buy:hover{background:#f2e1bf;color:#141c21}}
+@media(prefers-reduced-motion:no-preference){.lx button:active{transform:scale(.985)}.lx-dialog[open]{animation:lx-enter .24s cubic-bezier(.2,.7,.2,1)}@keyframes lx-enter{from{opacity:0;transform:translateY(9px) scale(.99)}}}
+@media(max-width:700px){
+.lx-cover{height:58svh;min-height:385px;align-items:end;padding-bottom:36px}
+.lx-cover>img{width:100%}.lx-cover:before{background:linear-gradient(0deg,#10171d 1%,#10171dbb 42%,#10171d22 76%,#10171dab)}
+.lx-cover h1{font-size:14vw;margin:16px 0}.lx-label,.lx-bar span{font-size:9px;letter-spacing:.13em}
+.lx-set header{gap:10px;flex-wrap:wrap;margin-bottom:22px}.lx-set header h2{font-size:9vw}.lx-set header span:last-child{width:100%}
+.lx-grid{grid-template-columns:1fr;gap:36px}.lx-frame{aspect-ratio:5/6}.lx-name{margin:14px 0 7px}
+.lx-dialog{height:94dvh;width:100%;max-width:100%;margin:auto auto 0;border-radius:16px 16px 0 0}
+.lx-interior{display:block}.lx-dialog .refined-gallery{height:43dvh}.lx-copy{padding:22px;max-height:none;overflow:visible}.lx-copy h2{margin:7px 0 12px}.lx-copy p{margin:14px 0;font-size:13px}.lx-copy dl div{padding:9px 0}.lx .lx-buy{margin-top:14px}
+}
+.lx-note{display:block;color:#c2c3bd;font-size:11px;line-height:1.6;margin-top:15px}
+.lx-dialog .gallery-main{container-type:size;overflow:hidden}
+.lx-dialog .gallery-main>img,.lx-tiles{width:min(92cqw,60.6667cqh);height:auto;aspect-ratio:2/3;max-height:none;max-width:none;transition:none}
+.lx-tiles{position:absolute;inset:0;margin:auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);pointer-events:none}
+.lx-tiles img{width:100%;height:100%;display:block;min-height:0;min-width:0}
+.lx-frame img{height:100%;width:100%;object-fit:contain;box-shadow:none}
+.lx-frame,.lx-dialog .refined-gallery,.lx-dialog .gallery-main{background:#17222b}
+.lx-frame{aspect-ratio:2/3}

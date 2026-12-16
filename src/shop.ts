@@ -1,3 +1,4 @@
+import {luxuryProducts} from './luxury.ts';
 import {cottonProducts} from './cotton-products.ts';
 import {bagProducts} from './bag-products.ts';
 export interface Product {id:string;name:string;category:string;color:string;description:string;image:string;sideImage?:string;backImage?:string;detail:string;subcategory?:string;price?:number;mrp?:number;}
@@ -22,7 +23,7 @@ export const matchesSearch=(p:Product,query:string)=>{
 };
 export const matchesCategory=(p:Product,category:string)=>category==='All pieces'||p.category===category||p.subcategory===category;
 export const bagCategories=['Crewel hand bags','Leather sling bags','Leather pouches'];
-export const productById=(id:string)=>products.find(p=>p.id===id);
+export const productById=(id:string)=>products.find(p=>p.id===id)??luxuryProducts.find(p=>p.id===id);
 export function selectionPrice(items:CartItem[]){
  const priced=items.every(item=>productById(item.productId)?.price!==undefined);
  return items.length&&priced?money(items.reduce((n,item)=>n+productById(item.productId)!.price!*item.quantity,0)):'Confirmed by the shop';

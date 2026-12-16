@@ -1,3 +1,5 @@
+import LuxuryPage from './components/luxury-page';
+import {luxuryProducts} from './luxury';
 import {useEffect,useState} from 'react';
 import {Check} from 'lucide-react';
 import RunwayLookbook from './components/ui/runway-lookbook';
@@ -12,7 +14,7 @@ import ChapterDivider from './components/chapter-divider';
 import {KashmirJournal,Craftsmanship} from './components/kashmir-journal';
 import ShopPanel,{type ShopView} from './components/shop-panel';
 import {products,productPrice,safeCart,type CartItem,type Product} from './shop';
-import {HeroSlideshow,LuxuryPage,CommerceFeedback,commerceFeedback} from './components/storefront-extras';
+import {HeroSlideshow,CommerceFeedback,commerceFeedback} from './components/storefront-extras';
 
 const wraps:RailGarment[]=[
  {id:'ivory-vines',name:'Ivory botanical wrap',image:'/images/shawl-ivory.webp',color:'#e8e0c9',description:'Winding stems and coloured flowers over ivory. A textile study based on the cloth in your reference photograph.',details:['Textile concept','Generated studio views','Collection photography to follow']},
@@ -23,11 +25,27 @@ const runwayProducts=products.filter(p=>p.category==='Suits');
 const looks=runwayProducts.map(p=>({src:p.image,sideSrc:p.sideImage,backSrc:p.backImage,alt:p.name,products:[{name:p.name,price:productPrice(p),crop:{top:.12,bottom:.79}},{name:p.category==='Jackets'?'Embroidery detail':'Border & textile detail',price:p.color,crop:{top:.29,bottom:.57}}]}));
 function useStored<T>(key:string,fallback:T,validate:(v:unknown)=>T){const [value,setValue]=useState<T>(()=>{try{return validate(JSON.parse(localStorage.getItem(key)||'null'))}catch{return fallback}});useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{/* Still usable when storage is disabled. */}},[key,value]);return [value,setValue] as const;}
 
+function luxuryId(){const id=new URLSearchParams(location.search).get('article');return luxuryProducts.find(item=>item.id===id)?.id}
 export default function App(){
- const [luxury,setLuxury]=useState(()=>new URLSearchParams(location.search).get('collection')==='luxury');
+ const [piece,setPiece]=useState(luxuryId);
+ const showLuxury=(id:string)=>{
+   const url=new URL(location.pathname,location.origin);
+   url.searchParams.set('collection','luxury');url.searchParams.set('article',id);
+   if(piece)history.replaceState(history.state,'',url);
+   else {
+     history.replaceState({...history.state,shopView:view},'',location.href);
+     history.pushState({luxuryPiece:true},'',url);
+   }
+   setView(null);setLuxury(true);setPiece(id);
+ };
+ const dismissPiece=()=>{
+   if(history.state?.luxuryPiece){history.back();return}
+   history.replaceState({},'','?collection=luxury');setPiece(undefined);
+ };
+ const [luxury,setLuxury]=useState(()=>!!luxuryId()||new URLSearchParams(location.search).get('collection')==='luxury');
  useEffect(()=>{const previous=history.scrollRestoration;history.scrollRestoration='manual';return()=>{history.scrollRestoration=previous}},[]);
  useEffect(()=>{if(luxury)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))},[luxury]);
- useEffect(()=>{const sync=()=>{const params=new URLSearchParams(location.search);setLuxury(params.get('collection')==='luxury');const id=params.get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSelected(index);setView('product')}else {const state=history.state;setView(['catalog','search','wishlist','bag'].includes(state?.shopView)?state.shopView:null);if(state?.shopCategory)setCategory(state.shopCategory)}};window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
+ useEffect(()=>{const sync=()=>{const params=new URLSearchParams(location.search);setPiece(luxuryId());setLuxury(!!luxuryId()||params.get('collection')==='luxury');const id=params.get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSelected(index);setView('product')}else {const state=history.state;setView(['catalog','search','wishlist','bag'].includes(state?.shopView)?state.shopView:null);if(state?.shopCategory)setCategory(state.shopCategory)}};window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
  // Mobile swipes switch views in place so Forward cannot reopen the edit.
  const setCollectionUrl=(url:string)=>{
    if(matchMedia('(max-width: 760px)').matches) history.replaceState(history.state,'',url);
@@ -68,10 +86,10 @@ export default function App(){
  const go=(id:string)=>{if(id==='luxury'){navigateLuxury();return}if(luxury){leaveLuxury(id);return}setView(null);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))};
  const quickAdd=(article:Product,size:string)=>{setCart(previous=>{const exists=previous.some(item=>item.productId===article.id&&item.size===size);return exists?previous.map(item=>item.productId===article.id&&item.size===size?{...item,quantity:Math.min(9,item.quantity+1)}:item):[...previous,{productId:article.id,size,quantity:1}]});commerceFeedback('bag',article);notify('Added to your selection')};
  const toggleWish=(id:string)=>{const exists=wishlist.includes(id);if(!exists){const article=products.find(p=>p.id===id);if(article)commerceFeedback('wish',article)}setWishlist(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);notify(exists?'Removed from saved pieces':'Saved to your collection')};
- return <SmoothScroll locked={view!==null||journalOpen||mobileNavOpen}>
+ return <SmoothScroll locked={!!piece||view!==null||journalOpen||mobileNavOpen}>
   <a className="skip-link" href="#main">Skip to content</a>
   <SiteNavigation luxury={luxury} bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} onMobileChange={setMobileNavOpen} search={query=>{setSearchSeed(query);setCategory('All pieces');setView('search')}}/>
-  {luxury?<LuxuryPage back={()=>leaveLuxury()} contact={()=>open('contact')}/>:<main id="main">
+  {luxury?<LuxuryPage back={()=>leaveLuxury()} piece={piece} show={showLuxury} close={dismissPiece} add={article=>{quickAdd(article,"One size");history.replaceState({},"","?collection=luxury");setPiece(undefined);open("bag")}}/>:<main id="main">
    <HeroSlideshow go={go}/>
    <ScrollTextSection text="The Kashmir collection"/>
    <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>The shawl rail</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
@@ -86,6 +104,6 @@ export default function App(){
    <ScrollCollection onQuickAdd={quickAdd} items={[runwayProducts[0],runwayProducts[4],products.find(p=>p.category==='Jackets')!]} onOpen={id=>select(products.findIndex(p=>p.id===id))}/>
   </main>}
   <SiteFooter open={open} catalog={catalog} go={go}/>
-  <ShopPanel closePanel={closePanel} initialQuery={searchSeed} view={view} setView={setView} selected={selected} select={select} category={category} setCategory={setCategory} wishlist={wishlist} toggleWish={toggleWish} cart={cart} setCart={setCart} notify={notify} go={go} message={toast}/><CommerceFeedback/><div className={'refined-toast '+(toast?'visible':'')} role="status"><Check size={15}/><span>{toast}</span></div>
+  <ShopPanel openLuxury={showLuxury} closePanel={closePanel} initialQuery={searchSeed} view={view} setView={setView} selected={selected} select={select} category={category} setCategory={setCategory} wishlist={wishlist} toggleWish={toggleWish} cart={cart} setCart={setCart} notify={notify} go={go} message={toast}/><CommerceFeedback/><div className={'refined-toast '+(toast?'visible':'')} role="status"><Check size={15}/><span>{toast}</span></div>
  </SmoothScroll>;
 }

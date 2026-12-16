@@ -25,6 +25,10 @@ async function prepareProductThumbnails(root = process.cwd()) {
     .webp({quality, alphaQuality:95, effort:5}).toBuffer();
    if (buffer.length <= 99000) break;
   }
+  for (let width = 448; buffer.length > 99000 && width >= 320; width -= 32) {
+   buffer = await sharp(file).rotate().resize({width, withoutEnlargement:true})
+    .webp({quality:64, alphaQuality:95, effort:5}).toBuffer();
+  }
   if (buffer.length > 99000) throw new Error('Thumbnail exceeds 99 KB after optimization: ' + source);
   await fs.writeFile(target, buffer);
   report.push({file:'public' + thumbnail, bytes:buffer.length});

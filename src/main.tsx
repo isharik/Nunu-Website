@@ -17,3 +17,5 @@ import './storefront-update.css';
 
 import './cream-theme.css';
 import './collection-weave.css';
+
+import './luxury.css';
