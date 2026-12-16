@@ -44,7 +44,7 @@ export default function SiteNavigation(p:Props){
      if(dx<0){
        if(mobile)setMobile(false);
        else returnFromEdit();
-     }else if(!mobile){
+     }else if(!mobile&&!p.luxury){
        setPanel(null);
        setMobile(true);
      }
@@ -57,7 +57,11 @@ export default function SiteNavigation(p:Props){
      document.removeEventListener('touchend',finish);
      document.removeEventListener('touchcancel',reset);
    };
- },[mobile]);
+ },[mobile,p.luxury]);
+ if(p.luxury)return <header className="lx-header">
+   <BrandMark/><span>The Luxury Edit</span>
+   <button onClick={()=>p.go('home')}><ArrowRight size={16}/>Main collection</button>
+ </header>;
  const matches=products.filter(item=>matchesSearch(item,query));
  const searchForm=<form className="heritage-nav-search" onSubmit={e=>{e.preventDefault();act(()=>p.search(query.trim()))}}><Search size={18}/><input ref={mobile?undefined:input} value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search products" placeholder={mobile?'Search by name or colour':'Try ivory, floral, or an article number'}/><button type="submit" aria-label="Show search results"><ArrowRight size={18}/></button></form>;
  const card=(index:number)=>{const item=products[index];return <button className="nav-product" key={item.id} onClick={()=>act(()=>p.select(index))}><span className="nav-product-photo"><ProductImage src={item.image} alt={item.name} width="180" height="220"/></span><span>{item.name}<ArrowUpRight size={13}/></span><small>{item.color} · View piece</small></button>};

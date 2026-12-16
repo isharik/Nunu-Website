@@ -1,3 +1,4 @@
+import {flushSync} from 'react-dom';
 import LuxuryPage from './components/luxury-page';
 import {luxuryProducts} from './luxury';
 import {useEffect,useState} from 'react';
@@ -26,6 +27,17 @@ const looks=runwayProducts.map(p=>({src:p.image,sideSrc:p.sideImage,backSrc:p.ba
 function useStored<T>(key:string,fallback:T,validate:(v:unknown)=>T){const [value,setValue]=useState<T>(()=>{try{return validate(JSON.parse(localStorage.getItem(key)||'null'))}catch{return fallback}});useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{/* Still usable when storage is disabled. */}},[key,value]);return [value,setValue] as const;}
 
 function luxuryId(){const id=new URLSearchParams(location.search).get('article');return luxuryProducts.find(item=>item.id===id)?.id}
+function fadeCollection(change:()=>void){
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches){change();return}
+   if(document.startViewTransition){
+     document.startViewTransition(()=>flushSync(change));
+   }else{
+     const root=document.getElementById('root')!;
+     root.animate([{opacity:1},{opacity:0}],180).finished.then(()=>{
+       flushSync(change);root.animate([{opacity:0},{opacity:1}],300);
+     });
+   }
+}
 export default function App(){
  const [piece,setPiece]=useState(luxuryId);
  const showLuxury=(id:string)=>{
@@ -45,14 +57,14 @@ export default function App(){
  const [luxury,setLuxury]=useState(()=>!!luxuryId()||new URLSearchParams(location.search).get('collection')==='luxury');
  useEffect(()=>{const previous=history.scrollRestoration;history.scrollRestoration='manual';return()=>{history.scrollRestoration=previous}},[]);
  useEffect(()=>{if(luxury)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))},[luxury]);
- useEffect(()=>{const sync=()=>{const params=new URLSearchParams(location.search);setPiece(luxuryId());setLuxury(!!luxuryId()||params.get('collection')==='luxury');const id=params.get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSelected(index);setView('product')}else {const state=history.state;setView(['catalog','search','wishlist','bag'].includes(state?.shopView)?state.shopView:null);if(state?.shopCategory)setCategory(state.shopCategory)}};window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[]);
+ useEffect(()=>{const sync=()=>{const params=new URLSearchParams(location.search);setPiece(luxuryId());setLuxury(!!luxuryId()||params.get('collection')==='luxury');const id=params.get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSelected(index);setView('product')}else {const state=history.state;setView(['catalog','search','wishlist','bag'].includes(state?.shopView)?state.shopView:null);if(state?.shopCategory)setCategory(state.shopCategory)}};const restore=()=>{const next=!!luxuryId()||new URLSearchParams(location.search).get('collection')==='luxury';if(next!==luxury)fadeCollection(sync);else sync()};window.addEventListener('popstate',restore);return()=>window.removeEventListener('popstate',restore)},[luxury]);
  // Mobile swipes switch views in place so Forward cannot reopen the edit.
  const setCollectionUrl=(url:string)=>{
    if(matchMedia('(max-width: 760px)').matches) history.replaceState(history.state,'',url);
    else history.pushState({},'',url);
  };
- const navigateLuxury=()=>{setCollectionUrl('?collection=luxury');setLuxury(true);setView(null);requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))};
- const leaveLuxury=(id='home')=>{setCollectionUrl(location.pathname);setLuxury(false);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}))};
+ const navigateLuxury=()=>fadeCollection(()=>{setCollectionUrl('?collection=luxury');setLuxury(true);setView(null);window.scrollTo({top:0,behavior:'instant'})});
+ const leaveLuxury=(id='home')=>fadeCollection(()=>{setCollectionUrl(location.pathname);setLuxury(false);window.scrollTo({top:0,behavior:'instant'});if(id!=='home')requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'instant'}))});
  const [journalOpen,setJournalOpen]=useState(false),[mobileNavOpen,setMobileNavOpen]=useState(false),[searchSeed,setSearchSeed]=useState('');
  const [view,setView]=useState<ShopView>(null),[selected,setSelected]=useState(0),[category,setCategory]=useState('All pieces'),[activeLook,setActiveLook]=useState(0),[toast,setToast]=useState('');
  const [cart,setCart]=useStored<CartItem[]>('kk-cart-v2',[],safeCart);
@@ -89,7 +101,7 @@ export default function App(){
  return <SmoothScroll locked={!!piece||view!==null||journalOpen||mobileNavOpen}>
   <a className="skip-link" href="#main">Skip to content</a>
   <SiteNavigation luxury={luxury} bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} onMobileChange={setMobileNavOpen} search={query=>{setSearchSeed(query);setCategory('All pieces');setView('search')}}/>
-  {luxury?<LuxuryPage back={()=>leaveLuxury()} piece={piece} show={showLuxury} close={dismissPiece} add={article=>{quickAdd(article,"One size");history.replaceState({},"","?collection=luxury");setPiece(undefined)}}/>:<main id="main">
+  {luxury?<LuxuryPage bag={()=>open('bag')} count={total} piece={piece} show={showLuxury} close={dismissPiece} add={article=>{quickAdd(article,"One size");history.replaceState({},"","?collection=luxury");setPiece(undefined)}}/>:<main id="main">
    <HeroSlideshow go={go}/>
    <ScrollTextSection text="The Kashmir collection"/>
    <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>The shawl rail</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
