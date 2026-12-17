@@ -328,3 +328,22 @@
 }
 .catalog-panel .shop-modal-header .control-button:focus-visible { outline-offset:-3px }
 .catalog-panel:not(.phone-catalog) .filter-selects select { min-height:42px }
+
+/* Phone long presses should leave the storefront and its images undisturbed. */
+@media (hover:none) and (pointer:coarse) and (max-width:760px),
+       (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:500px) {
+  body, body * {
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+  }
+  img, video, svg {
+    -webkit-user-drag:none;
+    -webkit-touch-callout:none;
+  }
+  body :is(input, textarea, select, [contenteditable]:not([contenteditable="false"]), [contenteditable="true"] *) {
+    -webkit-user-select:text;
+    user-select:text;
+    -webkit-touch-callout:default;
+  }
+}

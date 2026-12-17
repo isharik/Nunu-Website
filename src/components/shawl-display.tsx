@@ -40,7 +40,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
  const choose=(index:number)=>{
   setSelected(index);
   const photo=visual.current?.querySelector('img');
-  if(photo?.dataset.imageReady==='true' && window.matchMedia('(max-width:1000px) and (prefers-reduced-motion:no-preference)').matches){
+  if(photo?.dataset.imageReady==='true' && window.matchMedia('(prefers-reduced-motion:no-preference)').matches){
    const src=photo.currentSrc;
    setLift(previous=>({src,index,key:(previous?.key??0)+1}));
   }
@@ -56,7 +56,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
    <div className="shawl-visual" ref={visual} data-piece={current.position}>
    <ProductImage className="shawl-still-life" src="/images/shawl-studio.avif" alt="Ivory botanical, midnight floral and crimson shawls draped across round white plinths" sizes="(max-width: 1000px) 100vw, 64vw" width="1672" height="941"/>
    <svg className="shawl-products" viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid meet" role="group" aria-label="Shop the displayed shawls">
-    {/* Reuse the loaded responsive source, isolating just the tapped fabric. */}
+    {/* Reuse the loaded responsive source, isolating just the selected fabric. */}
     {lift && lift.index===selected && <g key={lift.key} aria-hidden="true" pointerEvents="none">
      <defs><clipPath id={clipId}><path d={current.path}/></clipPath></defs>
      <g className="shawl-lift" clipPath={`url(#${clipId})`} onAnimationEnd={()=>setLift(null)}>
@@ -64,7 +64,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
      </g>
     </g>}
     {pieces.map((piece,index)=><g key={piece.image}>
-     <path d={piece.path} role="button" tabIndex={0} aria-label={'View '+piece.name} aria-pressed={selected===index} className="shawl-hit" onPointerEnter={event=>{if(event.pointerType==='mouse')setSelected(index)}} onFocus={()=>setSelected(index)} onClick={()=>open(index)} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open(index)}}}/>
+     <path d={piece.path} role="button" tabIndex={0} aria-label={'View '+piece.name} aria-pressed={selected===index} className="shawl-hit" onPointerEnter={event=>{if(event.pointerType==='mouse')choose(index)}} onFocus={()=>setSelected(index)} onClick={()=>open(index)} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open(index)}}}/>
     </g>)}
 
    </svg>

@@ -33,3 +33,14 @@ document.addEventListener('keydown', event => {
     document.documentElement.setAttribute('data-keyboard-input', '')
   }
 }, true)
+
+// Android can open a native image menu even with CSS selection disabled.
+const phoneTouch = window.matchMedia(
+  '(hover:none) and (pointer:coarse) and (max-width:760px), ' +
+  '(hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:500px)'
+)
+document.addEventListener('contextmenu', event => {
+  if (!phoneTouch.matches || !(event.target instanceof Element)) return
+  if (event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return
+  event.preventDefault()
+})
