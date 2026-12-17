@@ -96,3 +96,19 @@
 @media (max-width: 360px) {
   .craft-photo-caption {display: none;}
 }
+
+/* Keep the film and its caption together in a compact editorial panel. */
+@media(min-width:761px){
+ .craftsmanship{height:min(680px,calc(100svh - var(--header) - 32px));min-height:470px;grid-template-columns:minmax(0,1fr) minmax(370px,46%)}
+}
+.shawl-story{width:calc(100% - clamp(40px,6vw,104px));max-width:670px;align-self:center;padding:24px 0}
+.shawl-story h3{font-size:clamp(30px,2.8vw,47px);line-height:1.08;margin:10px 0 17px;min-height:1.08em;display:flex;align-items:flex-end;text-wrap:balance}
+.shawl-caption{padding-top:12px;font-size:clamp(13px,.95vw,16px);line-height:1.6;min-height:calc(3.2em + 12px);margin-bottom:8px}
+.shawl-story>a{font-size:11px;min-height:32px}
+.shawl-screen{overflow:hidden;border-radius:3px}
+@media(max-width:760px){
+ .craftsmanship{min-height:0;grid-template-rows:clamp(200px,30svh,280px) auto}
+ .shawl-story{width:calc(100% - 36px);max-width:520px;padding:22px 0 18px}
+ .shawl-story h3{font-size:32px;min-height:1.08em;margin:6px 0 13px}
+ .shawl-caption{font-size:13px;padding-top:10px;min-height:calc(3.1em + 10px);margin-bottom:3px}
+}

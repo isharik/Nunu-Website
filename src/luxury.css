@@ -100,3 +100,11 @@
 
 .lx-cover>img{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent)}
 @media(max-width:700px){.lx-cover>img{mask-image:linear-gradient(0deg,#000 0%,#000 42%,transparent 65%)}.lx-cover:before{background:linear-gradient(90deg,#faf5e9dc,#faf5e975 60%,transparent)}}
+
+/* Blend from the photograph's actual edge, without a contain-box seam. */
+.lx-cover>img{inset:0 0 0 auto;width:auto;height:100%;max-width:none;aspect-ratio:3/1;object-fit:fill;mask-image:linear-gradient(90deg,transparent,#000 32%,#000 94%,transparent)}
+.lx-cover:before{background:linear-gradient(90deg,#f9efdf66,transparent 65%)}
+@media(max-width:700px){
+ .lx-cover>img{inset:auto -10% 0 auto;width:140%;height:auto;aspect-ratio:3/1;mask-image:linear-gradient(180deg,transparent,#000 34%)}
+ .lx-cover:before{background:linear-gradient(90deg,#f9efdfd9,#f9efdf75 58%,transparent)}
+}

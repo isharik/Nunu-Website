@@ -5,11 +5,11 @@ import {ArrowUpRight} from 'lucide-react';
 // Scene boundaries in the supplied 41-second film. Keep captions tied to media
 // time so they stay in sync during buffering and on each loop.
 const steps = [
-  {start: 0, title: 'Combing the down', text: 'In the highlands, herders comb fine winter down from the goats’ coats.'},
-  {start: 10, title: 'Sorting by hand', text: 'An artisan picks out the coarse hairs by hand, leaving a tuft of fine pashmina.'},
-  {start: 20, title: 'Spinning the yarn', text: 'As the wheel turns, the spinner draws out the fibres and twists them into yarn.'},
-  {start: 31.4, title: 'Preparing the cloth', text: 'The woven shawl is washed and spread flat for stitching.'},
-  {start: 35.5, title: 'The final stitches', text: 'The needle traces a flowering border, one small stitch at a time.'},
+  {start: 0, title: 'Gathering fine fibres', text: 'Herders gently comb the goats’ soft winter undercoat, gathering the fibres for pashmina.'},
+  {start: 10, title: 'Selecting soft fibres', text: 'An artisan picks out the coarse hairs by hand, leaving a tuft of fine pashmina.'},
+  {start: 20, title: 'Spinning into yarn', text: 'As the wheel turns, the spinner draws out the fibres and twists them into yarn.'},
+  {start: 31.4, title: 'Finishing the weave', text: 'The woven shawl is washed and spread flat for stitching.'},
+  {start: 35.5, title: 'Embroidering the border', text: 'The needle traces a flowering border, one small stitch at a time.'},
 ];
 
 export default function ShawlFilm() {
@@ -63,7 +63,7 @@ export default function ShawlFilm() {
           <span>From fibre to shawl</span>
           <span>0{index + 1} / 0{steps.length}</span>
         </div>
-        <h3 key={index} id="shawl-film-title">{step.title}.</h3>
+        <h3 key={index} id="shawl-film-title">{step.title}</h3>
       </header>
       <div className="shawl-player" ref={frame}>
         <div className="shawl-screen">
