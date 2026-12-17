@@ -84,3 +84,28 @@
  .textile-dialog>.rail-detail-close:after,
  .shawl-product-modal .shop-modal-header>.control-button:after{content:'';position:absolute;inset:-4px}
 }
+
+@media(max-width:760px){
+ html{overscroll-behavior-x:none}
+ .shop-modal.phone-catalog .shop-modal-header{height:auto;min-height:52px;padding:4px 10px 4px 16px;gap:8px}
+ .phone-catalog .catalog-title{display:flex;align-items:center;gap:10px;min-width:0}
+ .phone-catalog .catalog-title h2{font:500 clamp(22px,6.5vw,28px)/1.05 'Cormorant Garamond',serif;letter-spacing:-.025em;margin:0;color:#303d30}
+ .phone-catalog .catalog-title span{font-size:12px;color:#57594d;white-space:nowrap}
+ .phone-catalog .shop-modal-header .control-button{width:44px;height:44px;flex:none}
+ .phone-catalog .shop-modal-header .control-button:focus:not(:focus-visible){outline:none}
+ .shop-modal.phone-catalog .shop-modal-body{padding:12px 14px 24px}
+ .phone-catalog .shop-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0 0 14px}
+ .phone-catalog .shop-search,.phone-catalog .catalog-filter-toggle{display:flex;align-items:center;gap:7px;border:1px solid #d8d5c8;background:#fffdf7;min-width:0;padding:0 10px;border-radius:8px;height:44px;color:#344132}
+ .phone-catalog .shop-search svg{flex:none}
+ .phone-catalog .shop-search input{min-width:0;font-size:16px;padding:0}
+ .phone-catalog .shop-search input::placeholder{color:#626459;font-size:14px}
+ .phone-catalog .catalog-filter-toggle{font-size:13px;font-weight:600}
+ .phone-catalog .catalog-filter-toggle[aria-expanded=true]{background:#344132;color:#fffdf7}
+ .catalog-filter-toggle span{font-size:11px;background:#ede9da;color:#344132;border-radius:50%;width:18px;line-height:18px}
+ .phone-catalog .filter-selects[hidden]{display:none}
+ .phone-catalog .filter-selects{grid-column:1/-1;margin:4px 0 0;gap:8px}
+ .phone-catalog .filter-selects>label{gap:4px}
+ .phone-catalog .filter-selects>label>span{font-size:12px;color:#46493f}
+ .phone-catalog .filter-selects select{font-size:13px;border-radius:6px;min-height:44px}
+ .shop-modal.product-modal.is-closing{animation-fill-mode:forwards;pointer-events:none}
+}

@@ -122,7 +122,16 @@ export default function App(){
    open('product');
  };
  const closePanel=()=>{
-   if(view==='product' && history.state?.productOverlay){history.back();return}
+   if(view==='product' && history.state?.productOverlay){
+     // Remove the article before the browser caches this entry for Forward.
+     if(matchMedia('(max-width: 760px)').matches){
+       const url=new URL(location.href);
+       url.searchParams.delete('article');
+       history.replaceState({productOverlay:true},'',url);
+     }
+     history.back();
+     return;
+   }
    const url=new URL(location.href);url.searchParams.delete('article');
    history.replaceState({},'',url);setView(null);
  };

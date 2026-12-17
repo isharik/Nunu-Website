@@ -31,7 +31,7 @@ export default function SiteNavigation(p:Props){
  // Observe gestures without taking over vertical scrolling or image swipes.
  useEffect(()=>{
    let start:Touch|null=null;
-   const reset=()=>{start=null};
+   const reset=()=>{start=null;document.removeEventListener('touchmove',move)};
    const begin=(e:TouchEvent)=>{
      reset();
      if(e.touches.length!==1 || !matchMedia('(max-width: 760px)').matches ||
@@ -41,6 +41,14 @@ export default function SiteNavigation(p:Props){
      if(!mobile && (document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]') ||
        (e.target as Element).closest('[data-lenis-prevent]')))return;
      start=e.touches[0];
+     if(!p.luxury)document.addEventListener('touchmove',move,{passive:false});
+   };
+   // Keep horizontal menu swipes out of the browser's history preview.
+   const move=(e:TouchEvent)=>{
+     if(!start || e.touches.length!==1 || !e.cancelable || p.luxury)return;
+     const touch=e.touches[0];
+     const dx=Math.abs(start.clientX-touch.clientX);
+     if(dx>6 && dx>Math.abs(start.clientY-touch.clientY)*2.5)e.preventDefault();
    };
    const finish=(e:TouchEvent)=>{
      const first=start;
@@ -63,6 +71,7 @@ export default function SiteNavigation(p:Props){
    document.addEventListener('touchcancel',reset);
    return ()=>{
      document.removeEventListener('touchstart',begin);
+     document.removeEventListener('touchmove',move);
      document.removeEventListener('touchend',finish);
      document.removeEventListener('touchcancel',reset);
    };
