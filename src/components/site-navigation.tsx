@@ -89,7 +89,7 @@ export default function SiteNavigation(p:Props){
  </header>{panel&&<button className="heritage-nav-scrim" tabIndex={-1} aria-label="Close navigation" onClick={()=>setPanel(null)}/>}
  <dialog ref={drawer} className="heritage-mobile-dialog shop-menu" data-lenis-prevent aria-labelledby="mobile-nav-title"
    onClick={e=>{if(e.target===drawer.current && e.clientX<e.currentTarget.getBoundingClientRect().left)close()}}
-   onCancel={e=>{e.preventDefault();close()}} onClose={()=>setMobile(false)}>
+   onCancel={e=>{e.preventDefault();close()}} onClose={event=>{if(!event.currentTarget.open)setMobile(false)}}>
    <div className="menu-heading">
      <span id="mobile-nav-title">Kashmir Handicrafts</span>
      <button autoFocus onClick={close} aria-label="Close navigation"><X size={21}/></button>
