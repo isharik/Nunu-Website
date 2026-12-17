@@ -53,7 +53,7 @@ export default function ShopPanel(p:Props){
  const changeQty=(id:string,size:string,delta:number)=>p.setCart(prev=>prev.map(x=>x.productId===id&&x.size===size?{...x,quantity:Math.max(1,Math.min(9,x.quantity+delta))}:x));
  const remove=(id:string,size:string)=>{p.setCart(prev=>prev.filter(x=>x.productId!==id||x.size!==size));p.notify('Piece removed from your selection')};
  const drawer=p.view==='bag'||p.view==='menu';
- return <dialog data-lenis-prevent="" ref={dialog} aria-labelledby="shop-panel-title" className={`shop-modal ${drawer?'shop-drawer':''} ${p.view==='product'?'product-modal '+(products[p.selected].category==='Bags'?'bag-product-modal':''):''} ${p.view==='order'?'order-modal':''} ${p.view==='contact'?'contact-modal':''} ${closing?'is-closing':''}`} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===dialog.current)close()}}>
+ return <dialog data-lenis-prevent="" ref={dialog} aria-labelledby="shop-panel-title" className={`shop-modal ${drawer?'shop-drawer':''} ${p.view==='product'?'product-modal '+(products[p.selected].category==='Bags'?'bag-product-modal':products[p.selected].category==='Shawls'?'shawl-product-modal':''):''} ${p.view==='order'?'order-modal':''} ${p.view==='contact'?'contact-modal':''} ${closing?'is-closing':''}`} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===dialog.current)close()}}>
   <div className="shop-modal-frame">
    <div className="shop-modal-header">{phone && p.view==='product' ? <div className="phone-articles" role="group" aria-label="Browse other products">
      <button aria-label="Previous article" disabled={!p.selected} onClick={()=>p.select(p.selected-1)}><ChevronLeft size={18}/></button>

@@ -14,6 +14,12 @@ export default function SiteNavigation(p:Props){
  const root=useRef<HTMLElement>(null),drawer=useRef<HTMLDialogElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),trigger=useRef<HTMLButtonElement|null>(null),input=useRef<HTMLInputElement>(null);
  const close=()=>{setPanel(null);setMobile(false)};
  const act=(fn:()=>void)=>{close();fn()};
+ // Keep the phone menu in the modal stack so closing shopping returns here.
+ const shopAct=(fn:()=>void)=>{
+   if(mobile&&window.matchMedia('(max-width: 760px)').matches){setPanel(null);fn()}
+   else act(fn);
+ };
+ useEffect(()=>{if(p.luxury)setMobile(false)},[p.luxury]);
  const cancelHover=()=>{if(timer.current)clearTimeout(timer.current)};
  const browse=(name:string)=>act(()=>name==='Shawls'?p.go('shawls'):p.catalog(name==='Collection'?'All pieces':name));
  useEffect(()=>{const outside=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))setPanel(null)};const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setPanel(null);trigger.current?.focus()}};document.addEventListener('pointerdown',outside);document.addEventListener('keydown',key);return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',key);cancelHover()}},[]);
@@ -63,7 +69,7 @@ export default function SiteNavigation(p:Props){
    <button onClick={()=>p.go('home')}><ArrowRight size={16}/>Main collection</button>
  </header>;
  const matches=products.filter(item=>matchesSearch(item,query));
- const searchForm=<form className="heritage-nav-search" onSubmit={e=>{e.preventDefault();act(()=>p.search(query.trim()))}}><Search size={18}/><input ref={mobile?undefined:input} value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search products" placeholder={mobile?'Search by name or colour':'Try ivory, floral, or an article number'}/><button type="submit" aria-label="Show search results"><ArrowRight size={18}/></button></form>;
+ const searchForm=<form className="heritage-nav-search" onSubmit={e=>{e.preventDefault();shopAct(()=>p.search(query.trim()))}}><Search size={18}/><input ref={mobile?undefined:input} value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search products" placeholder={mobile?'Search by name or colour':'Try ivory, floral, or an article number'}/><button type="submit" aria-label="Show search results"><ArrowRight size={18}/></button></form>;
  const card=(index:number)=>{const item=products[index];return <button className="nav-product" key={item.id} onClick={()=>act(()=>p.select(index))}><span className="nav-product-photo"><ProductImage src={item.image} alt={item.name} width="180" height="220"/></span><span>{item.name}<ArrowUpRight size={13}/></span><small>{item.color} · View piece</small></button>};
  return <><header ref={root} className={'heritage-nav '+(panel?'has-panel':'')+(hidden&&!panel&&!mobile?' nav-hidden':'')} onPointerLeave={()=>{cancelHover();timer.current=setTimeout(()=>setPanel(null),280)}} onPointerEnter={cancelHover} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setPanel(null)}}>
   <div className="heritage-nav-bar"><button className="heritage-mobile-trigger" onClick={()=>setMobile(true)} aria-label="Open navigation" aria-expanded={mobile}><Menu size={21}/><span>Menu</span></button><a className="heritage-nav-brand" href="#home" aria-label="Kashmir Handicrafts home" onClick={event=>{event.preventDefault();act(()=>p.go('home'))}}><BrandMark/></a><nav className="heritage-nav-links" aria-label="Main navigation">{categories.map(name=><button key={name} aria-expanded={panel===name} aria-controls="heritage-navigation-panel" className={panel===name?'is-open':''} onPointerEnter={e=>{if(e.pointerType!=='mouse')return;cancelHover();timer.current=setTimeout(()=>setPanel(name),150)}} onClick={e=>{cancelHover();trigger.current=e.currentTarget;setPanel(panel===name?null:name)}} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();trigger.current=e.currentTarget;setPanel(name);requestAnimationFrame(()=>root.current?.querySelector<HTMLButtonElement>('.heritage-nav-panel button')?.focus())}}}>{name}<ChevronDown size={12}/></button>)}<button onPointerEnter={()=>{cancelHover();setPanel(null)}} onClick={()=>act(()=>p.go('bags'))}>Bags</button><button className="nav-luxury-link" onPointerEnter={()=>{cancelHover();setPanel(null)}} onClick={()=>act(()=>p.go('luxury'))}>Luxury <span>✧</span></button><span className="nav-link-rule"/>{[['Our Kashmir','kashmir'],['Craftsmanship','craftsmanship']].map(([label,id])=><button key={id} aria-current={section===id?'location':undefined} onPointerEnter={()=>{cancelHover();setPanel(null)}} onClick={()=>act(()=>p.go(id))}>{label}</button>)}</nav><div className="heritage-nav-utilities"><button className={panel==='Search'?'is-open':''} aria-label="Search products" aria-expanded={panel==='Search'} onClick={e=>{trigger.current=e.currentTarget;cancelHover();setPanel(panel==='Search'?null:'Search')}}><Search size={19}/><span className="nav-search-word">Find a piece</span></button><button className="heritage-save" aria-label={`Saved pieces, ${p.savedCount}`} onClick={()=>act(()=>p.open('wishlist'))}><Heart size={19}/>{p.savedCount>0&&<i/>}</button><button className="heritage-bag" aria-label={`Shopping bag, ${p.bagCount} pieces`} onClick={()=>act(()=>p.open('bag'))}><ShoppingBag size={18}/><span className="bag-word">Bag</span><b>{p.bagCount}</b></button></div></div>
@@ -78,19 +84,19 @@ export default function SiteNavigation(p:Props){
    </div>
    {searchForm}
    {query.trim()&&<div className="mobile-search-suggestions" aria-label="Search suggestions" aria-live="polite">
-    {matches.slice(0,4).map(item=><button key={item.id} onClick={()=>act(()=>p.select(products.indexOf(item)))}><ProductImage src={item.image} alt="" width="35" height="46"/><span>{item.name}<small>{item.category}</small></span><ChevronRight size={15}/></button>)}
-    {matches.length?<button className="search-all" onClick={()=>act(()=>p.search(query))}>See all {matches.length} results<ArrowRight size={15}/></button>:<p>No matches. Try suits, shawls or bags.</p>}
+    {matches.slice(0,4).map(item=><button key={item.id} onClick={()=>shopAct(()=>p.select(products.indexOf(item)))}><ProductImage src={item.image} alt="" width="35" height="46"/><span>{item.name}<small>{item.category}</small></span><ChevronRight size={15}/></button>)}
+    {matches.length?<button className="search-all" onClick={()=>shopAct(()=>p.search(query))}>See all {matches.length} results<ArrowRight size={15}/></button>:<p>No matches. Try suits, shawls or bags.</p>}
    </div>}
    <div className="menu-shortcuts">
-     <button onClick={()=>act(()=>p.open('wishlist'))}><Heart size={18}/>Saved <span>{p.savedCount}</span></button>
-     <button onClick={()=>act(()=>p.open('bag'))}><ShoppingBag size={18}/>Bag <span>{p.bagCount}</span></button>
+     <button onClick={()=>shopAct(()=>p.open('wishlist'))}><Heart size={18}/>Saved <span>{p.savedCount}</span></button>
+     <button onClick={()=>shopAct(()=>p.open('bag'))}><ShoppingBag size={18}/>Bag <span>{p.bagCount}</span></button>
    </div>
    <nav className="menu-shop" aria-label="Shop by category">
-     {categories.map(name=><button key={name} onClick={()=>act(()=>p.catalog(name==='Collection'?'All pieces':name))}>
+     {categories.map(name=><button key={name} onClick={()=>shopAct(()=>p.catalog(name==='Collection'?'All pieces':name))}>
        <ProductImage sizes="46px" src={'/images/nav-craft-'+name.toLowerCase()+'.webp'} width="46" height="46" alt=""/>
        {name==='Collection'?'Shop all pieces':name}<ChevronRight size={17}/>
      </button>)}
-     <button onClick={()=>act(()=>p.go('bags'))}><ProductImage sizes="46px" src="/images/bags/bag-001-cutout.webp" width="46" height="46" alt=""/>Bags<ChevronRight size={17}/></button>
+     <button onClick={()=>window.matchMedia('(max-width: 760px)').matches?shopAct(()=>p.catalog('Bags')):act(()=>p.go('bags'))}><ProductImage sizes="46px" src="/images/bags/bag-001-cutout.webp" width="46" height="46" alt=""/>Bags<ChevronRight size={17}/></button>
      <div className="mobile-bag-subcategories">{bagCategories.map(c=><button key={c} onClick={()=>act(()=>p.catalog(c))}>{c}</button>)}</div>
      <button className="menu-edit" onClick={()=>act(()=>p.go('luxury'))}>The Luxury Edit<ArrowUpRight size={18}/></button>
    </nav>

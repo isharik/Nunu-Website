@@ -66,3 +66,21 @@
  .rail-heading-detail{display:block;margin-top:12px;font-size:9px}
  .shawl-section .rail-section-heading h2{font-size:41px}
 }
+
+@media(max-width:760px){
+ .mobile-bag-subcategories{display:none}
+ /* Modal focus restoration after a tap should not draw a garment-sized ring.
+    Keyboard navigation clears this flag and retains the normal focus outline. */
+ .shawl-rail[data-pointer-focus] [data-garment]:focus{outline:none!important;box-shadow:none}
+ .textile-dialog>.rail-detail-close,
+ .shawl-product-modal .shop-modal-header>.control-button{
+   position:relative;width:36px;min-width:36px;height:36px;min-height:36px;
+   padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none;
+ }
+ .textile-dialog>.rail-detail-close{position:fixed}
+ .textile-dialog>.rail-detail-close>span{display:none}
+ .textile-dialog>.rail-detail-close svg,
+ .shawl-product-modal .shop-modal-header>.control-button svg{width:16px;height:16px}
+ .textile-dialog>.rail-detail-close:after,
+ .shawl-product-modal .shop-modal-header>.control-button:after{content:'';position:absolute;inset:-4px}
+}

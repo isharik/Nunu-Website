@@ -561,6 +561,17 @@ export function ClothingRailHero({
   const [playing, setPlaying] = React.useState(autoplay);
   const [lifted, setLifted] = React.useState(null as number | null);
   const returnFocus = React.useRef(null as number | null);
+  const [pointerFocus, setPointerFocus] = React.useState(false);
+  React.useEffect(() => {
+    const pointer = () => setPointerFocus(window.matchMedia('(max-width: 760px)').matches);
+    const keyboard = () => setPointerFocus(false);
+    document.addEventListener('pointerdown', pointer, true);
+    document.addEventListener('keydown', keyboard, true);
+    return () => {
+      document.removeEventListener('pointerdown', pointer, true);
+      document.removeEventListener('keydown', keyboard, true);
+    };
+  }, []);
   const pendingOpen = React.useRef(-1);
   const pointer = React.useRef({ id: -1, index: -1, x: 0, y: 0, t: 0, moved: false, kind: "", swipe: 0, lastX: 0, lastT: 0, v: 0 });
   const sideWidths = React.useMemo(() => items.map((item) => (item.image ? (item.sideImage ? 0.3 : 0.80) : SIDE[item.kind ?? "tee"].width)), [items]);
@@ -928,6 +939,7 @@ export function ClothingRailHero({
     <section
       {...rest}
       data-slot="clothing-rail-hero"
+      data-pointer-focus={pointerFocus || undefined}
       data-mode={size.carousel ? "carousel" : "rail"}
       data-active={active ?? ""}
       aria-roledescription="clothing rail"
@@ -1212,8 +1224,8 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
   return createPortal(
     <div data-lenis-prevent="" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="textile-dialog fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-6 text-foreground" onKeyDown={onKeyDown}>
       <div aria-hidden="true" className={`absolute inset-0 bg-background/90 backdrop-blur-xl transition-opacity duration-300 motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`} onClick={dismiss} />
-      <button ref={closeRef} type="button" onClick={dismiss} className={`absolute right-5 top-5 z-10 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium tracking-wide text-muted-foreground outline-none transition-[opacity,color] duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`}>
-        {labels.close}
+      <button ref={closeRef} type="button" aria-label={labels.close} onClick={dismiss} className={`rail-detail-close absolute right-5 top-5 z-10 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium tracking-wide text-muted-foreground outline-none transition-[opacity,color] duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`}>
+        <span>{labels.close}</span>
         <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M3 3l10 10M13 3L3 13" /></svg>
       </button>
       <div className="relative grid w-full max-w-5xl items-center gap-10 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
