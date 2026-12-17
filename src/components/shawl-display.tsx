@@ -20,7 +20,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
    const scale=Math.min(element.clientWidth/1664,element.clientHeight/936);
    const x=element.clientWidth-1664*scale;
    const y=(element.clientHeight-936*scale)/2;
-   setMarker({left:Math.max(85,Math.min(element.clientWidth-85,x+[650,1100,1490][selected]*scale)),top:y+[889,826,659][selected]*scale});
+   setMarker({left:Math.max(85,Math.min(element.clientWidth-85,x+[650,1100,1550][selected]*scale)),top:y+[889,826,755][selected]*scale});
   };
   measure();
   const observer=new ResizeObserver(measure);observer.observe(element);
@@ -58,7 +58,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
     <button type="button" className="shawl-all" onClick={catalog}>All shawls <ArrowUpRight size={15}/></button></div>
    </div>
 
-   <div className="shawl-selection-tray"><button type="button" className="shawl-near-selection" style={marker} onClick={()=>open(selected)}><span className="shawl-seal" aria-hidden="true"><Check size={12}/></span><span className="shawl-seal-copy"><strong>{["Ivory","Midnight","Crimson"][selected]}</strong><small>Selected shawl</small></span></button></div>
+   <div className="shawl-selection-tray"><button type="button" className="shawl-near-selection" style={marker} onClick={()=>open(selected)}><span className="shawl-seal" aria-hidden="true"><Check size={12}/></span><span className="shawl-seal-copy"><strong>{["Ivory","Midnight","Crimson"][selected]}</strong></span></button></div>
   </div>
  </section><div className="shawl-transition" aria-hidden="true"><div className="shawl-ribbon"/></div></>;
 }

@@ -272,3 +272,10 @@
 @media(max-width:1000px){
  .shawl-still-life{mask-image:linear-gradient(180deg,#000 91%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 91%,transparent);mask-composite:add;-webkit-mask-composite:source-over}
 }
+
+/* Compact embroidered selection tag */
+.shawl-selection-tray .shawl-near-selection{min-width:112px;min-height:32px;padding:7px 15px;gap:8px;border-radius:4px;box-shadow:inset 0 1px 1px #ffffff10,0 2px 5px #382c1712}
+.shawl-near-selection:before{content:"";position:absolute;inset:3px;border:1px dashed #c8ac706e;border-radius:2px;pointer-events:none}
+.shawl-selection-tray .shawl-seal{border:0;transform:none;width:14px;height:14px}
+.shawl-near-selection .shawl-seal svg{transform:none;width:13px;height:13px;color:#dfce9e;filter:drop-shadow(0 1px 0 #102519)}
+.shawl-selection-tray .shawl-seal-copy strong{font-size:18px;line-height:1;letter-spacing:.025em;color:#f8efd9;text-shadow:0 1px 0 #142a1b}

@@ -28,9 +28,9 @@ export function KashmirJournal({onModalChange}:{onModalChange:(open:boolean)=>vo
 }
 
 export function Craftsmanship(){
- return <section id="craftsmanship" className="craftsmanship craft-photo-edition" aria-labelledby="craft-title">
+ return <div className="craft-textile-frame"><section id="craftsmanship" className="craftsmanship craft-photo-edition" aria-labelledby="craft-title">
   <div className="craft-maker-photo"><ProductImage sizes="(max-width:760px) 100vw, 700px" src="/images/sozni-artisan.webp" alt="Close-up of a shawl maker's hands working fine embroidery into patterned cloth" loading="lazy" width="1080" height="1920" data-source="client"/><div className="craft-photo-shade"/><div className="craft-photo-heading"><span className="eyebrow">Craftsmanship / Kashmir</span><h2 id="craft-title">The work<br/>of the hand.</h2></div><div className="craft-photo-caption"><span>Sozni · Hand embroidery</span><p>A quiet conversation<br/>between needle and cloth.</p></div></div>
   <ShawlFilm/>
- </section>;
+ </section></div>;
 }
 export function PhotoCredits(){return <div className="journal-source-line">Our Kashmir photographs: {photographs.map((photo,index)=><span key={photo.file}>{index>0?' · ':''}<a href={source(photo.file)} target="_blank" rel="noreferrer">{photo.author}</a> (<a href={'https://creativecommons.org/licenses/by-sa/'+photo.license+'/'} target="_blank" rel="noreferrer">CC BY-SA {photo.license}</a>)</span>)}. Images resized; grid crops applied.</div>}
