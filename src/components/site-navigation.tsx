@@ -5,12 +5,13 @@ import BrandMark from './brand-mark';
 import NavigationCraft from './navigation-craft';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
 import {products,matchesSearch,colourValue,bagCategories} from '../shop';
-type Props={luxury:boolean;bagCount:number;savedCount:number;catalog:(category?:string)=>void;select:(index:number)=>void;go:(id:string)=>void;search:(query:string)=>void;open:(view:'bag'|'wishlist'|'contact')=>void;onMobileChange:(open:boolean)=>void;};
+type Props={luxury:boolean;bagCount:number;savedCount:number;catalog:(category?:string)=>void;select:(index:number)=>void;go:(id:string)=>void;search:(query:string)=>void;open:(view:'bag'|'wishlist'|'contact')=>void;mobile:boolean;onMobileChange:(open:boolean)=>void;};
 const categories=['Collection','Suits','Shawls','Jackets'];
 export default function SiteNavigation(p:Props){
+ const {mobile,onMobileChange:setMobile}=p;
  const [hidden,setHidden]=useState(false),reduced=useReducedMotion();
  useEffect(()=>{let last=window.scrollY;const scroll=()=>{const y=window.scrollY;if(Math.abs(y-last)<8)return;setHidden(y>180&&y>last);last=y};window.addEventListener('scroll',scroll,{passive:true});return()=>window.removeEventListener('scroll',scroll)},[]);
- const [panel,setPanel]=useState<string|null>(null),[query,setQuery]=useState(''),[mobile,setMobile]=useState(false),[section,setSection]=useState('home');
+ const [panel,setPanel]=useState<string|null>(null),[query,setQuery]=useState(''),[section,setSection]=useState('home');
  const root=useRef<HTMLElement>(null),drawer=useRef<HTMLDialogElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),trigger=useRef<HTMLButtonElement|null>(null),input=useRef<HTMLInputElement>(null);
  const close=()=>{setPanel(null);setMobile(false)};
  const act=(fn:()=>void)=>{close();fn()};
@@ -24,7 +25,7 @@ export default function SiteNavigation(p:Props){
  const browse=(name:string)=>act(()=>name==='Shawls'?p.go('shawls'):p.catalog(name==='Collection'?'All pieces':name));
  useEffect(()=>{const outside=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))setPanel(null)};const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setPanel(null);trigger.current?.focus()}};document.addEventListener('pointerdown',outside);document.addEventListener('keydown',key);return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',key);cancelHover()}},[]);
  useEffect(()=>{if(panel==='Search')input.current?.focus()},[panel]);
- useEffect(()=>{p.onMobileChange(mobile);if(mobile){drawer.current?.showModal()}else drawer.current?.close();return()=>p.onMobileChange(false)},[mobile,p.onMobileChange]);
+ useEffect(()=>{if(mobile)drawer.current?.showModal();else drawer.current?.close()},[mobile]);
  useEffect(()=>{const ids=['home','runway','shawls','kashmir','craftsmanship'];const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible[0])setSection(visible[0].target.id)},{rootMargin:'-15% 0px -45% 0px',threshold:[0,.2,.5]});ids.forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el)});return()=>observer.disconnect()},[]);
  const returnFromEdit=useEffectEvent(()=>{if(p.luxury)p.go('home')});
  // Observe gestures without taking over vertical scrolling or image swipes.
@@ -49,7 +50,8 @@ export default function SiteNavigation(p:Props){
      if(Math.abs(dx)<=Math.max(64,innerWidth*.18) || Math.abs(dx)<=Math.abs(first.clientY-last.clientY)*2.5)return;
      if(dx<0){
        if(mobile)setMobile(false);
-       else returnFromEdit();
+       else if(p.luxury)returnFromEdit();
+       else setMobile(true);
      }else if(!mobile&&!p.luxury){
        setPanel(null);
        setMobile(true);
@@ -63,7 +65,7 @@ export default function SiteNavigation(p:Props){
      document.removeEventListener('touchend',finish);
      document.removeEventListener('touchcancel',reset);
    };
- },[mobile,p.luxury]);
+ },[mobile,p.luxury,setMobile]);
  if(p.luxury)return <header className="lx-header">
    <BrandMark/><span>The Luxury Edit</span>
    <button onClick={()=>p.go('home')}><ArrowRight size={16}/>Main collection</button>

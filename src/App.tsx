@@ -57,7 +57,39 @@ export default function App(){
  const [luxury,setLuxury]=useState(()=>!!luxuryId()||new URLSearchParams(location.search).get('collection')==='luxury');
  useEffect(()=>{const previous=history.scrollRestoration;history.scrollRestoration='manual';return()=>{history.scrollRestoration=previous}},[]);
  useEffect(()=>{if(luxury)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))},[luxury]);
- useEffect(()=>{const sync=()=>{const params=new URLSearchParams(location.search);setPiece(luxuryId());setLuxury(!!luxuryId()||params.get('collection')==='luxury');const id=params.get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSelected(index);setView('product')}else {const state=history.state;setView(['catalog','search','wishlist','bag'].includes(state?.shopView)?state.shopView:null);if(state?.shopCategory)setCategory(state.shopCategory)}};const restore=()=>{const next=!!luxuryId()||new URLSearchParams(location.search).get('collection')==='luxury';if(next!==luxury)fadeCollection(sync);else sync()};window.addEventListener('popstate',restore);return()=>window.removeEventListener('popstate',restore)},[luxury]);
+ useEffect(()=>{
+   const restore=()=>{
+     const url=new URL(location.href);
+     const state=history.state;
+     const mobile=matchMedia('(max-width: 760px)').matches;
+     // Opening a product uses pushState, which never fires popstate. Reaching
+     // its entry by a mobile history gesture means the preview was dismissed.
+     const revisit=mobile && (state?.productOverlay || state?.luxuryPiece);
+     if(revisit){
+       url.searchParams.delete('article');
+       history.replaceState({},'',url);
+     }
+     const id=url.searchParams.get('article');
+     const index=products.findIndex(p=>p.id===id);
+     const nextPiece=luxuryId();
+     const next=!!nextPiece || url.searchParams.get('collection')==='luxury';
+     const sync=()=>{
+       setPiece(nextPiece);
+       setLuxury(next);
+       setMobileNavOpen(!!revisit && !next);
+       if(index>=0){
+         setSelected(index);
+         setView('product');
+       }else{
+         setView(['catalog','search','wishlist','bag'].includes(state?.shopView)?state.shopView:null);
+         if(state?.shopCategory)setCategory(state.shopCategory);
+       }
+     };
+     if(next!==luxury)fadeCollection(sync);else sync();
+   };
+   window.addEventListener('popstate',restore);
+   return()=>window.removeEventListener('popstate',restore);
+ },[luxury]);
  // Mobile swipes switch views in place so Forward cannot reopen the edit.
  const setCollectionUrl=(url:string)=>{
    if(matchMedia('(max-width: 760px)').matches) history.replaceState(history.state,'',url);
@@ -92,7 +124,7 @@ export default function App(){
  const closePanel=()=>{
    if(view==='product' && history.state?.productOverlay){history.back();return}
    const url=new URL(location.href);url.searchParams.delete('article');
-   history.replaceState({...history.state,shopView:null},'',url);setView(null);
+   history.replaceState({},'',url);setView(null);
  };
  const catalog=(c='All pieces')=>{setSearchSeed('');setCategory(c);open('catalog')};
  const go=(id:string)=>{if(id==='luxury'){navigateLuxury();return}if(luxury){leaveLuxury(id);return}setView(null);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))};
@@ -100,7 +132,7 @@ export default function App(){
  const toggleWish=(id:string)=>{const exists=wishlist.includes(id);if(!exists){const article=products.find(p=>p.id===id);if(article)commerceFeedback('wish',article)}setWishlist(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);notify(exists?'Removed from saved pieces':'Saved to your collection')};
  return <SmoothScroll locked={!!piece||view!==null||journalOpen||mobileNavOpen}>
   <a className="skip-link" href="#main">Skip to content</a>
-  <SiteNavigation luxury={luxury} bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} onMobileChange={setMobileNavOpen} search={query=>{setSearchSeed(query);setCategory('All pieces');setView('search')}}/>
+  <SiteNavigation luxury={luxury} bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} mobile={mobileNavOpen} onMobileChange={setMobileNavOpen} search={query=>{setSearchSeed(query);setCategory('All pieces');setView('search')}}/>
   {luxury?<LuxuryPage bag={()=>open('bag')} count={total} piece={piece} show={showLuxury} close={dismissPiece} add={article=>{quickAdd(article,"One size");history.replaceState({},"","?collection=luxury");setPiece(undefined)}}/>:<main id="main">
    <HeroSlideshow go={go}/>
    <ScrollTextSection text="The Kashmir collection"/>
