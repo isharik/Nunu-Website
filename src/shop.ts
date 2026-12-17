@@ -21,6 +21,11 @@ export const matchesSearch=(p:Product,query:string)=>{
  const text=[p.name,p.color,p.id,p.category,p.subcategory||''].join(' ').toLowerCase();
  return query.trim().toLowerCase().split(/\s+/).every(term=>text.includes(term));
 };
+// Keep the displayed order and filters, even when a search spans categories.
+export function pieceSequence(article:Product, source:readonly Product[]=products){
+ const group=source.filter(item=>item.category===article.category);
+ return group.includes(article)?group:[article];
+}
 export const matchesCategory=(p:Product,category:string)=>category==='All pieces'||p.category===category||p.subcategory===category;
 export const bagCategories=['Crewel hand bags','Leather sling bags','Leather pouches'];
 export const productById=(id:string)=>products.find(p=>p.id===id)??luxuryProducts.find(p=>p.id===id);

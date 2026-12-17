@@ -15,7 +15,7 @@ import SiteFooter from './components/site-footer';
 import ChapterDivider from './components/chapter-divider';
 import {KashmirJournal,Craftsmanship} from './components/kashmir-journal';
 import ShopPanel,{type ShopView} from './components/shop-panel';
-import {products,productPrice,safeCart,type CartItem,type Product} from './shop';
+import {products,pieceSequence,productPrice,safeCart,type CartItem,type Product} from './shop';
 import {HeroSlideshow,CommerceFeedback,commerceFeedback} from './components/storefront-extras';
 
 
@@ -35,7 +35,13 @@ function fadeCollection(change:()=>void){
      });
    }
 }
+function restoredSequence(index:number){
+ const ids=history.state?.pieceIds;
+ const source=Array.isArray(ids)?ids.flatMap(id=>products.filter(item=>item.id===id)):products;
+ return pieceSequence(products[index],source);
+}
 export default function App(){
+ const [sequence,setSequence]=useState<Product[]>([]);
  const [piece,setPiece]=useState(luxuryId);
  // A phone preview is local UI. Keep one reusable Back boundary, never an
  // article entry that a browser can preview during an edge swipe.
@@ -109,6 +115,7 @@ export default function App(){
        setLuxury(next);
        if(revisit && !next)setMobileNavOpen(true);
        if(index>=0){
+         setSequence(restoredSequence(index));
          setSelected(index);
          setView('product');
        }else{
@@ -135,9 +142,11 @@ export default function App(){
  const total=cart.reduce((n,x)=>n+x.quantity,0);
  const notify=(message:string)=>setToast(message);
  useEffect(()=>{if(!toast)return;const id=setTimeout(()=>setToast(''),2800);return()=>clearTimeout(id)},[toast]);
- useEffect(()=>{const id=new URLSearchParams(window.location.search).get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSelected(index);setView('product')}},[]);
+ useEffect(()=>{const id=new URLSearchParams(window.location.search).get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSequence(restoredSequence(index));setSelected(index);setView('product')}},[]);
  const open=(v:ShopView)=>{if(v==='wishlist')setCategory('All pieces');setView(v)};
- const select=(i:number)=>{
+ const select=(i:number,source?:readonly Product[])=>{
+   const group=pieceSequence(products[i],source);
+   setSequence(group);
    if(beginPhonePreview()){setSelected(i);open('product');return}
    const url=new URL(location.href);
    const browsing=view==='product' && history.state?.productOverlay;
@@ -148,7 +157,7 @@ export default function App(){
      const underlying=new URL(location.href);underlying.searchParams.delete('article');
      history.replaceState({...history.state,shopView:view==='product'?null:view,shopCategory:category},'',underlying);
      url.searchParams.set('article',products[i].id);
-     history.pushState({productOverlay:true},'',url);
+     history.pushState({productOverlay:true,pieceIds:group.map(item=>item.id)},'',url);
    }
    setSelected(i);
    open('product');
@@ -189,6 +198,6 @@ export default function App(){
    <ScrollCollection onQuickAdd={quickAdd} items={[runwayProducts[0],runwayProducts[4],products.find(p=>p.category==='Jackets')!]} onOpen={id=>select(products.findIndex(p=>p.id===id))}/>
   </main>}
   <SiteFooter open={open} catalog={catalog} go={go}/>
-  <ShopPanel openLuxury={showLuxury} closePanel={closePanel} initialQuery={searchSeed} view={view} setView={next=>{if(next!=='product')previewOrigin.current=null;setView(next)}} selected={selected} select={select} category={category} setCategory={setCategory} wishlist={wishlist} toggleWish={toggleWish} cart={cart} setCart={setCart} notify={notify} go={go} message={toast}/><CommerceFeedback/><div className={'refined-toast '+(toast?'visible':'')} role="status"><Check size={15}/><span>{toast}</span></div>
+  <ShopPanel openLuxury={showLuxury} closePanel={closePanel} initialQuery={searchSeed} view={view} setView={next=>{if(next!=='product')previewOrigin.current=null;setView(next)}} selected={selected} sequence={sequence} select={select} category={category} setCategory={setCategory} wishlist={wishlist} toggleWish={toggleWish} cart={cart} setCart={setCart} notify={notify} go={go} message={toast}/><CommerceFeedback/><div className={'refined-toast '+(toast?'visible':'')} role="status"><Check size={15}/><span>{toast}</span></div>
  </SmoothScroll>;
 }

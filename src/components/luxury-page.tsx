@@ -11,18 +11,19 @@ function Price({item}:{item:Product}){
 }
 function Piece({item,show,close,add}:{item:Product}&Pick<Props,'show'|'close'|'add'>){
  const ref=useRef<HTMLDialogElement>(null);
- const index=pieces.indexOf(item);
+ const group=pieces.filter(piece=>piece.subcategory===item.subcategory);
+ const index=group.indexOf(item);
  useLayoutEffect(()=>{
   const dialog=ref.current!,previous=document.body.style.overflow;
   dialog.showModal();document.body.style.overflow='hidden';
   return ()=>{dialog.close();document.body.style.overflow=previous};
  },[]);
- const step=(delta:number)=>show(pieces[(index+delta+pieces.length)%pieces.length].id);
+ const step=(delta:number)=>{const target=group[index+delta];if(target)show(target.id)};
  return <dialog ref={ref} className="lx-dialog" data-lenis-prevent="" aria-labelledby="lx-name"
   onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===ref.current)close()}}>
   <div className="lx-bar"><span>Luxury edit &nbsp; / &nbsp; {item.id}</span>
-   <button aria-label="Previous shawl" onClick={()=>step(-1)}><ChevronLeft/></button>
-   <button aria-label="Next shawl" onClick={()=>step(1)}><ChevronRight/></button>
+   <button aria-label="Previous shawl" disabled={index===0} onClick={()=>step(-1)}><ChevronLeft/></button>
+   <button aria-label="Next shawl" disabled={index===group.length-1} onClick={()=>step(1)}><ChevronRight/></button>
    <button aria-label="Close shawl" onClick={close}><X/></button></div>
   <div className="lx-interior" key={item.id}>
    <ProductGallery name={item.name} front={item.image}/>
@@ -43,9 +44,9 @@ export default function LuxuryPage({piece,show,bag,count,close,add}:Props){
    <h1><span>Kashmir</span> <em>Shawls</em></h1>
    <nav aria-label="Luxury shawls">{['Explore the edit','Discover the details'].map((name,i)=><button key={name} onClick={()=>document.getElementById('lx-'+i)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>{name}<ArrowDown size={15}/></button>)}</nav></div>
   </section>
-  {['Jama with Zari','Kani Border'].map((name,i)=><section key={name} className="lx-set" id={'lx-'+i}>
-   <header><span className="lx-label">0{i+1}</span><h2>{name}</h2><span className="lx-label">Semi Pashmina</span></header>
-   <div className="lx-grid">{pieces.slice(i*3,i*3+3).map(p=><button key={p.id} onClick={()=>show(p.id)} aria-label={'View '+p.name}>
+  {[...new Set(pieces.map(p=>p.subcategory))].map((groupName,i)=><section key={groupName} className="lx-set" id={'lx-'+i}>
+   <header><span className="lx-label">0{i+1}</span><h2>{groupName==='Jama shawl with Zari'?'Jama with Zari':groupName==='Kani border shawl'?'Kani Border':groupName}</h2><span className="lx-label">Semi Pashmina</span></header>
+   <div className="lx-grid">{pieces.filter(p=>p.subcategory===groupName).map(p=><button key={p.id} onClick={()=>show(p.id)} aria-label={'View '+p.name}>
     <span className="lx-frame"><ProductImage src={p.image} sizes="(max-width: 700px) 48vw, 300px" alt={p.name} width="720" height="1080"/><ArrowUpRight/></span>
     <span className="lx-name">{p.color}</span><Price item={p}/>
    </button>)}</div>
