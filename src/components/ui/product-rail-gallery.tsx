@@ -902,7 +902,7 @@ export function ClothingRailHero({
     stop();
     const touch = p.kind !== "mouse";
     if (touch && live.current.active !== p.index) choose(p.index);
-    else pendingOpen.current = p.index;
+    pendingOpen.current = p.index;
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
