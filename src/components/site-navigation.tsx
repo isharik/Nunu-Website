@@ -100,7 +100,7 @@ export default function SiteNavigation(p:Props){
        {name==='Collection'?'Shop all pieces':name}<ChevronRight size={17}/>
      </button>)}
      <button onClick={()=>window.matchMedia('(max-width: 760px)').matches?shopAct(()=>p.catalog('Bags')):act(()=>p.go('bags'))}><ProductImage sizes="46px" src="/images/bags/bag-001-cutout.webp" width="46" height="46" alt=""/>Bags<ChevronRight size={17}/></button>
-     <div className="mobile-bag-subcategories">{bagCategories.map(c=><button key={c} onClick={()=>act(()=>p.catalog(c))}>{c}</button>)}</div>
+     <div className="mobile-bag-subcategories">{bagCategories.map(c=><button key={c} onClick={()=>shopAct(()=>p.catalog(c))}>{c}</button>)}</div>
      <button className="menu-edit" onClick={()=>act(()=>p.go('luxury'))}>The Luxury Edit<ArrowUpRight size={18}/></button>
    </nav>
    <nav className="menu-links" aria-label="Explore Kashmir">

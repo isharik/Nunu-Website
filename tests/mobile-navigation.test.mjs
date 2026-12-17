@@ -76,3 +76,34 @@ test('tablet category selection still dismisses navigation',async()=>{
  await act(async()=>category(menu,'Shawls').click());
  assert.deepEqual(calls,[['catalog','Shawls']]);assert.equal(menu.open,false);
 });
+
+for(const name of ['Suits','Jackets']){
+ test('phone '+name+' retains the sidebar',async()=>{
+  const {menu,calls}=await mount();
+  await act(async()=>category(menu,name).click());
+  assert.deepEqual(calls,[['catalog',name]]);
+  assert.equal(menu.open,true);
+ });
+}
+
+test('every phone bag subcategory preserves the menu and its scroll position',async()=>{
+ const {menu,calls}=await mount();
+ const buttons=menu.querySelectorAll('.mobile-bag-subcategories button');
+ assert.ok(buttons.length>0);
+ menu.scrollTop=100;
+ for(const button of buttons){
+  await act(async()=>button.click());
+  assert.deepEqual(calls.pop(),['catalog',button.textContent]);
+  assert.equal(menu.open,true);
+  assert.equal(menu.scrollTop,100);
+ }
+});
+
+test('tablet bag subcategory selection still dismisses navigation',async()=>{
+ phone=false;
+ const {menu,calls}=await mount();
+ const button=menu.querySelector('.mobile-bag-subcategories button');
+ await act(async()=>button.click());
+ assert.deepEqual(calls,[['catalog',button.textContent]]);
+ assert.equal(menu.open,false);
+});

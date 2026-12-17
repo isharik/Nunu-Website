@@ -68,7 +68,7 @@
 }
 
 @media(max-width:760px){
- .mobile-bag-subcategories{display:none}
+ .menu-shop .mobile-bag-subcategories button{min-height:44px;font-size:13px;font-weight:500}
  /* Modal focus restoration after a tap should not draw a garment-sized ring.
     Keyboard navigation clears this flag and retains the normal focus outline. */
  .shawl-rail[data-pointer-focus] [data-garment]:focus{outline:none!important;box-shadow:none}
