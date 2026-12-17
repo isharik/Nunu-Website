@@ -1,7 +1,8 @@
+import './wish-arrival.css';
 import BagArrival from "./bag-arrival";
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
-import {ArrowRight,ArrowLeft,Pause,Play,ShoppingBag,Heart,Plus,X} from 'lucide-react';
+import {ArrowRight,ArrowLeft,Pause,Play,ShoppingBag,Plus,X} from 'lucide-react';
 import InkHeadline from './ui/ink-headline';
 import BrandMark from './brand-mark';
 import {products,type Product} from '../shop';
@@ -32,12 +33,47 @@ export function HeroSlideshow({go}:{go:(id:string)=>void}){
 
 export function QuickAdd({article,add}:{article:Product;add:(size:string)=>void}){const [open,setOpen]=useState(false),[size,setSize]=useState(['Shawls','Bags'].includes(article.category)?'One size':''),[error,setError]=useState(false);return <div className={'quick-add '+(open?'expanded':'')}><button className="quick-add-trigger" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-label={'Quick add '+article.name}>{open?<X size={14}/>:<Plus size={14}/>}Quick add</button>{open&&<div className="quick-add-options"><span>{article.category==='Bags'?'One size · Ready to add':'Select your size'}</span><div>{(['Shawls','Bags'].includes(article.category)?['One size']:['XS','S','M','L','XL']).map(value=><button key={value} aria-pressed={value===size} onClick={()=>{setSize(value);setError(false)}}>{value}</button>)}</div>{error&&<small role="alert">Choose a size first.</small>}<button className="quick-add-confirm" onClick={()=>{if(!size){setError(true);return}add(size);setOpen(false)}}><ShoppingBag size={14}/>Add to bag</button></div>}</div>}
 
-export function commerceFeedback(kind:'bag'|'wish',article:Product){const origin=document.activeElement?.getBoundingClientRect();window.dispatchEvent(new CustomEvent('kh-commerce',{detail:{kind,article,x:origin?origin.left+origin.width/2:innerWidth/2,y:origin?origin.top+origin.height/2:innerHeight/2}}))}
+type Arrival = {kind:'bag'|'wish'; article:Product};
+
+export function commerceFeedback(kind:Arrival['kind'],article:Product){
+  window.dispatchEvent(new CustomEvent('kh-commerce',{detail:{kind,article}}))
+}
+
 export function CommerceFeedback(){
- const [event,setEvent]=useState<{kind:'bag'|'wish';article:Product;x:number;y:number;tx:number;ty:number;id:number}|null>(null),ref=useRef<HTMLDivElement>(null),reduced=useReducedMotion();
- useEffect(()=>{const listen=(e:Event)=>{const detail=(e as CustomEvent).detail;const target=document.querySelector(detail.kind==='bag'?'.heritage-bag':'.heritage-save')?.getBoundingClientRect();if(reduced&&detail.kind==='bag')return;setEvent({...detail,tx:target?target.left+target.width/2:innerWidth-30,ty:target?target.top+target.height/2:30,id:Date.now()})};window.addEventListener('kh-commerce',listen);return()=>window.removeEventListener('kh-commerce',listen)},[reduced]);
- const dismiss=useCallback(()=>setEvent(null),[]);
- useEffect(()=>{if(!event||event.kind==="bag")return;ref.current?.showPopover?.();const timer=setTimeout(()=>{ref.current?.hidePopover?.();setEvent(null)},reduced?500:1350);return()=>clearTimeout(timer)},[event,reduced]);
- if(event?.kind==='bag')return reduced?null:<BagArrival key={event.id} article={event.article} dismiss={dismiss}/>;
- return <div ref={ref} popover="manual" className="commerce-feedback" aria-hidden="true">{event&&<motion.div key={event.id} className={'commerce-flight '+event.kind} initial={{x:event.x-35,y:event.y-45,opacity:0,scale:.8}} animate={{x:reduced?event.tx-35:[event.x-35,event.x-35,event.x-35,event.tx-35],y:reduced?event.ty-45:[event.y-90,event.y-110,event.y-110,event.ty-45],opacity:reduced?[1,0]:[0,1,1,0],scale:reduced ? .5 : [.8,1,.95,.2]}} transition={{duration:reduced?.4:1.25,times:reduced?undefined:[0,.25,.55,1],ease:[.2,.8,.2,1]}}><Heart size={48} strokeWidth={1.2} fill="#b38b65"/></motion.div>}</div>;
+  const [event,setEvent]=useState<(Arrival & {id:number})|null>(null)
+  const ref=useRef<HTMLDivElement>(null)
+  const reduced=useReducedMotion()
+  const dismiss=useCallback(()=>setEvent(null),[])
+  useEffect(()=>{
+    const listen=(e:Event)=>{
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+      setEvent({...(e as CustomEvent<Arrival>).detail,id:Date.now()})
+    }
+    window.addEventListener('kh-commerce',listen)
+    return ()=>window.removeEventListener('kh-commerce',listen)
+  },[])
+  useEffect(()=>{
+    if(event?.kind!=='wish'||!ref.current)return
+    const layer=ref.current
+    const icon=document.querySelector('.heritage-save')?.getBoundingClientRect()
+    if(icon?.width && icon.top>=0 && icon.bottom<=innerHeight){
+      layer.style.setProperty('--wish-x',icon.left+icon.width/2+'px')
+      layer.style.setProperty('--wish-y',icon.top+icon.height/2+'px')
+    }
+    layer.showPopover?.()
+    const timer=setTimeout(dismiss,1400)
+    return ()=>clearTimeout(timer)
+  },[event,dismiss])
+  if(!event||reduced)return null
+  if(event.kind==='bag')return <BagArrival key={event.id} article={event.article} dismiss={dismiss}/>
+  return <div key={event.id} ref={ref} popover="manual" className="wish-arrival" aria-hidden="true">
+    <div className="wish-keepsake">
+      <img src={event.article.image} alt="" />
+      <span>Saved</span>
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="21" stroke="#e2c78e" strokeDasharray="2 2"/>
+        <path pathLength="1" d="M24 35C20 31 11 25 11 19A7 7 0 0 1 24 16A7 7 0 0 1 37 19C37 25 28 31 24 35Z" stroke="#ffe4ab" strokeWidth="1.8" strokeLinejoin="round"/>
+      </svg>
+    </div>
+  </div>
 }

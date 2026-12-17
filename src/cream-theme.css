@@ -394,3 +394,34 @@ body{color:var(--ink);background:var(--paper)}
  .product-modal .shop-modal-header{height:48px}
  .product-modal .shop-modal-body{overflow:auto;overscroll-behavior:contain;scroll-padding-block:12px 88px}
 }
+
+/* Desktop shopping navigation. Keep the drawer's typography independent. */
+@media (min-width:761px){
+ .heritage-nav .heritage-nav-links>button,
+ .heritage-nav-panel :is(button,.nav-product>span,.nav-search-suggestions button>span){
+  font-family:'Manrope Variable',sans-serif;
+  font-size:13px;
+  font-weight:550;
+  letter-spacing:normal;
+  color:#302f29;
+ }
+ .heritage-nav .heritage-nav-links>button{
+  font-size:clamp(12px,.94vw,14px);
+  font-weight:600;
+  color:#302f29!important;
+ }
+ .heritage-nav .heritage-nav-links>button:is(:hover,.is-open){color:#193d28!important}
+ .heritage-nav .heritage-nav-links>button svg{opacity:.85}
+ .heritage-nav-panel .nav-small-label{font-size:11px;font-weight:650;letter-spacing:.12em;color:#595343}
+ .heritage-nav-panel :is(.nav-product small,.nav-colour-links,.nav-panel-foot,.nav-search-suggestions small){
+  font-size:12px;font-weight:500;color:#58564c;
+ }
+ .heritage-nav-panel .nav-colour-links button{font-size:13px}
+ .heritage-nav-panel .nav-product>span:not(.nav-product-photo){font-size:13px;line-height:1.4}
+ .heritage-nav-panel .nav-browse-links>button:hover{color:#193d28;background:#37492d0a}
+}
+@media (min-width:761px) and (max-width:1540px){
+ .heritage-nav .heritage-nav-links{gap:1px}
+ .heritage-nav .heritage-nav-links>button{gap:4px;padding-inline:6px}
+ .heritage-nav .nav-link-rule{margin-inline:4px}
+}

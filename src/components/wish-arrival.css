@@ -1,0 +1,85 @@
+.wish-arrival {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+  z-index: 10000;
+}
+.wish-arrival::backdrop { background: transparent; pointer-events: none }
+.wish-arrival::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(34 29 21 / 15%);
+  backdrop-filter: blur(3px);
+  animation: wish-veil 1.35s both;
+}
+.wish-keepsake {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(132px, 19vh, 168px);
+  padding: 16px 16px 12px;
+  text-align: center;
+  background: linear-gradient(125deg, #fffefa, #f7f1e5);
+  border-radius: 6px;
+  box-shadow: 0 18px 46px #291d1336, 0 3px 7px #291d1317, inset 0 0 0 1px white;
+  color: #223d30;
+  font: 500 26px/1.2 'Cormorant Garamond', serif;
+  animation: wish-tuck 1.35s both;
+}
+.wish-keepsake::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed #ba985e99;
+  border-radius: 3px;
+}
+.wish-keepsake img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-bottom: 6px;
+}
+.wish-keepsake svg {
+  position: absolute;
+  width: 48px;
+  right: -14px;
+  top: -14px;
+  border-radius: 50%;
+  background: linear-gradient(130deg,#416047,#162e22);
+  box-shadow: 0 3px 7px #36250833;
+  animation: wish-seal .36s .16s both;
+}
+.wish-keepsake path {
+  stroke-dasharray: 1;
+  animation: wish-thread .5s .28s ease-out both;
+}
+@keyframes wish-thread {
+  from { stroke-dashoffset: 1; fill: transparent }
+  to { stroke-dashoffset: 0; fill: #f8d99a33 }
+}
+@keyframes wish-seal {
+  from { transform: scale(.3) rotate(-24deg); opacity: 0 }
+  70% { transform: scale(1.08) }
+}
+@keyframes wish-veil {
+  0%, 96%, 100% { opacity: 0 }
+  20%, 64% { opacity: 1 }
+}
+@keyframes wish-tuck {
+  0% { transform: translate(-50%, -36%) rotate(-8deg) scale(.78); opacity: 0; animation-timing-function: ease-out }
+  24%, 65% { transform: translate(-50%, -50%) scale(1); opacity: 1 }
+  65% { animation-timing-function: cubic-bezier(.55,0,.42,1) }
+  100% { transform: translate(calc(-50% + var(--wish-x, 50vw) - 50vw), calc(-50% + var(--wish-y, 32px) - 50vh)) scale(.07) rotate(9deg); opacity: 0 }
+}

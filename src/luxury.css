@@ -6,15 +6,11 @@
 .lx-cover{isolation:isolate;position:relative;overflow:hidden;height:clamp(245px,33svh,405px);display:flex;align-items:center;padding:0 0 0 7vw;background:#f7eddd}
 .lx-cover>img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 53%;z-index:-2}
 .lx-cover:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#faf8f0b8,transparent 62%)}
-.lx-cover h1{font-size:clamp(58px,min(6.1vw,10svh),116px);margin:10px 0}
+.lx-cover h1{font-size:clamp(58px,min(6.1vw,10svh),116px);margin:18px 0 14px}
 .lx-cover em{color:#7b6030;font-weight:400}
-.lx-cover nav,.lx-cover nav button,.lx-buy,.lx-bar,.lx-bar button,.lx-cover .lx-label{display:flex;align-items:center;gap:12px}
+.lx-buy,.lx-bar,.lx-bar button,.lx-cover .lx-label{display:flex;align-items:center;gap:12px}
 .lx-cover .lx-label:before{content:'';height:1px;width:36px;background:currentColor}
 
-.lx-cover nav{gap:28px}
-.lx-cover nav button{min-height:42px;font-size:13px;border-bottom:1px solid #87704570}
-.lx-cover nav svg{color:var(--gold);transition:transform .2s ease}
-.lx-cover nav button:hover svg{transform:translateY(3px)}
 .lx-set{width:min(86%,1260px);margin:auto;scroll-margin-top:var(--header);padding-top:clamp(22px,3.2svh,48px)}
 .lx-set+.lx-set{margin-top:24px}
 .lx-set header{display:flex;align-items:center;gap:18px;margin-bottom:18px}
@@ -36,7 +32,6 @@
 .lx-cover>img{object-position:43% center}
 .lx-cover:before{background:linear-gradient(90deg,#faf5e9 0%,#faf5e9e6 53%,#faf5e9b0 65%,transparent 90%)}
 .lx-cover h1{font-size:clamp(39px,10.6vw,62px);margin:14px 0}
-.lx-cover nav{gap:15px}.lx-cover nav button{font-size:11px;gap:6px}
 .lx-set{width:92%}.lx-set header{gap:9px;margin-bottom:13px}.lx-set h2{font-size:7vw}.lx-label{font-size:8px;letter-spacing:.11em}
 .lx-grid{gap:20px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .lx-frame{height:60vw}.lx-frame svg{width:14px;bottom:4px;right:5px}
@@ -93,10 +88,15 @@
 .lx-cover{background:#f9efdf}
 .lx-cover h1{position:relative;width:fit-content;cursor:default}
 .lx-cover h1 span,.lx-cover h1 em{transition:color .35s ease}
-.lx-cover h1:after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:1px;background:linear-gradient(90deg,#a58a51,transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,.61,.36,1)}
-@media(hover:hover){.lx-cover h1:hover span,.lx-cover h1:hover em{color:#a27d36}.lx-cover h1:hover:after{transform:scaleX(1)}}
+.lx-cover>div{padding-bottom:32px}
+.lx-ornament{display:flex;align-items:center;gap:8px;color:#967337;width:100%}
+.lx-ornament:before,.lx-ornament:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,currentColor);opacity:.78}
+.lx-ornament:after{transform:scaleX(-1)}
+.lx-ornament svg{width:clamp(42px,4vw,62px);height:auto}
+@media(max-width:700px){.lx-cover>div{padding-bottom:66px}}
+@media(hover:hover){.lx-cover h1:hover span,.lx-cover h1:hover em{color:#a27d36}}
 @media(max-width:700px){.lx-cover>img{width:130%;max-width:none;left:-30%;object-fit:contain;object-position:right bottom}.lx-cover:before{background:linear-gradient(90deg,#faf5e9f0,#faf5e9a8 49%,transparent 83%)}}
-@media(prefers-reduced-motion:reduce){.lx-cover h1 span,.lx-cover h1 em,.lx-cover h1:after{transition:none}}
+@media(prefers-reduced-motion:reduce){.lx-cover h1 span,.lx-cover h1 em{transition:none}}
 
 .lx-cover>img{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent)}
 @media(max-width:700px){.lx-cover>img{mask-image:linear-gradient(0deg,#000 0%,#000 42%,transparent 65%)}.lx-cover:before{background:linear-gradient(90deg,#faf5e9dc,#faf5e975 60%,transparent)}}
@@ -105,6 +105,6 @@
 .lx-cover>img{inset:0 0 0 auto;width:auto;height:100%;max-width:none;aspect-ratio:3/1;object-fit:fill;mask-image:linear-gradient(90deg,transparent,#000 32%,#000 94%,transparent)}
 .lx-cover:before{background:linear-gradient(90deg,#f9efdf66,transparent 65%)}
 @media(max-width:700px){
- .lx-cover>img{inset:auto -10% 0 auto;width:140%;height:auto;aspect-ratio:3/1;mask-image:linear-gradient(180deg,transparent,#000 34%)}
+ .lx-cover>img{inset:auto -10% 0 auto;width:140%;height:auto;aspect-ratio:3/1;mask-image:linear-gradient(0deg,#000 0 70px,transparent 152px)}
  .lx-cover:before{background:linear-gradient(90deg,#f9efdfd9,#f9efdf75 58%,transparent)}
 }

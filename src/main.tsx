@@ -23,3 +23,12 @@ import './luxury.css';
 import './textile-refinement.css';
 
 import './shawl-display.css';
+
+// A dialog can transfer keyboard-style focus to its first button after a tap.
+// Track the initiating input so focus remains visible for keyboard navigation.
+document.addEventListener('pointerdown', event => {
+  document.documentElement.toggleAttribute('data-touch-input', event.pointerType === 'touch');
+}, true);
+document.addEventListener('keydown', () => {
+  document.documentElement.removeAttribute('data-touch-input');
+}, true);

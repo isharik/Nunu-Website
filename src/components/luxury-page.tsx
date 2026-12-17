@@ -1,5 +1,5 @@
 import {useLayoutEffect,useRef} from 'react';
-import {ArrowDown,ArrowUpRight,ChevronLeft,ChevronRight,ShoppingBag,X} from 'lucide-react';
+import {ArrowUpRight,ChevronLeft,ChevronRight,ShoppingBag,X} from 'lucide-react';
 import {luxuryProducts as pieces} from '../luxury';
 import {money,type Product} from '../shop';
 import ProductImage from './product-image';
@@ -42,7 +42,13 @@ export default function LuxuryPage({piece,show,bag,count,close,add}:Props){
    <img src="/images/luxury-cover.webp" fetchPriority="high" alt=""/>
    <div><span className="lx-label">Pahalgam &nbsp; · &nbsp; Kashmir</span>
    <h1><span>Kashmir</span> <em>Shawls</em></h1>
-   <nav aria-label="Luxury shawls">{['Explore the edit','Discover the details'].map((name,i)=><button key={name} onClick={()=>document.getElementById('lx-'+i)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>{name}<ArrowDown size={15}/></button>)}</nav></div>
+   <div className="lx-ornament" aria-hidden="true">
+    <svg viewBox="0 0 64 20" fill="none" stroke="currentColor" strokeWidth="1.15">
+     <path d="M32 2Q39 10 32 18Q25 10 32 2ZM27 10Q22 3 13 6Q19 12 27 10ZM37 10Q42 3 51 6Q45 12 37 10ZM8 10Q17 17 27 12M56 10Q47 17 37 12"/>
+     <path fill="currentColor" d="M32 8l1 2-1 2-1-2z"/>
+     <circle cx="3" cy="10" r="1"/><circle cx="61" cy="10" r="1"/>
+    </svg>
+   </div></div>
   </section>
   {[...new Set(pieces.map(p=>p.subcategory))].map((groupName,i)=><section key={groupName} className="lx-set" id={'lx-'+i}>
    <header><span className="lx-label">0{i+1}</span><h2>{groupName==='Jama shawl with Zari'?'Jama with Zari':groupName==='Kani border shawl'?'Kani Border':groupName}</h2><span className="lx-label">Semi Pashmina</span></header>
