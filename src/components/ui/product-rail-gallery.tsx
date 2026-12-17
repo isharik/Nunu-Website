@@ -62,7 +62,7 @@ const VB_H = 310;
 const ASPECT = VB_W / VB_H;
 const HOOK_TOP = 4;
 const RAIL_R = 4.6;
-const REST = -70;
+const REST = -14;
 const PERSPECTIVE = 1100;
 const GAP = 0.035;
 const MAX_H = 400;
@@ -505,7 +505,7 @@ function SideArt({ uid, kind, color, trim }: { uid: string; kind: GarmentKind; c
 }
 
 function Photo({ src, alt, full }: { src: string; alt: string; full: boolean }) {
-  return <ProductImage sizes="(max-width:760px) 55vw, 320px" src={src} alt={alt} draggable={false} className={`pointer-events-none absolute inset-x-0 bottom-0 size-auto w-full select-none object-contain object-top ${full ? "top-0 h-full" : "top-[8%] h-[92%]"}`} />;
+  return <span className="rail-fabric-depth"><ProductImage sizes="(max-width:760px) 55vw, 320px" src={src} alt={alt} draggable={false} className={`pointer-events-none absolute inset-x-0 bottom-0 size-auto w-full select-none object-contain object-top ${full ? "top-0 h-full" : "top-[8%] h-[92%]"}`} /><i aria-hidden="true" className="rail-fold-light" style={{maskImage:`url("${src}")`,WebkitMaskImage:`url("${src}")`}}/></span>;
 }
 
 type Sim = {
@@ -563,7 +563,7 @@ export function ClothingRailHero({
   const returnFocus = React.useRef(null as number | null);
   const pendingOpen = React.useRef(-1);
   const pointer = React.useRef({ id: -1, index: -1, x: 0, y: 0, t: 0, moved: false, kind: "", swipe: 0, lastX: 0, lastT: 0, v: 0 });
-  const sideWidths = React.useMemo(() => items.map((item) => (item.image ? (item.sideImage ? 0.3 : 0.4) : SIDE[item.kind ?? "tee"].width)), [items]);
+  const sideWidths = React.useMemo(() => items.map((item) => (item.image ? (item.sideImage ? 0.3 : 0.88) : SIDE[item.kind ?? "tee"].width)), [items]);
   const live = React.useRef({ active: null as number | null, size, reduced, count, openIndex: null as number | null, carouselIndex: 0, sideWidths });
   live.current = { ...live.current, active, size, reduced, count, openIndex, sideWidths };
 
@@ -619,6 +619,7 @@ export function ClothingRailHero({
     const slot = slots.current[i];
     if (!slot) return;
     const angle = s.turn[i] ?? REST;
+    const displayAngle = angle;
     const swing = s.swing[i] ?? 0;
     slot.style.transform = `translate3d(${((s.x[i] ?? 0) - w / 2).toFixed(2)}px,0,0)`;
     const sw = swings.current[i];
@@ -627,7 +628,7 @@ export function ClothingRailHero({
     const tu = turns.current[i];
     const sd = sides.current[i];
     if (tu) {
-      tu.style.transform = `perspective(${PERSPECTIVE}px) rotateY(${angle.toFixed(2)}deg)`;
+      tu.style.transform = `perspective(${PERSPECTIVE}px) rotateY(${displayAngle.toFixed(2)}deg)`;
       tu.style.opacity = sd ? clamp((e - 0.44) / 0.12, 0, 1).toFixed(3) : "1";
     }
     if (sd) {
@@ -1218,10 +1219,10 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
       <div className="relative grid w-full max-w-5xl items-center gap-10 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         {item.image ? <div ref={figureRef} className="rail-gallery-figure"><ProductGallery name={item.name} front={item.image} side={item.sideImage} back={item.backImage}/></div> : stage}
         <div className={`flex flex-col gap-4 text-center transition-[opacity,transform] delay-150 duration-500 motion-reduce:transition-none md:text-left ${shown ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}>
-          <p className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</p>
+          <p className="rail-piece-number font-mono text-[11px] tracking-[0.2em] text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</p>
           <h3 id={titleId} className="text-2xl font-medium tracking-tight sm:text-3xl">{item.name}</h3>
           {item.description && <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>}
-          {onShop && <button type="button" className="shop-button rail-shop-action" onClick={() => { onClose(); requestAnimationFrame(onShop); }}>View product & add to bag <span aria-hidden="true">↗</span><ArrowUpRight className="rail-phone-arrow" aria-hidden="true" size={18} strokeWidth={1.6}/></button>}
+          {onShop && <button type="button" className="shop-button rail-shop-action" onClick={() => { onClose(); requestAnimationFrame(onShop); }}>Choose this wrap <ArrowUpRight size={18} aria-hidden="true"/><ArrowUpRight className="rail-phone-arrow" aria-hidden="true" size={18} strokeWidth={1.6}/></button>}
           {item.details && item.details.length > 0 && (
             <ul className="flex flex-wrap justify-center gap-2 md:justify-start">
               {item.details.map((detail) => <li key={detail} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{detail}</li>)}

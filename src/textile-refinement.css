@@ -1,0 +1,53 @@
+
+.scroll-wrap-chapter{height:auto;min-height:0;background:#f1eee5;border-block:1px solid #bcb39c45}
+.scroll-wrap-inner{max-width:1120px;margin:auto;padding:38px 32px 30px}
+.scroll-wrap-inner h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,58px);letter-spacing:-.035em;line-height:1.08;margin:9px 0;color:#354331}
+.textile-intro{font-size:13px;color:#787361;line-height:1.6}
+.scroll-wrap-row{gap:clamp(24px,6vw,100px);margin:22px auto 24px;position:relative}
+.scroll-wrap-row:before{content:'';position:absolute;left:9%;right:9%;top:18px;height:2px;background:linear-gradient(90deg,transparent,#a89470,#d8c9aa,#a89470,transparent)}
+.scroll-wrap-row>button{position:relative;height:clamp(240px,31svh,330px);width:200px;margin-bottom:22px;perspective:1000px}
+.scroll-wrap-row img{filter:drop-shadow(7px 12px 7px #3c34232b);transform-origin:50% 8%}
+.textile-name{position:absolute;bottom:-24px;left:0;right:0;font-size:11px;color:#746750;letter-spacing:.03em}
+.scroll-wrap-inner>.quiet-button{display:inline-flex;gap:18px;align-items:center;min-height:44px;padding:0 0 3px;border-bottom:1px solid #a79778;color:#394936;font-size:12px}
+.shawl-section{padding:40px max(24px,5vw) 24px;background:#faf8f0}
+.shawl-section .section-top{max-width:1200px;margin:0 auto 14px;align-items:end}
+.shawl-section .section-top h2{font-family:'Cormorant Garamond',serif;color:#354331;font-size:clamp(38px,4vw,60px);letter-spacing:-.035em}
+.shawl-section .section-top p{font-size:12px;line-height:1.7;max-width:36ch;color:#766e5c}
+.shawl-rail{border:1px solid #c4b79c60;border-radius:10px;background:radial-gradient(ellipse at 50% 30%,#fdfbf4,#eee9db)!important}
+.shawl-section .rail-note{display:flex;max-width:1200px;margin:14px auto 0;align-items:baseline;gap:20px;font-size:11px;color:#756d5b}
+.rail-note p{font-size:11px!important;margin:0!important}
+.rail-fabric-depth{position:absolute;inset:0;filter:drop-shadow(5px 7px 3px #2a221f27)}
+.rail-fold-light{position:absolute;inset:0;mask-size:contain;mask-position:top center;mask-repeat:no-repeat;-webkit-mask-size:contain;-webkit-mask-position:top center;-webkit-mask-repeat:no-repeat;pointer-events:none;background:linear-gradient(90deg,transparent 23%,#fff5 36%,#36271424 43%,transparent 52%,#fff4 62%,#211d1920 72%,transparent 84%);mix-blend-mode:soft-light}
+.textile-dialog{background:#242a235c!important;backdrop-filter:blur(8px);padding:24px!important}
+.textile-dialog>div.absolute{display:none}
+.textile-dialog>div.relative{background:#faf8f0;max-width:1000px;max-height:calc(100dvh - 48px);padding:0!important;gap:0!important;border:1px solid #b7ad9750;border-radius:14px;overflow:auto;grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+.textile-dialog>button{position:fixed;right:24px;top:20px;background:#faf8f0;color:#354331;padding:10px 15px;z-index:10}
+.textile-dialog .rail-gallery-figure{background:#eee9dd;min-height:0}
+.textile-dialog .refined-gallery{height:min(610px,76dvh);min-height:0;background:#eee9dd}
+.textile-dialog .gallery-main{flex:1;height:100%;min-height:0;padding:20px}
+.textile-dialog .angle-gallery-footer{display:none}
+.textile-dialog>div.relative>div:last-child{padding:32px;text-align:left;gap:16px}
+.textile-dialog h3{font:400 clamp(33px,3vw,46px)/1.05 'Cormorant Garamond',serif!important;letter-spacing:-.03em;color:#354331}
+.textile-dialog p{font-size:13px!important;line-height:1.75;color:#716958}
+.textile-dialog .rail-piece-number{font-size:10px!important;color:#96794b;letter-spacing:.18em;border-bottom:1px solid #d5cbb8;padding-bottom:13px}
+.textile-dialog .rail-shop-action{display:flex;justify-content:space-between;align-items:center;min-height:48px;background:#344731;color:#fffdf4;border-radius:5px;font-size:13px}
+.textile-dialog .rail-shop-action>span,.textile-dialog .rail-phone-arrow{display:none}
+.textile-dialog ul{justify-content:flex-start;gap:6px}
+.textile-dialog li{border-radius:3px;font-size:10px;color:#766c59;background:#eee9dc;border:0;padding:7px 9px}
+@media(max-width:760px){
+.scroll-wrap-inner{padding:26px 16px 20px}.scroll-wrap-inner h2{font-size:36px}.textile-intro{font-size:12px;max-width:29ch;margin:auto}
+.scroll-wrap-row{gap:4px;margin:18px 0 25px}.scroll-wrap-row>button{width:29vw;height:210px}.textile-name{font-size:9px}
+.shawl-section{padding:28px 14px 18px}.shawl-section .section-top{display:block}.shawl-section .section-top p{margin-top:10px}.shawl-section .rail-note{display:block}.rail-note>span{display:none}
+.textile-dialog{padding:48px 10px 12px!important;align-items:center}
+.textile-dialog>div.relative{display:block;max-height:calc(100dvh - 66px);border-radius:12px}
+.textile-dialog>button{right:14px;top:9px;min-height:36px}
+.textile-dialog .refined-gallery{height:37dvh!important}
+.textile-dialog .product-angle-gallery .gallery-main{height:37dvh!important;min-height:0;padding:10px 30px!important}
+.textile-dialog>div.relative>div:last-child{padding:18px 20px;gap:10px}
+.textile-dialog h3{font-size:32px!important}.textile-dialog p{font-size:12px!important;line-height:1.6}
+.textile-dialog .rail-piece-number{padding-bottom:8px}.textile-dialog li{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.scroll-wrap-chapter{min-height:0!important}}
+
+.rail-fabric-depth{pointer-events:none}
+.shawl-rail [data-garment] [data-face=front]>.absolute.bg-black{opacity:.06!important}
