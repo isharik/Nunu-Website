@@ -62,7 +62,7 @@ const VB_H = 310;
 const ASPECT = VB_W / VB_H;
 const HOOK_TOP = 4;
 const RAIL_R = 4.6;
-const REST = -14;
+const REST = -36;
 const PERSPECTIVE = 1100;
 const GAP = 0.035;
 const MAX_H = 400;
@@ -563,7 +563,7 @@ export function ClothingRailHero({
   const returnFocus = React.useRef(null as number | null);
   const pendingOpen = React.useRef(-1);
   const pointer = React.useRef({ id: -1, index: -1, x: 0, y: 0, t: 0, moved: false, kind: "", swipe: 0, lastX: 0, lastT: 0, v: 0 });
-  const sideWidths = React.useMemo(() => items.map((item) => (item.image ? (item.sideImage ? 0.3 : 0.88) : SIDE[item.kind ?? "tee"].width)), [items]);
+  const sideWidths = React.useMemo(() => items.map((item) => (item.image ? (item.sideImage ? 0.3 : 0.80) : SIDE[item.kind ?? "tee"].width)), [items]);
   const live = React.useRef({ active: null as number | null, size, reduced, count, openIndex: null as number | null, carouselIndex: 0, sideWidths });
   live.current = { ...live.current, active, size, reduced, count, openIndex, sideWidths };
 
@@ -619,7 +619,7 @@ export function ClothingRailHero({
     const slot = slots.current[i];
     if (!slot) return;
     const angle = s.turn[i] ?? REST;
-    const displayAngle = angle;
+    const displayAngle = items[i]?.image && !items[i]?.sideImage ? angle * .78 - 8 : angle;
     const swing = s.swing[i] ?? 0;
     slot.style.transform = `translate3d(${((s.x[i] ?? 0) - w / 2).toFixed(2)}px,0,0)`;
     const sw = swings.current[i];

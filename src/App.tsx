@@ -7,7 +7,7 @@ import RunwayLookbook from './components/ui/runway-lookbook';
 import {ClothingRailHero,type RailGarment} from './components/ui/product-rail-gallery';
 import InkHeadline from './components/ui/ink-headline';
 import SmoothScroll from './components/smooth-scroll';
-import {ScrollTextSection,ScrollWrapSection,ScrollCollection} from './components/ui/text-scroll-animation';
+import {ScrollTextSection,ScrollCollection} from './components/ui/text-scroll-animation';
 import SiteNavigation from './components/site-navigation';
 import BagCollection from './components/bag-collection';
 import SiteFooter from './components/site-footer';
@@ -105,8 +105,8 @@ export default function App(){
    <HeroSlideshow go={go}/>
    <ScrollTextSection text="The Kashmir collection"/>
    <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>The shawl rail</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
-   <ScrollWrapSection images={wraps.map(w=>w.image!)} onOpen={()=>go('shawls')}/>
-   <section id="shawls" className="shawl-section"><div className="section-top"><div><span className="eyebrow">The textile rail</span><h2>Shawls, within reach.</h2></div><p>Explore the drape, colour and embroidered borders.<br/>Select a shawl for a closer look.</p></div><ClothingRailHero onShopItem={item=>{const index=products.findIndex(product=>product.image===item.image);if(index>=0)select(index)}} items={wraps} hanger="none" autoplay={false} caption="Drag to explore · Select a shawl to view" className="shawl-rail"/><div className="rail-note"><span>Textile studies</span><p>Studio interpretations of the collection. Fabric and dimensions are confirmed with the shop.</p></div></section>
+   <div className="rail-chapter-divider" aria-hidden="true"><span/>Shawls &amp; wraps<span/></div>
+   <section id="shawls" className="shawl-section"><div className="section-top rail-section-heading"><div><span className="eyebrow">The textile collection</span><h2>The shawl rail.</h2><p>Explore the drape, colour and embroidered borders.<br/>Select a shawl for a closer look.</p></div><span className="rail-heading-detail">Colour · Border · Drape</span></div><ClothingRailHero onShopItem={item=>{const index=products.findIndex(product=>product.image===item.image);if(index>=0)select(index)}} items={wraps} hanger="none" autoplay={false} caption="Drag to explore · Select a shawl to view" className="shawl-rail"/><div className="rail-note"><span>Textile studies</span><p>Studio interpretations of the collection. Fabric and dimensions are confirmed with the shop.</p></div></section>
    <BagCollection select={select} add={quickAdd} catalog={catalog}/>
    <ChapterDivider number="01" label="Our story" line="A landscape remembered in thread."/>
    <KashmirJournal onModalChange={setJournalOpen}/>
