@@ -2,7 +2,7 @@ import ProductImage from '../product-image';
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductGallery from "../product-gallery";
 import { createPortal } from "react-dom";
 
@@ -40,6 +40,7 @@ export interface ClothingRailHeroLabels {
 
 export interface ClothingRailHeroProps extends React.ComponentProps<"section"> {
   items: RailGarment[];
+  editorial?: boolean;
   eyebrow?: string;
   heading?: string;
   /** Shown under the rail while nothing is turned to the front. */
@@ -532,6 +533,7 @@ export function ClothingRailHero({
   heading,
   caption,
   action,
+  editorial = false,
   autoplay = false,
   interval = 2600,
   hanger = "wood",
@@ -554,7 +556,7 @@ export function ClothingRailHero({
   const tags = React.useRef([] as (HTMLSpanElement | null)[]);
   const sim = React.useRef(emptySim());
   const [size, setSize] = React.useState({ width: 0, h: 300, carousel: false });
-  const [active, setActive] = React.useState(null as number | null);
+  const [active, setActive] = React.useState<number | null>(editorial && count ? Math.floor(count / 2) : null);
   const [focusIndex, setFocusIndex] = React.useState(0);
   const [openIndex, setOpenIndex] = React.useState(null as number | null);
   const [reduced, setReduced] = React.useState(false);
@@ -598,15 +600,17 @@ export function ClothingRailHero({
       const restK = footprint(1, REST, sideW) + GAP;
       const activeK = footprint(1, 0, sideW) + GAP;
       const fit = (width - 24) / (count * restK + (activeK - restK));
-      const carousel = fit < MIN_WIDE_H;
-      const h = carousel ? Math.min(CAROUSEL_H, Math.max(220, width * 0.86)) : Math.min(MAX_H, fit);
+      const carousel = fit < (editorial ? 300 : MIN_WIDE_H);
+      const h = editorial ? (carousel ? Math.min(420, width * .97, Math.max(245, window.innerHeight * .46)) : Math.min(570, fit * .94, Math.max(360, window.innerHeight * .66))) : carousel ? Math.min(CAROUSEL_H, Math.max(220, width * 0.86)) : Math.min(MAX_H, fit);
       setSize((old) => (Math.abs(old.width - width) < 0.5 && old.carousel === carousel && Math.abs(old.h - h) < 0.5 ? old : { width, h: Math.round(h), carousel }));
     };
     measure(stage.clientWidth);
     const observer = new ResizeObserver((entries) => { const box = entries[0]; if (box) measure(box.contentRect.width); });
     observer.observe(stage);
-    return () => observer.disconnect();
-  }, [count]);
+    const resize = () => measure(stage.clientWidth);
+    window.addEventListener("resize", resize);
+    return () => { observer.disconnect(); window.removeEventListener("resize", resize); };
+  }, [count, editorial]);
 
   const targets = React.useCallback((h: number, width: number, carousel: boolean, front: number | null) => {
     const feet = items.map((_, i) => footprint(h, i === front ? 0 : REST, sideWidths[i]) + h * GAP);
@@ -619,9 +623,10 @@ export function ClothingRailHero({
       return xs;
     }
     const total = feet.reduce((sum, f) => sum + f, 0);
-    let cursor = (width - total) / 2;
-    return feet.map((f) => { const x = cursor + f / 2; cursor += f; return x; });
-  }, [items, sideWidths]);
+    const spacing = editorial ? Math.max(0, (width * .91 - total) / Math.max(1, count - 1)) : 0;
+    let cursor = (width - total - spacing * (count - 1)) / 2;
+    return feet.map((f) => { const x = cursor + f / 2; cursor += f + spacing; return x; });
+  }, [items, sideWidths, editorial, count]);
 
   const paint = React.useCallback((i: number) => {
     const s = sim.current;
@@ -630,7 +635,7 @@ export function ClothingRailHero({
     const slot = slots.current[i];
     if (!slot) return;
     const angle = s.turn[i] ?? REST;
-    const displayAngle = items[i]?.image && !items[i]?.sideImage ? angle * .78 - 8 : angle;
+    const displayAngle = items[i]?.image && !items[i]?.sideImage ? (angle * .78 - 8) * (editorial && i < Math.floor(count / 2) ? -1 : 1) : angle;
     const swing = s.swing[i] ?? 0;
     slot.style.transform = `translate3d(${((s.x[i] ?? 0) - w / 2).toFixed(2)}px,0,0)`;
     const sw = swings.current[i];
@@ -655,7 +660,7 @@ export function ClothingRailHero({
     if (shadow) shadow.style.transform = `translate3d(${(w * 0.05).toFixed(1)}px, ${(h * 0.035).toFixed(1)}px, 0) scaleX(${Math.max(0.12, Math.abs(Math.cos((angle * Math.PI) / 180))).toFixed(3)})`;
     const tag = tags.current[i];
     if (tag) tag.style.transform = `rotate(${(-12 + (s.tag[i] ?? 0)).toFixed(2)}deg)`;
-  }, []);
+  }, [editorial, count, items]);
 
   const step = React.useCallback((now: number) => {
     const s = sim.current;
@@ -928,6 +933,7 @@ export function ClothingRailHero({
     slots.current[next]?.focus({ preventScroll: true });
   };
 
+  const selected = active ?? 0;
   const current = active === null ? null : items[active];
   const h = size.h;
   const boxW = h * ASPECT;
@@ -940,6 +946,8 @@ export function ClothingRailHero({
       {...rest}
       data-slot="clothing-rail-hero"
       data-pointer-focus={pointerFocus || undefined}
+      data-editorial={editorial || undefined}
+      aria-label={heading}
       data-mode={size.carousel ? "carousel" : "rail"}
       data-active={active ?? ""}
       aria-roledescription="clothing rail"
@@ -947,7 +955,28 @@ export function ClothingRailHero({
     >
       <Defs uid={uid} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(120% 70% at 18% 0%, color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent 62%), linear-gradient(to bottom, transparent 55%, color-mix(in oklab, var(--color-foreground) 5%, transparent))" }} />
-      {(eyebrow || heading) && (
+      {editorial && current ? (
+        <div className="rail-editor">
+          <h2>{heading}</h2>
+          <div className="rail-story" aria-live="polite" aria-atomic="true">
+            <div key={current.id}>
+              <h3>{current.name.split(" ")[0]} <em>{current.name.split(" ").slice(1).join(" ")}</em></h3>
+              <p>{current.description}</p>
+            </div>
+          </div>
+          <div className="rail-samples" role="group" aria-label="Select a shawl">
+            {items.map((item,i)=><button type="button" key={item.id} aria-label={`Show ${item.name}`} aria-pressed={selected===i} onClick={()=>choose(i)}>
+              <span style={{backgroundImage:`url("${item.image}")`}}/>
+            </button>)}
+          </div>
+          <button className="rail-view" type="button" onClick={()=>open(selected)}>View shawl <ArrowUpRight size={17}/></button>
+          <div className="rail-step">
+            <button type="button" aria-label="Previous shawl" onClick={()=>choose((selected+count-1)%count)}><ArrowLeft size={19}/></button>
+            <span>{String(selected+1).padStart(2,"0")} <i/> {String(count).padStart(2,"0")}</span>
+            <button type="button" aria-label="Next shawl" onClick={()=>choose((selected+1)%count)}><ArrowRight size={19}/></button>
+          </div>
+        </div>
+      ) : (eyebrow || heading) && (
         <header className="relative z-10 flex flex-col items-center gap-2 px-6 pt-8 text-center">
           {eyebrow && <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-muted-foreground">{eyebrow}</p>}
           {heading && <h2 className="text-balance text-2xl font-medium tracking-tight sm:text-3xl">{heading}</h2>}
@@ -965,10 +994,11 @@ export function ClothingRailHero({
         onPointerDown={onPointerDown}
         onPointerUp={(event) => finishPointer(event, false)}
         onPointerCancel={(event) => finishPointer(event, true)}
-        onPointerLeave={(event) => { if (event.pointerType === "mouse" && pointer.current.id < 0 && !size.carousel && !document.activeElement?.matches("[data-garment]:focus-visible")) choose(null); }}
+        onPointerLeave={(event) => { if (!editorial && event.pointerType === "mouse" && pointer.current.id < 0 && !size.carousel && !document.activeElement?.matches("[data-garment]:focus-visible")) choose(null); }}
         onKeyDown={onKeyDown}
       >
         <div aria-hidden="true" data-rail className="pointer-events-none absolute inset-x-0 z-0" style={{ top: railY - railR, height: railR * 2 }}>
+          {editorial ? <div className="brass-rod"><i/><i/></div> : <>
           <div className="absolute inset-x-0 h-3 rounded-full bg-foreground/10 blur-[5px]" style={{ top: railR * 2 + 1 }} />
           <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(to bottom, color-mix(in oklab, var(--color-muted-foreground) 35%, white) 0%, white 18%, color-mix(in oklab, var(--color-muted-foreground) 70%, white) 38%, var(--color-muted-foreground) 62%, color-mix(in oklab, var(--color-muted-foreground) 55%, black) 100%)", boxShadow: "0 1px 0 color-mix(in oklab, var(--color-foreground) 18%, transparent)" }} />
           <div className="absolute inset-0 rounded-full opacity-40 mix-blend-overlay" style={{ background: "repeating-linear-gradient(90deg, transparent 0 2px, color-mix(in oklab, white 40%, transparent) 2px 3px, transparent 3px 7px)" }} />
@@ -978,6 +1008,7 @@ export function ClothingRailHero({
               <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-foreground/35" />
             </div>
           ))}
+          </>}
         </div>
 
         {items.map((item, i) => {
@@ -1041,7 +1072,7 @@ export function ClothingRailHero({
         })}
       </div>
 
-      {size.carousel && count > 1 && (
+      {!editorial && size.carousel && count > 1 && (
         <div className="relative z-10 mt-1 flex justify-center gap-1.5" role="group" aria-label={labels.show}>
           {items.map((item, i) => (
             <button key={item.id} type="button" aria-label={`${labels.show} ${item.name}`} aria-current={carouselIndex === i} onClick={() => { stop(); choose(i); }} className={`h-1.5 rounded-full outline-none transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-ring ${carouselIndex === i ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/45"}`} />
@@ -1049,13 +1080,13 @@ export function ClothingRailHero({
         </div>
       )}
 
-      <div className="relative z-10 flex flex-col items-center gap-4 px-6 pb-8 pt-4 text-center">
+      {editorial ? <span className="sr-only" id={`${uid}-caption`}>Select a shawl to view details</span> : <div className="relative z-10 flex flex-col items-center gap-4 px-6 pb-8 pt-4 text-center">
         <div id={`${uid}-caption`} aria-live="polite" className="min-h-[3.25rem]">
           <p key={current?.id ?? "caption"} className="animate-in fade-in text-sm font-medium [animation-duration:300ms] motion-reduce:animate-none">{current ? current.name : caption}</p>
           {current?.description && <p key={`${current.id}-d`} className="mx-auto mt-1 max-w-[42ch] text-[13px] leading-relaxed text-muted-foreground">{current.description}</p>}
         </div>
         {action}
-      </div>
+      </div>}
 
       {openIndex !== null && items[openIndex] && (
         <Detail

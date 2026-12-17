@@ -18,8 +18,8 @@ import {products,productPrice,safeCart,type CartItem,type Product} from './shop'
 import {HeroSlideshow,CommerceFeedback,commerceFeedback} from './components/storefront-extras';
 
 const wraps:RailGarment[]=[
- {id:'ivory-vines',name:'Ivory botanical wrap',image:'/images/shawl-ivory.webp',color:'#e8e0c9',description:'An ivory ground traced with winding stems and colourful botanical motifs.',details:['One size','Botanical motifs','Studio interpretation']},
- {id:'navy-border',name:'Midnight floral wrap',image:'/images/shawl-navy.webp',color:'#15243b',description:'A deep navy wrap framed by rust and gold-toned floral borders.',details:['One size','Floral borders','Studio interpretation']},
+ {id:'ivory-vines',name:'Ivory botanical wrap',image:'/images/shawl-ivory.webp',color:'#e8e0c9',description:'Winding stems and bright blooms trace the ivory cloth.',details:['One size','Botanical motifs','Studio interpretation']},
+ {id:'navy-border',name:'Midnight floral wrap',image:'/images/shawl-navy.webp',color:'#15243b',description:'Rust and gold flowers frame the deep navy cloth.',details:['One size','Floral borders','Studio interpretation']},
  {id:'crimson-border',name:'Crimson botanical wrap',image:'/images/shawl-red.webp',color:'#e8e0c9',description:'Fine crimson flowers and flowing vines on an ivory ground.',details:['One size','Crimson florals','Studio interpretation']}
 ];
 const runwayProducts=products.filter(p=>p.category==='Suits');
@@ -180,8 +180,12 @@ export default function App(){
    <HeroSlideshow go={go}/>
    <ScrollTextSection text="The Kashmir collection"/>
    <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>The shawl rail</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
-   <div className="rail-chapter-divider" aria-hidden="true"><span/>Shawls &amp; wraps<span/></div>
-   <section id="shawls" className="shawl-section"><div className="section-top rail-section-heading"><div><span className="eyebrow">The textile collection</span><h2>The shawl rail.</h2><p>Explore the drape, colour and embroidered borders.<br/>Select a shawl for a closer look.</p></div><span className="rail-heading-detail">Colour · Border · Drape</span></div><ClothingRailHero onShopItem={item=>{const index=products.findIndex(product=>product.image===item.image);if(index>=0)select(index)}} items={wraps} hanger="none" autoplay={false} caption="Drag to explore · Select a shawl to view" className="shawl-rail"/><div className="rail-note"><span>Textile studies</span><p>Studio interpretations of the collection. Fabric and dimensions are confirmed with the shop.</p></div></section>
+   <ClothingRailHero id="shawls" className="shawl-rail" editorial heading="The shawl rail" items={wraps} hanger="none"
+     onShopItem={item=>{
+       const index=products.findIndex(product=>product.image===item.image);
+       if(index>=0)select(index);
+     }}
+   />
    <BagCollection select={select} add={quickAdd} catalog={catalog}/>
    <ChapterDivider number="01" label="Our story" line="A landscape remembered in thread."/>
    <KashmirJournal onModalChange={setJournalOpen}/>
