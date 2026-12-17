@@ -223,5 +223,13 @@
 #bags .bag-view-all,#bags .bag-view-all:hover,#bags .bag-view-all:active{transform:none;opacity:1}
 #bags .bag-view-all{transition:background-color .18s ease-out,box-shadow .18s ease-out;background:#2c4433}
 #bags .bag-view-all:hover{background:#3b5340}
-.craft-textile-frame{border:18px solid transparent;border-image:url('/images/pashmina-thread-border.svg') 24 round;background:#f3efe4;padding:4px}
-@media(max-width:760px){.craft-textile-frame{border-width:11px;padding:3px}}
+
+/* A continuous filament links the chapter dividers to the needle. */
+.craft-textile-frame::before,.craft-textile-frame::after{
+ content:"";display:block;height:clamp(30px,3vw,46px);
+ background:
+  url('./needle-thread.svg') center / 180px 28px no-repeat,
+  linear-gradient(90deg,transparent 3%,#b39a67 48%,#b39a67 52%,transparent 97%) center / 100% 1px no-repeat,
+  #faf9f5;
+}
+.craft-textile-frame::after{transform:rotate(180deg)}

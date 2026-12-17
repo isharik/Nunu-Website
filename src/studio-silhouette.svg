@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" preserveAspectRatio="none">
+ <defs>
+  <filter id="edge" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="shadow" x="-25%" y="-60%" width="150%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+ </defs>
+ <g fill="white">
+  <g filter="url(#shadow)" opacity=".72">
+   <ellipse cx="330" cy="665" rx="272" ry="37"/>
+   <ellipse cx="858" cy="825" rx="659" ry="55"/>
+   <ellipse cx="1410" cy="684" rx="166" ry="39"/>
+  </g>
+  <path filter="url(#edge)" d="M16 547L135 367Q188 323 271 299L366 254Q400 223 460 104Q559 -35 727 42L780 64V419L828 480V218L880 198Q915 148 1050 151Q1123 151 1181 329Q1254 343 1286 379Q1406 386 1507 533L1641 640L1667 684Q1520 748 1319 705L1326 804L1425 883Q1203 959 994 923L803 880Q272 878 263 782V677Z"/>
+ </g>
+</svg>
