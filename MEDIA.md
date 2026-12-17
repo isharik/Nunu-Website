@@ -22,3 +22,7 @@ Photorealistic luxury editorial photograph for a Kashmiri handicrafts website he
 The current film preserves the existing scenes and inserts source seconds 30–40 of the client-supplied gemini_generated_video_54f1ea38.mp4 at 31.4167 seconds. The previous finishing and embroidery scenes now begin at approximately 41.4 and 45.5 seconds. The combined silent H.264 film uses fast start and lasts approximately 51 seconds.
 
 The highland-flock.webp photograph was supplied by the client as photo-1636000412010-0df8743754a2.avif. It replaces the archive tile in Our Kashmir. Its exact capture location and photographer have not been verified, so the caption makes no location or author attribution. The 1600px WebP is below 200 KB and has an automatically generated responsive thumbnail.
+
+## Draped shawl section
+
+The client-approved plinth display is implemented with public/images/shawl-plinths.avif, a generated still life based on the existing three shawl references and the approved concept. Fine generated motifs may vary from the source. All headings, swatches, product links and selection highlights are HTML/SVG overlays. The master remains in the Codex generated_images directory as exec-2d6f83c7-db32-4519-a9d4-ffbc98a0fc73.png. The AVIF is below 200 KB. Selection is indicated beside the selected name and within the swatch controls, keeping the image unobstructed. The AVIF master delivery is 188545 bytes at 1664 × 936.

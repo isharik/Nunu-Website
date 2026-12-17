@@ -4,7 +4,7 @@ import {luxuryProducts} from './luxury';
 import {useEffect,useRef,useState} from 'react';
 import {Check} from 'lucide-react';
 import RunwayLookbook from './components/ui/runway-lookbook';
-import {ClothingRailHero,type RailGarment} from './components/ui/product-rail-gallery';
+import ShawlDisplay from './components/shawl-display';
 import InkHeadline from './components/ui/ink-headline';
 import SmoothScroll from './components/smooth-scroll';
 import {ScrollTextSection,ScrollCollection} from './components/ui/text-scroll-animation';
@@ -17,11 +17,7 @@ import ShopPanel,{type ShopView} from './components/shop-panel';
 import {products,productPrice,safeCart,type CartItem,type Product} from './shop';
 import {HeroSlideshow,CommerceFeedback,commerceFeedback} from './components/storefront-extras';
 
-const wraps:RailGarment[]=[
- {id:'ivory-vines',name:'Ivory botanical wrap',image:'/images/shawl-ivory.webp',color:'#e8e0c9',description:'Winding stems and bright blooms trace the ivory cloth.',details:['One size','Botanical motifs','Studio interpretation']},
- {id:'navy-border',name:'Midnight floral wrap',image:'/images/shawl-navy.webp',color:'#15243b',description:'Rust and gold flowers frame the deep navy cloth.',details:['One size','Floral borders','Studio interpretation']},
- {id:'crimson-border',name:'Crimson botanical wrap',image:'/images/shawl-red.webp',color:'#e8e0c9',description:'Fine crimson flowers and flowing vines on an ivory ground.',details:['One size','Crimson florals','Studio interpretation']}
-];
+
 const runwayProducts=products.filter(p=>p.category==='Suits');
 const looks=runwayProducts.map(p=>({src:p.image,sideSrc:p.sideImage,backSrc:p.backImage,alt:p.name,products:[{name:p.name,price:productPrice(p),crop:{top:.12,bottom:.79}},{name:p.category==='Jackets'?'Embroidery detail':'Border & textile detail',price:p.color,crop:{top:.29,bottom:.57}}]}));
 function useStored<T>(key:string,fallback:T,validate:(v:unknown)=>T){const [value,setValue]=useState<T>(()=>{try{return validate(JSON.parse(localStorage.getItem(key)||'null'))}catch{return fallback}});useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{/* Still usable when storage is disabled. */}},[key,value]);return [value,setValue] as const;}
@@ -179,13 +175,8 @@ export default function App(){
   {luxury?<LuxuryPage bag={()=>open('bag')} count={total} piece={piece} show={showLuxury} close={dismissPiece} add={article=>{quickAdd(article,"One size");if(previewOrigin.current){previewOrigin.current=null;history.replaceState({phoneBoundary:true},"","?collection=luxury");setPiece(undefined);return}history.replaceState({},"","?collection=luxury");setPiece(undefined)}}/>:<main id="main">
    <HeroSlideshow go={go}/>
    <ScrollTextSection text="The Kashmir collection"/>
-   <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>The shawl rail</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
-   <ClothingRailHero id="shawls" className="shawl-rail" editorial heading="The shawl rail" items={wraps} hanger="none"
-     onShopItem={item=>{
-       const index=products.findIndex(product=>product.image===item.image);
-       if(index>=0)select(index);
-     }}
-   />
+   <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>Shawls &amp; wraps</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
+   <ShawlDisplay select={select} catalog={()=>catalog('Shawls')}/>
    <BagCollection select={select} add={quickAdd} catalog={catalog}/>
    <ChapterDivider number="01" label="Our story" line="A landscape remembered in thread."/>
    <KashmirJournal onModalChange={setJournalOpen}/>
