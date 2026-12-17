@@ -40,8 +40,8 @@ export default function LuxuryPage({piece,show,bag,count,close,add}:Props){
   <section className="lx-cover">
    <img src="/images/luxury-cover.webp" fetchPriority="high" alt=""/>
    <div><span className="lx-label">Pahalgam &nbsp; · &nbsp; Kashmir</span>
-   <h1>Kashmir <em>Shawls</em></h1>
-   <nav aria-label="Luxury shawls">{['Jama with Zari','Kani Border'].map((name,i)=><button key={name} onClick={()=>document.getElementById('lx-'+i)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>{name}<ArrowDown size={15}/></button>)}</nav></div>
+   <h1><span>Kashmir</span> <em>Shawls</em></h1>
+   <nav aria-label="Luxury shawls">{['Explore the edit','Discover the details'].map((name,i)=><button key={name} onClick={()=>document.getElementById('lx-'+i)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>{name}<ArrowDown size={15}/></button>)}</nav></div>
   </section>
   {['Jama with Zari','Kani Border'].map((name,i)=><section key={name} className="lx-set" id={'lx-'+i}>
    <header><span className="lx-label">0{i+1}</span><h2>{name}</h2><span className="lx-label">Semi Pashmina</span></header>
