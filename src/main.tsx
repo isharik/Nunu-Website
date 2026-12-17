@@ -24,11 +24,12 @@ import './textile-refinement.css';
 
 import './shawl-display.css';
 
-// A dialog can transfer keyboard-style focus to its first button after a tap.
-// Track the initiating input so focus remains visible for keyboard navigation.
-document.addEventListener('pointerdown', event => {
-  document.documentElement.toggleAttribute('data-touch-input', event.pointerType === 'touch');
-}, true);
-document.addEventListener('keydown', () => {
-  document.documentElement.removeAttribute('data-touch-input');
-}, true);
+// Dialog autofocus and focus restoration can happen without a pointer event.
+const clearKeyboardMode = () => document.documentElement.removeAttribute('data-keyboard-input')
+document.addEventListener('pointerdown', clearKeyboardMode, true)
+document.addEventListener('touchstart', clearKeyboardMode, { capture:true, passive:true })
+document.addEventListener('keydown', event => {
+  if (event.key === 'Tab' || event.key.startsWith('Arrow')) {
+    document.documentElement.setAttribute('data-keyboard-input', '')
+  }
+}, true)
