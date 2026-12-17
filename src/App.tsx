@@ -7,7 +7,8 @@ import RunwayLookbook from './components/ui/runway-lookbook';
 import ShawlDisplay from './components/shawl-display';
 import InkHeadline from './components/ui/ink-headline';
 import SmoothScroll from './components/smooth-scroll';
-import {ScrollTextSection,ScrollCollection} from './components/ui/text-scroll-animation';
+import LuxuryEntrance from './components/ui/collection-weave';
+import {ScrollCollection} from './components/ui/text-scroll-animation';
 import SiteNavigation from './components/site-navigation';
 import BagCollection from './components/bag-collection';
 import SiteFooter from './components/site-footer';
@@ -81,6 +82,7 @@ export default function App(){
    if(history.state?.luxuryPiece){history.back();return}
    history.replaceState({},'','?collection=luxury');setPiece(undefined);
  };
+ const [entering,setEntering]=useState(false);
  const [luxury,setLuxury]=useState(()=>!!luxuryId()||new URLSearchParams(location.search).get('collection')==='luxury');
  useEffect(()=>{const previous=history.scrollRestoration;history.scrollRestoration='manual';return()=>{history.scrollRestoration=previous}},[]);
  useEffect(()=>{if(luxury)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))},[luxury]);
@@ -103,6 +105,7 @@ export default function App(){
      const next=!!nextPiece || url.searchParams.get('collection')==='luxury';
      const sync=()=>{
        setPiece(nextPiece);
+       setEntering(false);
        setLuxury(next);
        if(revisit && !next)setMobileNavOpen(true);
        if(index>=0){
@@ -123,8 +126,8 @@ export default function App(){
    if(matchMedia('(max-width: 760px)').matches) history.replaceState(history.state,'',url);
    else history.pushState({},'',url);
  };
- const navigateLuxury=()=>fadeCollection(()=>{setCollectionUrl('?collection=luxury');setLuxury(true);setView(null);window.scrollTo({top:0,behavior:'instant'})});
- const leaveLuxury=(id='home')=>fadeCollection(()=>{setCollectionUrl(location.pathname);setLuxury(false);window.scrollTo({top:0,behavior:'instant'});if(id!=='home')requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'instant'}))});
+ const navigateLuxury=()=>fadeCollection(()=>{setCollectionUrl('?collection=luxury');setEntering(!matchMedia('(prefers-reduced-motion: reduce)').matches);setLuxury(true);setView(null);window.scrollTo({top:0,behavior:'instant'})});
+ const leaveLuxury=(id='home')=>fadeCollection(()=>{setCollectionUrl(location.pathname);setEntering(false);setLuxury(false);window.scrollTo({top:0,behavior:'instant'});if(id!=='home')requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'instant'}))});
  const [journalOpen,setJournalOpen]=useState(false),[mobileNavOpen,setMobileNavOpen]=useState(false),[searchSeed,setSearchSeed]=useState('');
  const [view,setView]=useState<ShopView>(null),[selected,setSelected]=useState(0),[category,setCategory]=useState('All pieces'),[activeLook,setActiveLook]=useState(0),[toast,setToast]=useState('');
  const [cart,setCart]=useStored<CartItem[]>('kk-cart-v2',[],safeCart);
@@ -169,12 +172,12 @@ export default function App(){
  const go=(id:string)=>{if(id==='luxury'){navigateLuxury();return}if(luxury){leaveLuxury(id);return}setView(null);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))};
  const quickAdd=(article:Product,size:string)=>{setCart(previous=>{const exists=previous.some(item=>item.productId===article.id&&item.size===size);return exists?previous.map(item=>item.productId===article.id&&item.size===size?{...item,quantity:Math.min(9,item.quantity+1)}:item):[...previous,{productId:article.id,size,quantity:1}]});commerceFeedback('bag',article);notify('Added to your selection')};
  const toggleWish=(id:string)=>{const exists=wishlist.includes(id);if(!exists){const article=products.find(p=>p.id===id);if(article)commerceFeedback('wish',article)}setWishlist(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);notify(exists?'Removed from saved pieces':'Saved to your collection')};
- return <SmoothScroll locked={!!piece||view!==null||journalOpen||mobileNavOpen}>
+ return <SmoothScroll locked={entering||!!piece||view!==null||journalOpen||mobileNavOpen}>
   <a className="skip-link" href="#main">Skip to content</a>
+  {luxury && entering && <LuxuryEntrance onDone={()=>setEntering(false)}/>}
   <SiteNavigation luxury={luxury} bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} mobile={mobileNavOpen} onMobileChange={setMobileNavOpen} search={query=>{setSearchSeed(query);setCategory('All pieces');setView('search')}}/>
   {luxury?<LuxuryPage bag={()=>open('bag')} count={total} piece={piece} show={showLuxury} close={dismissPiece} add={article=>{quickAdd(article,"One size");if(previewOrigin.current){previewOrigin.current=null;history.replaceState({phoneBoundary:true},"","?collection=luxury");setPiece(undefined);return}history.replaceState({},"","?collection=luxury");setPiece(undefined)}}/>:<main id="main">
    <HeroSlideshow go={go}/>
-   <ScrollTextSection text="The Kashmir collection"/>
    <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>Shawls &amp; wraps</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
    <ShawlDisplay select={select} catalog={()=>catalog('Shawls')}/>
    <BagCollection select={select} add={quickAdd} catalog={catalog}/>

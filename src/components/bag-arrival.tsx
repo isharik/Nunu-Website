@@ -17,10 +17,25 @@ const cuts: Record<string, [number, number, number, string]> = {
   'KK-009': [140,44,.66,'M74 78 L123 43 137 96 153 96 158 43 206 78 257 420 21 420Z'],
 };
 
+// Separate the embroidered bodice from the skirt. The two layers overlap
+// below the chest motif, above the hands in each front photograph.
+const suitLayers:Record<string,{bodice:string;hem:string;offset:number}>={
+ 'CS-001':{bodice:'M111 74 Q106 99 136 98 Q161 98 161 74 L180 80 202 149 170 158 166 147 134 172 100 151 76 157 72 147 91 81Z',hem:'M104 145 L164 145 180 284 81 284Z',offset:55},
+ 'CS-002':{bodice:'M114 74 Q111 96 137 95 Q159 96 160 74 L181 80 203 149 171 158 165 149 134 172 100 152 75 157 72 147 93 80Z',hem:'M104 145 L165 145 180 286 81 286Z',offset:56},
+ 'CS-003':{bodice:'M111 74 Q108 101 133 101 Q156 101 156 74 L180 80 196 169 180 171 174 148 168 181 100 181 100 144 90 172 74 170 86 83Z',hem:'M101 141 L171 141 177 286 83 286Z',offset:43},
+ 'CS-004':{bodice:'M116 74 Q112 97 137 96 Q160 96 161 73 L181 80 206 149 170 157 165 148 134 171 101 151 74 158 71 147 90 81Z',hem:'M102 145 L165 145 179 283 83 283Z',offset:54},
+ 'CS-005':{bodice:'M110 76 Q108 100 133 100 Q157 100 158 76 L178 82 202 150 168 159 163 151 132 174 99 153 75 158 72 149 91 83Z',hem:'M103 147 L163 147 179 284 85 284Z',offset:55},
+ 'CS-006':{bodice:'M114 74 Q110 98 136 97 Q158 98 158 74 L181 80 204 150 168 158 162 147 131 171 98 150 75 157 72 146 91 82Z',hem:'M102 145 L163 145 181 282 84 282Z',offset:55},
+ 'CS-007':{bodice:'M111 75 Q108 98 135 98 Q159 98 160 75 L181 81 203 150 170 159 165 151 134 174 99 152 74 158 70 144 91 80Z',hem:'M103 147 L164 147 180 287 85 287Z',offset:54},
+ 'CS-008':{bodice:'M112 74 Q112 97 135 96 Q157 97 157 74 L177 80 202 149 168 158 163 150 132 173 97 150 74 157 70 146 90 80Z',hem:'M101 145 L163 145 179 278 82 278Z',offset:52},
+};
+
 export default function BagArrival({article, dismiss}: {article: Product; dismiss: () => void}) {
-  const display=article.image;
+  const suit=suitLayers[article.id];
   const dialog = useRef<HTMLDialogElement>(null);
-  const [x,y,scale,outline] = cuts[article.id] ?? (article.id.startsWith('LX-')?[140,16,.57,'M42 21 Q140 29 238 21 L238 390 Q140 384 42 390Z'] as [number,number,number,string]:undefined) ?? (article.id.startsWith('CS-')?[140,72,.82,'M107 77 Q140 106 170 77 L190 83 211 182 185 192 184 220 197 340 82 340 96 192 70 179 91 83Z'] as [number,number,number,string]:undefined) ?? [140,0,.59,'M0 0H280V420H0Z'];
+  const [x,y,scale,outline] = suit ? [135,74,.98,suit.bodice] : cuts[article.id] ??
+    (article.id.startsWith('LX-') ? [140,16,.57,'M42 21 Q140 29 238 21 L238 390 Q140 384 42 390Z'] :
+    [140,0,.59,'M0 0H280V420H0Z']);
   useLayoutEffect(() => {
     const node = dialog.current!;
     node.showModal();
@@ -39,6 +54,7 @@ export default function BagArrival({article, dismiss}: {article: Product; dismis
         <linearGradient id="kh-fold"><stop stopColor="#eee9df"/><stop offset=".46" stopColor="#c3bcae"/><stop offset="1" stopColor="#fffdf9"/></linearGradient>
         <linearGradient id="kh-wood" x2="0" y2="1"><stop stopColor="#ab7651"/><stop offset="1" stopColor="#63412a"/></linearGradient>
         <radialGradient id="kh-shadow"><stop stopColor="#312312" stopOpacity=".36"/><stop offset="1" stopColor="#312312" stopOpacity="0"/></radialGradient>
+        {suit && <clipPath id="kh-hem"><path d={suit.hem}/></clipPath>}
         <clipPath id="kh-cut"><path d={outline}/></clipPath>
       </defs>
       <ellipse className="bag-ground" cx="184" cy="424" rx="124" ry="19" fill="url(#kh-shadow)"/>
@@ -54,8 +70,11 @@ export default function BagArrival({article, dismiss}: {article: Product; dismis
       </g>}
       <g className="bag-piece">
         <g transform={`scale(${scale}) translate(${-x} ${-y})`}>
+          {suit && <g clipPath="url(#kh-hem)">
+            <image href={article.image} y={-suit.offset} width="280" height="420"/>
+          </g>}
           <g clipPath="url(#kh-cut)">
-            <image href={display||undefined} width="280" height="420"/>
+            <image href={article.image} width="280" height="420"/>
             {article.id==='KK-001' && <image href={article.image} width="280" height="420" y="-61" clipPath="inset(213px 0 157px 0)"/>}
           </g>
         </g>

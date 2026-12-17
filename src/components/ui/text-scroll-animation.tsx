@@ -5,7 +5,6 @@ import {motion,useScroll,useTransform,useReducedMotion,type MotionValue} from 'f
 import {useRef} from 'react';
 import {QuickAdd} from '../storefront-extras';
 import type {Product} from '../../shop';
-export {default as ScrollTextSection} from './collection-weave';
 
 type CharacterProps={char:string;index:number;centerIndex:number;scrollYProgress:MotionValue<number>;className?:string;};
 export function CharacterV2({char,index,centerIndex,scrollYProgress,className=''}:CharacterProps){

@@ -348,6 +348,13 @@ export default function RunwayLookbook({
   const size = React.useRef({ w: 1, h: 1, railH: 1 })
   const [index, setIndex] = React.useState(0)
   React.useEffect(()=>setTurn(0),[index])
+  const phone = React.useMemo(() => window.matchMedia("(pointer: coarse) and (max-width: 760px)"), [])
+  const [touchPhone, setTouchPhone] = React.useState(phone.matches)
+  React.useEffect(() => {
+    const update = () => setTouchPhone(phone.matches)
+    phone.addEventListener("change", update)
+    return () => phone.removeEventListener("change", update)
+  }, [phone])
   const desktop = React.useMemo(() => window.matchMedia("(pointer: fine) and (min-width: 720px)"), [])
   const [finePointer, setFinePointer] = React.useState(desktop.matches)
   React.useEffect(() => {
@@ -356,6 +363,8 @@ export default function RunwayLookbook({
     return () => desktop.removeEventListener("change", update)
   }, [desktop])
   const wheelMode = finePointer && !loop && count > 1
+  const phoneMode = touchPhone && !loop && count > 1
+  const directMode = wheelMode || phoneMode
   const destination = React.useRef(0)
   const [narrow, setNarrow] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
@@ -445,6 +454,51 @@ export default function RunwayLookbook({
     return () => ro.disconnect()
   }, [render])
 
+  // Lock the gesture to its starting half. Left swipes use native page scroll.
+  const verticalSwipe = React.useRef(false)
+  React.useEffect(() => {
+    const section = trackRef.current?.closest<HTMLElement>("#runway")
+    if (!phoneMode || !section) return
+    let start: Touch | undefined
+    let stepped = false
+    const reset = () => {
+      start = undefined
+      verticalSwipe.current = false
+      stepped = false
+    }
+    const begin = (event: TouchEvent) => {
+      reset()
+      if (event.touches.length !== 1 || lenis?.isStopped) return
+      const touch = event.touches[0]
+      if (touch.clientX >= window.innerWidth / 2) start = touch
+    }
+    const move = (event: TouchEvent) => {
+      if (!start || event.touches.length !== 1 || !event.cancelable) return
+      const finger = event.touches[0]
+      const dy = start.clientY - finger.clientY
+      const dx = start.clientX - finger.clientX
+      if (!verticalSwipe.current) {
+        if (Math.abs(dx) > Math.abs(dy)) { start = undefined; return }
+        verticalSwipe.current = true
+      }
+      event.preventDefault()
+      if (stepped || Math.abs(dy) < 32) return
+      stepped = true
+      destination.current = Math.max(0, Math.min(count - 1, destination.current + Math.sign(dy)))
+    }
+    section.addEventListener("touchstart", begin, {passive:true})
+    section.addEventListener("touchmove", move, {passive:false})
+    section.addEventListener("touchend", reset)
+    section.addEventListener("touchcancel", reset)
+    return () => {
+      reset()
+      section.removeEventListener("touchstart", begin)
+      section.removeEventListener("touchmove", move)
+      section.removeEventListener("touchend", reset)
+      section.removeEventListener("touchcancel", reset)
+    }
+  }, [phoneMode, count, lenis])
+
   // On desktop the runway occupies one viewport. The page never has to
   // skip a hidden scroll range when the pointer is outside the figures.
   React.useEffect(() => {
@@ -514,7 +568,7 @@ export default function RunwayLookbook({
       render()
     }
     gsap.ticker.add(tick)
-    if (wheelMode) {
+    if (directMode) {
       ScrollTrigger.refresh()
       return () => { gsap.ticker.remove(tick) }
     }
@@ -568,11 +622,11 @@ export default function RunwayLookbook({
       trigger.kill()
       st.current = null
     }
-  }, [count, steps, loop, reduced, render, lenis, wheelMode])
+  }, [count, steps, loop, reduced, render, lenis, directMode])
 
   /** Scroll so look `i` stands at the front. */
   const bringForward = (i: number) => {
-    if (wheelMode) { destination.current = i; return }
+    if (directMode) { destination.current = i; return }
     const s = st.current
     if (!s || !steps) return
     let k = i
@@ -582,7 +636,7 @@ export default function RunwayLookbook({
   }
 
   function stepLook(direction: -1 | 1) {
-    if (wheelMode) {
+    if (directMode) {
       destination.current = Math.max(0, Math.min(count - 1, destination.current + direction))
       return
     }
@@ -608,7 +662,7 @@ export default function RunwayLookbook({
       ref={trackRef}
       className={"rwl-track " + className}
       data-narrow={narrow ? "" : undefined}
-      style={{ height: wheelMode ? height : "calc(" + height + " * " + (1 + steps * scrollPerLook) + ")" }}
+      style={{ height: directMode ? height : "calc(" + height + " * " + (1 + steps * scrollPerLook) + ")" }}
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
@@ -688,7 +742,7 @@ export default function RunwayLookbook({
                     onPointerDown={event=>{
                       event.currentTarget.toggleAttribute('data-touch',event.pointerType==='touch')
                       if(i!==index)return;turnDrag.current={x:event.clientX,angle:turn,moved:false};event.currentTarget.setPointerCapture(event.pointerId)}}
-                    onPointerMove={event=>{if(i!==index||!event.currentTarget.hasPointerCapture(event.pointerId))return;const dx=event.clientX-turnDrag.current.x;if(Math.abs(dx)>8)turnDrag.current.moved=true;setTurn(turnDrag.current.angle+dx*.8)}}
+                    onPointerMove={event=>{if(verticalSwipe.current||i!==index||!event.currentTarget.hasPointerCapture(event.pointerId))return;const dx=event.clientX-turnDrag.current.x;if(Math.abs(dx)>8)turnDrag.current.moved=true;setTurn(turnDrag.current.angle+dx*.8)}}
                     onPointerUp={()=>{if(i===index&&turnDrag.current.moved)setTurn(value=>Math.round(value/90)*90)}}
                     onPointerCancel={()=>{turnDrag.current.moved=true}}
                     onKeyDown={event=>{event.currentTarget.removeAttribute('data-touch');if(i===index&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();setTurn(value=>value+(event.key==='ArrowRight'?90:-90))}}}
