@@ -37,6 +37,7 @@ export default function SiteNavigation(p:Props){
      if(e.touches.length!==1 || !matchMedia('(max-width: 760px)').matches ||
        window.visualViewport && window.visualViewport.scale>1 ||
        (e.target as Element).closest('input,textarea,select,video,.shawl-rail,.rwl-hit,[role="slider"]'))return;
+     if(mobile && !drawer.current?.contains(e.target as Node))return;
      if(!mobile && (document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]') ||
        (e.target as Element).closest('[data-lenis-prevent]')))return;
      start=e.touches[0];

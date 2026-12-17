@@ -76,7 +76,7 @@ export default function App(){
      const sync=()=>{
        setPiece(nextPiece);
        setLuxury(next);
-       setMobileNavOpen(!!revisit && !next);
+       if(revisit && !next)setMobileNavOpen(true);
        if(index>=0){
          setSelected(index);
          setView('product');

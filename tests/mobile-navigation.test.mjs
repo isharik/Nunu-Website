@@ -25,11 +25,15 @@ async function mount(){
  const host=document.createElement('div');document.body.appendChild(host);
  const calls=[];
  root=createRoot(host);
- await act(async()=>root.render(React.createElement(module.exports.default,{
-  luxury:false,bagCount:0,savedCount:0,onMobileChange:()=>{},
+ function NavigationHost(){
+  const [mobile,setMobile]=React.useState(false);
+  return React.createElement(module.exports.default,{
+  luxury:false,bagCount:0,savedCount:0,mobile,onMobileChange:setMobile,
   catalog:value=>calls.push(['catalog',value]),go:value=>calls.push(['go',value]),
   select:value=>calls.push(['select',value]),search:value=>calls.push(['search',value]),open:value=>calls.push(['open',value])
- })));
+  });
+ }
+ await act(async()=>root.render(React.createElement(NavigationHost)));
  await act(async()=>host.querySelector('[aria-label="Open navigation"]').click());
  return {host,calls,menu:host.querySelector('.heritage-mobile-dialog')};
 }
