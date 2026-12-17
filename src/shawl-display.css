@@ -296,14 +296,28 @@
  }
  .shawl-swatches button[aria-pressed=true] .shawl-sample{transform:scale(1.1)}
 }
+.shawl-lift{display:none}
 @media(max-width:1000px) and (prefers-reduced-motion:no-preference){
  .shawl-swatches button,.shawl-swatches .shawl-sample{
   transition:transform 240ms cubic-bezier(.2,.9,.32,1.35),box-shadow 180ms ease-out,background-color 160ms,border-color 160ms;
  }
  .shawl-swatches button:active{transform:scale(.97);transition-duration:80ms}
  .shawl-sample-check{animation:shawl-confirm 230ms ease-out}
- .shawl-visual[data-piece=ivory]{transform-origin:26% 37%}
- .shawl-visual[data-piece=midnight]{transform-origin:52% 74%}
- .shawl-visual[data-piece=crimson]{transform-origin:77% 43%}
+ .shawl-lift{display:block;pointer-events:none;transform-box:view-box;animation:shawl-lift 360ms cubic-bezier(.22,.7,.3,1)}
+ .shawl-visual[data-piece=ivory] .shawl-lift{transform-origin:26% 37%}
+ .shawl-visual[data-piece=midnight] .shawl-lift{transform-origin:52% 74%}
+ .shawl-visual[data-piece=crimson] .shawl-lift{transform-origin:77% 43%}
 }
 @keyframes shawl-confirm{from{opacity:0;transform:scale(.6)}65%{transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+
+@keyframes shawl-lift{
+ 0%,100%{transform:scale(1);opacity:0}
+ 12%{opacity:1}
+ 42%{transform:translateY(-5px) scale(1.04);opacity:1}
+ 80%{opacity:1}
+}
+
+@media(max-width:760px){
+ .shawl-display .shawl-transition{display:none}
+ .shawl-display .shawl-stage{min-height:calc(100dvh - min(34px, 6dvh))}
+}

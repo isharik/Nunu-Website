@@ -10,7 +10,6 @@ export default function BagCollection({select,add,catalog}:{select:(i:number)=>v
  return <section id="bags" className="bag-collection">
   <header className="bag-introduction">
     <div className="bag-heading"><span className="eyebrow">Kashmir, carried with you</span><h2>The bag collection<span>.</span></h2></div>
-    <div className="bag-introduction-copy"><p>Aari florals on leather. Crewel work on cloth.<br/>Everyday pieces with a little of the valley.</p><button className="text-link" onClick={()=>catalog('Bags')}>Explore all bags<ArrowUpRight size={17}/></button></div>
   </header>
   <div className="bag-browse-bar"><span className="bag-browse-label">Find your everyday piece</span>
     <div className="bag-category-tabs" role="group" aria-label="Bag categories">{['All bags',...bagCategories].map(c=><button key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>

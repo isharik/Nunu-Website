@@ -34,14 +34,15 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
  const [selected,setSelected]=useState(1);
  const current=pieces[selected];
  const visual=useRef<HTMLDivElement>(null);
+ const clipId=useId();
+ const [lift,setLift]=useState<{src:string;index:number;key:number}|null>(null);
  const marker={left:["12%","51%","85%"][selected],top:["13%","100%","24%"][selected]};
  const choose=(index:number)=>{
   setSelected(index);
-  const scene=visual.current;
-  if(scene && window.matchMedia('(max-width:1000px) and (prefers-reduced-motion:no-preference)').matches){
-   scene.getAnimations().filter(animation=>animation.id==='shawl-focus').forEach(animation=>animation.cancel());
-   scene.animate([{transform:'scale(1)'},{transform:'scale(1.025)',offset:.4},{transform:'scale(1)'}],
-    {duration:380,easing:'ease-in-out',id:'shawl-focus'});
+  const photo=visual.current?.querySelector('img');
+  if(photo?.dataset.imageReady==='true' && window.matchMedia('(max-width:1000px) and (prefers-reduced-motion:no-preference)').matches){
+   const src=photo.currentSrc;
+   setLift(previous=>({src,index,key:(previous?.key??0)+1}));
   }
  };
  const open=(index:number)=>{
@@ -55,6 +56,13 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
    <div className="shawl-visual" ref={visual} data-piece={current.position}>
    <ProductImage className="shawl-still-life" src="/images/shawl-studio.avif" alt="Ivory botanical, midnight floral and crimson shawls draped across round white plinths" sizes="(max-width: 1000px) 100vw, 64vw" width="1672" height="941"/>
    <svg className="shawl-products" viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid meet" role="group" aria-label="Shop the displayed shawls">
+    {/* Reuse the loaded responsive source, isolating just the tapped fabric. */}
+    {lift && lift.index===selected && <g key={lift.key} aria-hidden="true" pointerEvents="none">
+     <defs><clipPath id={clipId}><path d={current.path}/></clipPath></defs>
+     <g className="shawl-lift" clipPath={`url(#${clipId})`} onAnimationEnd={()=>setLift(null)}>
+      <image href={lift.src} width="1672" height="941" preserveAspectRatio="none"/>
+     </g>
+    </g>}
     {pieces.map((piece,index)=><g key={piece.image}>
      <path d={piece.path} role="button" tabIndex={0} aria-label={'View '+piece.name} aria-pressed={selected===index} className="shawl-hit" onPointerEnter={event=>{if(event.pointerType==='mouse')setSelected(index)}} onFocus={()=>setSelected(index)} onClick={()=>open(index)} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open(index)}}}/>
     </g>)}
