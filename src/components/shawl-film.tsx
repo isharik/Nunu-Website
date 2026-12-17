@@ -2,14 +2,15 @@ import {useEffect, useRef, useState} from 'react';
 import {useInView, useReducedMotion} from 'framer-motion';
 import {ArrowUpRight} from 'lucide-react';
 
-// Scene boundaries in the supplied 41-second film. Keep captions tied to media
+// Scene boundaries in the 51-second film, including the inserted handloom scene. Keep captions tied to media
 // time so they stay in sync during buffering and on each loop.
 const steps = [
   {start: 0, title: 'Gathering fine fibres', text: 'Herders gently comb the goats’ soft winter undercoat, gathering the fibres for pashmina.'},
   {start: 10, title: 'Selecting soft fibres', text: 'An artisan picks out the coarse hairs by hand, leaving a tuft of fine pashmina.'},
   {start: 20, title: 'Spinning into yarn', text: 'As the wheel turns, the spinner draws out the fibres and twists them into yarn.'},
-  {start: 31.4, title: 'Finishing the weave', text: 'The woven shawl is washed and spread flat for stitching.'},
-  {start: 35.5, title: 'Embroidering the border', text: 'The needle traces a flowering border, one small stitch at a time.'},
+  {start: 31.4, title: 'Weaving the shawl', text: 'The shuttle carries yarn between the stretched threads as the artisan weaves the cloth on a handloom.'},
+  {start: 41.4, title: 'Finishing the weave', text: 'The woven shawl is washed and spread flat for stitching.'},
+  {start: 45.5, title: 'Embroidering the border', text: 'The needle traces a flowering border, one small stitch at a time.'},
 ];
 
 export default function ShawlFilm() {
@@ -67,7 +68,7 @@ export default function ShawlFilm() {
       </header>
       <div className="shawl-player" ref={frame}>
         <div className="shawl-screen">
-          <video ref={video} src="/films/shawl-journey.mp4" poster="/images/shawl-journey.webp"
+          <video ref={video} src="/films/shawl-journey-six-steps.mp4" poster="/images/shawl-journey.webp"
             width="1024" height="576" loop playsInline muted disablePictureInPicture disableRemotePlayback preload="none"
             aria-label="An illustrated journey from combing a goat’s coat to embroidering a shawl"
             aria-describedby="shawl-steps"

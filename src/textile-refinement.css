@@ -174,3 +174,37 @@
  #shawls[data-mode=carousel] [data-rail]{left:0!important;right:0!important}
  .rail-view{grid-row:5;margin-top:16px}
 }
+
+/* Bag chapter heading and category navigation */
+#bags.bag-collection{padding-top:clamp(38px,5vw,72px);border-top:1px solid #c7bda74d}
+#bags>.bag-introduction{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;margin:0 0 28px;padding:0}
+#bags .bag-heading .eyebrow{color:#746346;font-size:10px;letter-spacing:.18em;display:flex;gap:14px;align-items:center}
+#bags .bag-heading .eyebrow:before{content:"";width:32px;height:1px;background:#ad9266}
+#bags .bag-heading h2{font-size:clamp(38px,4.6vw,65px);line-height:1.03;color:#304333;margin:14px 0 0;letter-spacing:-.035em;text-wrap:balance}
+#bags .bag-heading h2 span{color:#9c7b49}
+#bags .bag-introduction-copy{border-left:1px solid #c5b99e70;padding-left:32px;justify-self:end}
+#bags header .bag-introduction-copy p{display:block;max-width:40ch;font-size:14px;line-height:1.7;color:#5a5b50}
+#bags header .bag-introduction-copy .text-link{margin-top:12px;min-height:36px;font-size:13px;color:#334736;gap:20px}
+#bags .bag-browse-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;border-block:1px solid #c7bda770;margin-bottom:28px}
+#bags .bag-browse-label{font-size:11px;color:#747260;white-space:nowrap}
+#bags .bag-category-tabs{padding:0;gap:24px;scrollbar-width:none;min-width:0}
+#bags .bag-category-tabs::-webkit-scrollbar{display:none}
+#bags .bag-category-tabs button{position:relative;border:0;border-radius:0;min-height:50px;background:transparent;color:#66695f;padding:12px 0;font-size:13px;transition:color .18s ease-out}
+#bags .bag-category-tabs button:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:#344a37;transform:scaleX(0);transition:transform .2s ease-out}
+#bags .bag-category-tabs button[aria-pressed=true]{color:#293d2d;background:transparent;font-weight:600}
+#bags .bag-category-tabs button[aria-pressed=true]:after{transform:scaleX(1)}
+#bags .bag-category-tabs button:active{opacity:.7}
+@media(hover:hover){#bags .bag-category-tabs button:hover{color:#2b4230}}
+@media(max-width:760px){
+ #bags>.bag-introduction{grid-template-columns:1fr;gap:16px;margin-bottom:22px}
+ #bags .bag-heading h2{font-size:clamp(37px,10vw,49px);margin-top:12px}
+ #bags .bag-introduction-copy{border:0;border-left:2px solid #b59a6b80;padding-left:14px;justify-self:start}
+ #bags header .bag-introduction-copy p{font-size:13px;line-height:1.6}
+ #bags header .bag-introduction-copy .text-link{margin-top:5px;min-height:36px}
+ #bags .bag-browse-label{display:none}
+ #bags .bag-browse-bar{display:block;margin-bottom:24px}
+ #bags .bag-category-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+ #bags .bag-category-tabs button{justify-content:flex-start}
+ #bags .bag-category-tabs button{font-size:12px;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){#bags .bag-category-tabs button,#bags .bag-category-tabs button:after{transition:none}}

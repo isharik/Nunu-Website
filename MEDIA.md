@@ -1,6 +1,6 @@
 # New visual assets
 
-The Craftsmanship film at `public/films/shawl-journey.mp4` is a web encode of the client-supplied `gemini_generated_video_5d01d39e.mp4` (H.264, 1024 × 576, original frame rate, silent loop, fast start). The poster at `public/images/shawl-journey.webp` is a frame from the same film at 2.8 seconds.
+The Craftsmanship film at `public/films/shawl-journey-six-steps.mp4` is a web encode of the client-supplied `gemini_generated_video_5d01d39e.mp4` (H.264, 1024 × 576, original frame rate, silent loop, fast start). The poster at `public/images/shawl-journey.webp` is a frame from the same film at 2.8 seconds.
 
 The following images were generated with the built-in image generation tool. These images are editorial brand studies, not documentary photographs or verified inventory.
 
@@ -16,3 +16,9 @@ Create a single square 2-by-2 atlas of FOUR museum-quality Kashmiri textile spec
 ## Traditional textile hero prompt
 
 Photorealistic luxury editorial photograph for a Kashmiri handicrafts website hero, wide landscape 16:9 composition. A traditional cream pashmina-style shawl gently folded by an artisan's weathered hands at a walnut wood worktable, only hands and forearms visible entering from the upper right, no face or model. Textile and hands on the right half. Exquisite woven paisley and interlacing floral border in restrained ivory, muted champagne, dusty faded rose and a little smoky indigo, delicate twisted fringe. A second folded ivory textile beneath, realistic weave. A sliver of carved Kashmiri walnut wood at far right hints at cultural context. Left half mostly softly lit plain cream woven cloth with negative space for a dark headline; no blur, just fine textile texture. No mountains, landscape, lake, scenery, typography, labels, logos or props. Daylight from a high side window, clean soft shadows, natural fibres, meticulous thread detail, sophisticated cream grade with no orange/brown tint or dramatic vignette. Cultural editorial still, not a specific product catalogue photo.
+
+## Six-step film update
+
+The current film preserves the existing scenes and inserts source seconds 30–40 of the client-supplied gemini_generated_video_54f1ea38.mp4 at 31.4167 seconds. The previous finishing and embroidery scenes now begin at approximately 41.4 and 45.5 seconds. The combined silent H.264 film uses fast start and lasts approximately 51 seconds.
+
+The highland-flock.webp photograph was supplied by the client as photo-1636000412010-0df8743754a2.avif. It replaces the archive tile in Our Kashmir. Its exact capture location and photographer have not been verified, so the caption makes no location or author attribution. The 1600px WebP is below 200 KB and has an automatically generated responsive thumbnail.
