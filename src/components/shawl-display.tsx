@@ -41,7 +41,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
     </g>)}
 
    </svg>
-   <button type="button" className="shawl-near-selection" style={marker} onClick={()=>open(selected)}><Check size={13}/>{["Ivory","Midnight","Crimson"][selected]} selected</button>
+
    </div>
    <div className="shawl-intro">
     <span className="eyebrow">Shawls &amp; wraps</span>
@@ -58,6 +58,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
     <button type="button" className="shawl-all" onClick={catalog}>All shawls <ArrowUpRight size={15}/></button></div>
    </div>
 
+   <div className="shawl-selection-tray"><button type="button" className="shawl-near-selection" style={marker} onClick={()=>open(selected)}><span className="shawl-seal" aria-hidden="true"><Check size={12}/></span><span className="shawl-seal-copy"><strong>{["Ivory","Midnight","Crimson"][selected]}</strong><small>Selected shawl</small></span></button></div>
   </div>
  </section><div className="shawl-transition" aria-hidden="true"><div className="shawl-ribbon"/></div></>;
 }

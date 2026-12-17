@@ -219,3 +219,56 @@
  .shawl-swatches button{height:64px}
  .shawl-all{margin-top:5px}
 }
+
+/* Selection seal */
+.shawl-near-selection{min-height:40px;min-width:164px;padding:7px 15px;gap:12px;border-radius:4px;border:1px solid #b49a61;background:linear-gradient(115deg,#304735,#21392b);color:#fcf5e5;box-shadow:inset 0 0 0 3px #2b4131,inset 0 0 0 4px #c4aa6d36,0 3px 9px #382c1718;transition:box-shadow .18s ease-out}
+.shawl-seal{width:19px;height:19px;display:grid;place-items:center;position:relative;border:1px solid #c3a96d99;transform:rotate(45deg);border-radius:2px}
+.shawl-seal:before{content:"";position:absolute;inset:-4px;border:1px dotted #c3a96d55;border-radius:2px}
+.shawl-near-selection .shawl-seal svg{color:#e4d29f;transform:rotate(-45deg);width:11px;height:11px}
+.shawl-seal-copy{display:flex;align-items:flex-start;flex-direction:column;gap:2px;text-align:left}
+.shawl-seal-copy strong{font:500 19px/.95 'Cormorant Garamond',serif;letter-spacing:.02em;color:#fff8e8}
+.shawl-seal-copy small{font:500 7px/1.3 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#dbc899}
+@media(hover:hover){.shawl-near-selection:hover{box-shadow:inset 0 0 0 3px #2b4131,inset 0 0 0 4px #d7c18a70,0 4px 12px #382c1726}}
+@media(max-width:1000px){
+ .shawl-visual{margin-bottom:42px}
+ .shawl-near-selection{bottom:-38px;min-width:152px;min-height:40px;padding:7px 15px}
+}
+@media(prefers-reduced-motion:reduce){.shawl-near-selection{transition:none}}
+
+/* Keep the selection seal in its own clear space below the textiles. */
+@media(min-width:1001px){.shawl-visual{bottom:54px}}
+.shawl-selection-tray{position:absolute;bottom:0;left:0;width:100%;height:52px}
+.shawl-selection-tray .shawl-near-selection{bottom:auto;min-height:34px;min-width:138px;padding:6px 12px;gap:9px}
+.shawl-selection-tray .shawl-seal{width:15px;height:15px}
+.shawl-selection-tray .shawl-seal:before{display:none}
+.shawl-selection-tray .shawl-seal-copy strong{font-size:17px}
+.shawl-selection-tray .shawl-seal-copy small{font-size:6px;letter-spacing:.15em}
+@media(max-width:1000px){
+ .shawl-visual{margin-bottom:0}
+ .shawl-selection-tray{order:3;position:static;height:auto;min-height:40px;display:flex;justify-content:center;align-items:center;margin:5px 0 0}
+ .shawl-selection-tray .shawl-near-selection{position:relative;left:auto!important;top:auto!important;bottom:auto;transform:none;min-width:138px;min-height:34px}
+ .shawl-selection-tray .shawl-near-selection:active{transform:scale(.98)}
+ .shawl-choice-guide{margin-top:10px}
+}
+
+/* Desktop selection follows the piece into the clear floor beneath it. */
+@media(min-width:1001px){
+ .shawl-selection-tray{inset:0;width:100%;height:100%;pointer-events:none}
+ .shawl-selection-tray .shawl-near-selection{pointer-events:auto;min-height:34px;min-width:132px;padding:6px 11px;box-shadow:inset 0 0 0 3px #2b4131,inset 0 0 0 4px #c4aa6d28,0 2px 5px #382c1712}
+}
+@media(max-width:1000px){
+ .shawl-selection-tray{display:none}
+ .shawl-visual{margin-bottom:0}
+ .shawl-choice-guide{margin-top:14px}
+}
+
+/* Let the photographic floor dissolve into the section below the fringe. */
+.shawl-still-life{
+ mask-image:linear-gradient(90deg,transparent,#000 15%),linear-gradient(180deg,#000 91%,transparent 100%);
+ mask-composite:intersect;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 15%),linear-gradient(180deg,#000 91%,transparent 100%);
+ -webkit-mask-composite:source-in;
+}
+@media(max-width:1000px){
+ .shawl-still-life{mask-image:linear-gradient(180deg,#000 91%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 91%,transparent);mask-composite:add;-webkit-mask-composite:source-over}
+}

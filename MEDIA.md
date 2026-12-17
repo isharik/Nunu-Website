@@ -26,3 +26,5 @@ The highland-flock.webp photograph was supplied by the client as photo-163600041
 ## Draped shawl section
 
 The client-approved plinth display is implemented with public/images/shawl-plinths.avif, a generated still life based on the existing three shawl references and the approved concept. Fine generated motifs may vary from the source. All headings, swatches, product links and selection highlights are HTML/SVG overlays. The master remains in the Codex generated_images directory as exec-2d6f83c7-db32-4519-a9d4-ffbc98a0fc73.png. The AVIF is below 200 KB. Selection is indicated beside the selected name and within the swatch controls, keeping the image unobstructed. The AVIF master delivery is 188545 bytes at 1664 × 936.
+
+The desktop selection seal is placed in the clear floor beneath each selected textile. It is hidden on phones, where the named selection controls remain visible. The photograph fades into the section background below the fringe.
