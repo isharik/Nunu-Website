@@ -46,3 +46,11 @@ export const lightPieces = lightGroups.flatMap(group=>group.variants.map(([color
 });
 luxuryProducts.push(...lightPieces);
 export const lightGroupFor=(item:Product)=>lightGroups.find(g=>g.name===item.subcategory);
+
+// Sort whole sections by peak selling price. Equal prices retain catalogue order.
+export const luxurySections = [...new Set(luxuryProducts.map(p=>p.subcategory))]
+ .map(groupName=>{
+  const group=luxuryProducts.filter(p=>p.subcategory===groupName);
+  return {groupName,group,light:lightGroupFor(group[0]),highest:Math.max(...group.map(p=>p.price??0))};
+ })
+ .sort((a,b)=>b.highest-a.highest);

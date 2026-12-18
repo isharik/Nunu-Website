@@ -1,6 +1,6 @@
 import {useLayoutEffect,useRef,type CSSProperties} from 'react';
 import {ArrowUpRight,ChevronLeft,ChevronRight,ShoppingBag,X} from 'lucide-react';
-import {luxuryProducts as pieces,lightGroupFor,lightPieces} from '../luxury';
+import {luxuryProducts as pieces,lightGroupFor,luxurySections} from '../luxury';
 import {money,type Product} from '../shop';
 import ProductImage from './product-image';
 import ProductGallery from './product-gallery';
@@ -25,6 +25,13 @@ function studioStyle(id:string){
  const studio=studios[id];
  if(!studio)return;
  return {'--studio':studio[0],'--matte':studio[1]?'5.65%':'0%'} as CSSProperties;
+}
+
+function CopperDetail({src,edge}:{src:string;edge?:boolean}){
+ return <span className="lx-detail" aria-hidden="true">
+  <span><ProductImage src={src} sizes="(max-width: 700px) 48vw, 300px" alt="" style={{objectPosition:edge?'50% 1%':'50% 50%'}}/></span>
+  <span className="lx-label">{edge?'Fringed edge':'Floral motifs'}</span>
+ </span>
 }
 
 function Price({item}:{item:Product}){
@@ -72,14 +79,17 @@ export default function LuxuryPage({piece,show,bag,count,close,add}:Props){
     </svg>
    </div></div>
   </section>
-  {[...new Set(pieces.map(p=>p.subcategory))].map((groupName,i)=>{
-   const group=pieces.filter(p=>p.subcategory===groupName);
-   const light=lightGroupFor(group[0]);
+  {luxurySections.map(({groupName,group,light},i)=>{
    return <section key={groupName} className={light?'lx-set lx-light':'lx-set'} id={'lx-'+i}>
-   {group[0]===lightPieces[0] && <div className="lx-chapter lx-label">The light collection</div>}
+   {group.every(p=>p.price===4500) && !luxurySections[i-1]?.group.every(p=>p.price===4500) && <div className="lx-chapter lx-label">The light collection</div>}
    <header><span className="lx-label">0{i+1}</span><h2>{groupName==='Jama shawl with Zari'?'Jama with Zari':groupName==='Kani border shawl'?'Kani Border':light?.title??groupName}</h2><span className="lx-label">{light?(light.detail|| (light.title==='Palledar'?'Sozni embroidery':'')):'Semi Pashmina'}</span></header>
-   <div className="lx-grid">{group.map(p=><button key={p.id} onClick={()=>show(p.id)} aria-label={'View '+p.name}>
-    <span className="lx-frame" style={studioStyle(p.id)}><ProductImage src={p.image} sizes="(max-width: 700px) 48vw, 300px" alt={p.name} width="720" height="1080"/><ArrowUpRight/></span>
+   <div className="lx-grid">{group.map(p=><button key={p.id} className={p.id==='LX-017'?'lx-copper':undefined} onClick={()=>show(p.id)} aria-label={'View '+p.name}>
+    <span className="lx-frame" style={studioStyle(p.id)}>
+     {p.id==='LX-017' && <CopperDetail src={p.image}/>}
+     <ProductImage src={p.image} sizes="(max-width: 700px) 48vw, 300px" alt={p.name} width="720" height="1080"/>
+     {p.id==='LX-017' && <CopperDetail src={p.image} edge/>}
+     <ArrowUpRight/>
+    </span>
     <span className="lx-name">{p.color}</span><Price item={p}/>
    </button>)}</div>
   </section>})}
