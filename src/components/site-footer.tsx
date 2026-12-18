@@ -10,11 +10,11 @@ import type {ShopView} from './shop-panel';
 export const contactDetails={email:String(import.meta.env.VITE_CONTACT_EMAIL||'').trim(),phone:String(import.meta.env.VITE_CONTACT_PHONE||'').trim()};
 export function ContactView(){return <div className="contact-page"><span className="eyebrow">Pahalgam · Kashmir</span><h2 id="shop-panel-title">A conversation<br/>starts here.</h2><p>For a piece you love, a question about fit, or a visit to the shop.</p><div className="contact-methods"><div><Mail size={20} strokeWidth={1.2}/><span><small>Email us</small>{contactDetails.email?<a href={'mailto:'+contactDetails.email}>{contactDetails.email}<ArrowUpRight size={16}/></a>:<strong>Email address to be added</strong>}</span></div><div><Phone size={20} strokeWidth={1.2}/><span><small>Call the shop</small>{contactDetails.phone?<a href={'tel:'+contactDetails.phone.replace(/[^+\d]/g,'')}>{contactDetails.phone}<ArrowUpRight size={16}/></a>:<strong>Phone number to be added</strong>}</span></div><div><MapPin size={20} strokeWidth={1.2}/><span><small>Find us</small><strong>Pahalgam, Jammu & Kashmir</strong></span></div></div><p className="contact-footnote">Kashmir Handicrafts · Pahalgam</p></div>}
 export default function SiteFooter({open,catalog,go}:{open:(view:ShopView)=>void;catalog:(category?:string)=>void;go:(id:string)=>void}){
- const [expanded,setExpanded]=useState('');
+ const [expanded,setExpanded]=useState<string[]>([]);
  function groupHeading(title:string){
-  const active=expanded===title;
+  const active=expanded.includes(title);
   return <h3><span>{title}</span><button className="valley-toggle" aria-expanded={active}
-    onClick={()=>setExpanded(active?'':title)}>{title}<span aria-hidden="true">{active?'−':'+'}</span></button></h3>
+    onClick={()=>setExpanded(groups=>groups.includes(title)?groups.filter(group=>group!==title):[...groups,title])}>{title}<span aria-hidden="true">{active?'−':'+'}</span></button></h3>
  }
  return <footer id="footer" className="valley-footer">
   <div className="valley-signature">
