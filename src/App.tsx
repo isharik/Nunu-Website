@@ -8,8 +8,8 @@ import ShawlDisplay from './components/shawl-display';
 import InkHeadline from './components/ui/ink-headline';
 import SmoothScroll from './components/smooth-scroll';
 import LuxuryEntrance from './components/ui/collection-weave';
-import {ScrollCollection} from './components/ui/text-scroll-animation';
 import SiteNavigation from './components/site-navigation';
+import VelvetKurtis from './components/velvet-kurtis';
 import BagCollection from './components/bag-collection';
 import SiteFooter from './components/site-footer';
 import ChapterDivider from './components/chapter-divider';
@@ -185,17 +185,17 @@ export default function App(){
   <a className="skip-link" href="#main">Skip to content</a>
   {luxury && entering && <LuxuryEntrance onDone={()=>setEntering(false)}/>}
   <SiteNavigation luxury={luxury} bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} mobile={mobileNavOpen} onMobileChange={setMobileNavOpen} search={query=>{setSearchSeed(query);setCategory('All pieces');setView('search')}}/>
-  {luxury?<LuxuryPage bag={()=>open('bag')} count={total} piece={piece} show={showLuxury} close={dismissPiece} add={article=>{quickAdd(article,"One size");if(previewOrigin.current){previewOrigin.current=null;history.replaceState({phoneBoundary:true},"","?collection=luxury");setPiece(undefined);return}history.replaceState({},"","?collection=luxury");setPiece(undefined)}}/>:<main id="main">
+  {luxury?<LuxuryPage bag={()=>open('bag')} count={total} piece={piece} show={showLuxury} close={dismissPiece} add={(article,size)=>{quickAdd(article,size);if(previewOrigin.current){previewOrigin.current=null;history.replaceState({phoneBoundary:true},"","?collection=luxury");setPiece(undefined);return}history.replaceState({},"","?collection=luxury");setPiece(undefined)}}/>:<main id="main">
    <HeroSlideshow go={go}/>
    <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>Shawls &amp; wraps</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
    <ShawlDisplay select={select} catalog={()=>catalog('Shawls')}/>
+   <VelvetKurtis select={select} catalog={()=>catalog('Kurtis')}/>
+   <VelvetKurtis coats select={select} catalog={()=>catalog('Jackets')}/>
    <BagCollection select={select} add={quickAdd} catalog={catalog}/>
    <ChapterDivider number="01" label="Our story" line="A landscape remembered in thread."/>
    <KashmirJournal onModalChange={setJournalOpen}/>
    <ChapterDivider number="02" label="The making" line="Before a shawl, there is a pair of hands."/>
    <Craftsmanship/>
-   <ChapterDivider number="03" label="The collection" line="Made slowly. Chosen personally."/>
-   <ScrollCollection onQuickAdd={quickAdd} items={[runwayProducts[0],runwayProducts[4],products.find(p=>p.category==='Jackets')!]} onOpen={id=>select(products.findIndex(p=>p.id===id))}/>
   </main>}
   <SiteFooter open={open} catalog={catalog} go={go}/>
   <ShopPanel openLuxury={showLuxury} closePanel={closePanel} initialQuery={searchSeed} view={view} setView={next=>{if(next!=='product')previewOrigin.current=null;setView(next)}} selected={selected} sequence={sequence} select={select} category={category} setCategory={setCategory} wishlist={wishlist} toggleWish={toggleWish} cart={cart} setCart={setCart} notify={notify} go={go} message={toast}/><CommerceFeedback/><div className={'refined-toast '+(toast?'visible':'')} role="status"><Check size={15}/><span>{toast}</span></div>

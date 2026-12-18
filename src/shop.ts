@@ -1,11 +1,22 @@
 import {luxuryProducts} from './luxury.ts';
 import {cottonProducts} from './cotton-products.ts';
 import {bagProducts} from './bag-products.ts';
-export interface Product {id:string;name:string;category:string;color:string;description:string;image:string;sideImage?:string;backImage?:string;detail:string;subcategory?:string;price?:number;mrp?:number;colourOptions?:string[];}
+export interface Product {id:string;name:string;category:string;color:string;description:string;image:string;garmentImage?:string;sideImage?:string;backImage?:string;detail:string;subcategory?:string;price?:number;mrp?:number;colourOptions?:string[];}
 export interface CartItem {productId:string;size:string;quantity:number;}
 export const products:Product[]=[
  ...cottonProducts,
- {id:'KK-006',name:'Saffron vine jacket',category:'Jackets',color:'Burgundy',description:'A burgundy stand-collar jacket embroidered with saffron, pink and green leafy vines. The motif follows the front opening, cuffs and lower edge.',image:'/images/model-5.webp',sideImage:'/images/model-5-side.webp',backImage:'/images/model-5-back.webp',detail:'Stand collar · Embroidered cuffs'},
+ ...[
+  ['Bottle green','Orange and crimson'],
+  ['Navy','Rust and coral'],
+  ['Taupe','Red and pink'],
+  ['Burgundy','Mint and lavender'],
+  ['Lilac','Orange and red']
+ ].map(([color,thread],i)=>({
+  id:'SC-00'+(i+1),name:color+' Aari short coat',category:'Jackets',subcategory:'Short coats',color,
+  description:thread+' Chinar leaves follow curling stems across a woollen coat with a stand collar and covered buttons.',
+  detail:'Wool · Aari embroidery on front and back',mrp:2500,price:2000,
+  image:'/images/short-coat-'+(i+1)+'.webp',garmentImage:'/images/short-coat-'+(i+1)+'-only.webp'
+ })),
  ...[
   ['Stone','Stone Kani reversible shawl','The woven Kani pattern travels across muted stone and rose tones.'],
   ['Wine','Wine Kani reversible shawl','A rich wine ground carries an intricate woven border.'],
@@ -16,10 +27,12 @@ export const products:Product[]=[
   ['Rose','Rose Kani reversible shawl','Rose red motifs form a dense, framed reversible weave.']
  ].map(([color,name,description],i)=>({id:'KS-'+String(i+1).padStart(3,'0'),name,category:'Shawls',subcategory:'Kani reversible',color,description,image:'/images/regular-shawl-'+(i+1)+'.webp',detail:'Reversible · Polyester',mrp:1000,price:800})),
  {id:'KS-008',name:'Plain woolen reversible shawl',category:'Shawls',subcategory:'Plain woolen reversible',color:'Brown',colourOptions:['Brown','Black','Red','Pink','Blue'],description:'A soft plain woolen shawl, reversible and available in brown, black, red, pink and blue.',image:'/images/regular-shawl-8.webp',detail:'Reversible · Wool · Other colours are shown on request',mrp:3150,price:2362.5}
- ,...bagProducts
+ ,{id:'VK-001',name:'Mustard long velvet kurti',category:'Kurtis',color:'Mustard',description:'Coral flowers and teal leaves fan out from the split neckline on mustard velvet.',detail:'Velvet · Embroidered neckline, cuffs and hem',image:'/images/kurti-mustard.webp',garmentImage:'/images/kurti-mustard-only.webp',mrp:1200,price:1000},
+ {id:'VK-002',name:'Forest green long velvet kurti',category:'Kurtis',color:'Forest green',description:'Silver and mint vines frame the neckline, finishing in a cluster of Chinar leaves.',detail:'Velvet · Embroidered neckline, cuffs and hem',image:'/images/kurti-forest.webp',garmentImage:'/images/kurti-forest-only.webp',mrp:1200,price:1000},
+ ...bagProducts
 ];
 export const colourValue=(color:string)=>({
- 'Olive':'#939268','Crimson':'#a51d4d','Midnight':'#252737','Mauve':'#a16d9a','Aqua':'#63b9c1','Peacock blue':'#097f9b','Stone':'#b2ae9a','Mustard':'#c6a122',
+ 'Bottle green':'#133425','Lilac':'#9b9cd3','Forest green':'#143624','Olive':'#939268','Crimson':'#a51d4d','Midnight':'#252737','Mauve':'#a16d9a','Aqua':'#63b9c1','Peacock blue':'#097f9b','Stone':'#b2ae9a','Mustard':'#c6a122',
  'Ivory':'#e9dfc9','Navy':'#1f2b40','Rose':'#b87482','Burgundy':'#74343d','Black':'#252421','Grey':'#8a8880','Charcoal':'#51534f','Brown':'#73503e','Tan':'#a97d5d','Teal':'#2d7d78','Taupe':'#8e8075'
 } as Record<string,string>)[color]||'#b0a58f';
 export const money=(value:number)=>'₹'+value.toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(value)?0:2,maximumFractionDigits:2});
@@ -42,7 +55,14 @@ export function selectionPrice(items:CartItem[]){
 }
 export function safeCart(value:unknown):CartItem[]{
  if(!Array.isArray(value))return [];
- return value.filter((x):x is CartItem=>!!x&&typeof x==='object'&&!!productById(x.productId)&&(['Shawls','Bags'].includes(productById(x.productId)!.category)?['One size']:['XS','S','M','L','XL']).includes(x.size)&&Number.isInteger(x.quantity)&&x.quantity>0&&x.quantity<=9);
+ return value.filter((x):x is CartItem=>{
+  if(!x || typeof x.size!=='string'||!Number.isInteger(x.quantity)||x.quantity<1||x.quantity>9)return false;
+  const product=productById(x.productId);
+  if(!product)return false;
+  const [size,colour,...extra]=x.size.split(' · ');
+  if(extra.length || (colour!==undefined&&!product.colourOptions?.includes(colour)))return false;
+  return (['Shawls','Bags'].includes(product.category)?['One size']:['XS','S','M','L','XL']).includes(size);
+ });
 }
 export const storeConfig={
  // Set the full international number, digits only; e.g. country code followed by the shop number.
@@ -56,7 +76,7 @@ export function publicOrigin(configured=storeConfig.publicSiteUrl,current=typeof
 }
 export function buildOrderMessage(items:CartItem[],note='',origin:string|null=publicOrigin()){
  const rows=items.map((item,i)=>{const p=productById(item.productId);if(!p)return '';return [
- `${i+1}. ${p.name}`,`Article: ${p.id}`,`Colour: ${p.colourOptions?item.size.split(' · ')[1]:p.color}`,`Preferred size: ${item.size.split(' · ')[0]}`,`Quantity: ${item.quantity}`,...(p.price!==undefined?[`Unit price: ${productPrice(p)}`,`Line total: ${money(p.price*item.quantity)}`]:[]),
+ `${i+1}. ${p.name}`,`Article: ${p.id}`,`Colour: ${item.size.split(' · ')[1]??p.color}`,`Preferred size: ${item.size.split(' · ')[0]}`,`Quantity: ${item.quantity}`,...(p.price!==undefined?[`Unit price: ${productPrice(p)}`,`Line total: ${money(p.price*item.quantity)}`]:[]),
  ...(origin?[`Product: ${origin}/?article=${encodeURIComponent(p.id)}`,`Image: ${origin}${p.image}`]:[]),
  ].join('\n')}).filter(Boolean);
  return ['Hello, I would like to enquire about these pieces from Kashmir Handicrafts Pahalgam.','',...rows.flatMap(x=>[x,'']),...(note.trim()?['My note: '+note.trim(),'']:[]),'Please confirm the price, size availability and delivery details.'].join('\n').trim();

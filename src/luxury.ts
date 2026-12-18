@@ -44,7 +44,17 @@ export const lightPieces = lightGroups.flatMap(group=>group.variants.map(([color
  const id='LX-'+String(i+7).padStart(3,'0');
  return {...piece,id,image:'/images/luxury/'+id.toLowerCase()+'.webp'};
 });
-luxuryProducts.push(...lightPieces);
+const coats = [
+ ['LX-018','Peach','Floral Aari work frames the stand collar, covered buttons and hem. Embroidered sleeves contrast with a plain back.'],
+ ['LX-019','Black','Pink roses and coral blooms climb gold-leafed stems on black. A narrow floral border follows the collar, opening and hem.'],
+ ['LX-020','Dusty blue','Red and orange roses trail across dusty blue, with a fine floral border at the collar, placket and hem.']
+] as const;
+luxuryProducts.push(...lightPieces,...coats.map(([id,color,description])=>({
+ id,category:'Coats',subcategory:'Women’s Aari coat',name:'Women’s Kashmiri Aari coat',
+ color,colourOptions:['Peach','Dusty yellow','Dusty blue','Black'],
+ image:'/images/luxury/'+id.toLowerCase()+'.webp',garmentImage:'/images/luxury/'+id.toLowerCase()+'-only.webp',description,
+ detail:'Count',mrp:4500,price:3375
+})));
 export const lightGroupFor=(item:Product)=>lightGroups.find(g=>g.name===item.subcategory);
 
 // Sort whole sections by peak selling price. Equal prices retain catalogue order.

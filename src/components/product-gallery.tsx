@@ -1,9 +1,10 @@
+import {productThumbnail} from '../lib/image-variants.mjs';
 import ProductImage from './product-image';
 import {useEffect,useRef,useState} from 'react';
 import {ChevronLeft,ChevronRight,Minus,Plus,RotateCcw,ImageOff} from 'lucide-react';
-type View='front'|'side'|'back';
-type Props={name:string;front:string;side?:string;back?:string;previous?:()=>void;next?:()=>void;};
-export default function ProductGallery({name,front,side,back,previous,next}:Props){
+type View='garment'|'front'|'side'|'back';
+type Props={name:string;front:string;garment?:string;side?:string;back?:string;previous?:()=>void;next?:()=>void;};
+export default function ProductGallery({name,front,garment,side,back,previous,next}:Props){
  const [view,setView]=useState<View>('front'),[zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0}),[loaded,setLoaded]=useState(''),[failed,setFailed]=useState('');
  const main=useRef<HTMLDivElement>(null);
  const current=useRef({zoom,pan});current.current={zoom,pan};
@@ -45,8 +46,8 @@ export default function ProductGallery({name,front,side,back,previous,next}:Prop
   return()=>{el.removeEventListener('wheel',wheel);el.removeEventListener('touchstart',touchStart);el.removeEventListener('touchmove',touchMove);el.removeEventListener('touchend',touchEnd);el.removeEventListener('touchcancel',touchEnd)};
  },[]);
  const drag=useRef<{x:number;y:number;px:number;py:number}|null>(null);
- const views:View[]=['front',...(side?['side' as const]:[]),...(back?['back' as const]:[])];const sources={front,side,back},src=sources[view]||front;
- useEffect(()=>{if(loaded!==front)return;for(const source of [side,back]){if(!source)continue;const image=new Image();image.fetchPriority='low';image.src=source;image.decode?.().catch(()=>{})}},[front,side,back,loaded]);
+ const views:View[]=['front',...(garment?['garment' as const]:[]),...(side?['side' as const]:[]),...(back?['back' as const]:[])];const sources={front,garment,side,back},src=sources[view]||front;
+ useEffect(()=>{if(loaded!==front)return;for(const source of [side,back,garment && productThumbnail(garment)]){if(!source)continue;const image=new Image();image.fetchPriority='low';image.src=source;image.decode?.().catch(()=>{})}},[front,side,back,garment,loaded]);
  const choose=(v:View)=>{setView(v);setZoom(1);setPan({x:0,y:0})};
  const step=(delta:number)=>choose(views[(views.indexOf(view)+delta+views.length)%views.length]);
  const changeZoom=(value:number)=>{setZoom(Math.max(1,Math.min(3,value)));setPan({x:0,y:0})};
@@ -63,7 +64,7 @@ export default function ProductGallery({name,front,side,back,previous,next}:Prop
    <span className="gallery-gesture-hint"><span>Scroll to zoom</span><span>Pinch to zoom</span></span>
    <span className="gallery-caption">{view[0].toUpperCase()+view.slice(1)} view{zoom>1?' · Drag to explore':''}</span>
   </div>
-  <div className="angle-gallery-footer"><div className="angle-thumbnails" role="group" aria-label="Choose a product view">{views.map(v=><button key={v} aria-label={`${v[0].toUpperCase()+v.slice(1)} view`} aria-pressed={view===v} onClick={()=>choose(v)}><ProductImage src={sources[v]} sizes="56px" alt="" width="56" height="84" loading="lazy"/><span>{v}</span></button>)}</div>{(previous||next)&&<div className="angle-product-navigation" aria-label="Browse other products"><button aria-label="Previous article" disabled={!previous} onClick={previous}><ChevronLeft size={16}/><span>Previous piece</span></button><button aria-label="Next article" disabled={!next} onClick={next}><span>Next piece</span><ChevronRight size={16}/></button></div>}</div>
+  <div className="angle-gallery-footer"><div className="angle-thumbnails" role="group" aria-label="Choose a product view">{views.map(v=><button key={v} aria-label={`${v[0].toUpperCase()+v.slice(1)} view`} aria-pressed={view===v} onClick={()=>choose(v)}><ProductImage src={sources[v]} sizes="56px" alt="" width="56" height="84" loading="lazy"/><span>{garment&&v==='front'?'Model':v}</span></button>)}</div>{(previous||next)&&<div className="angle-product-navigation" aria-label="Browse other products"><button aria-label="Previous article" disabled={!previous} onClick={previous}><ChevronLeft size={16}/><span>Previous piece</span></button><button aria-label="Next article" disabled={!next} onClick={next}><span>Next piece</span><ChevronRight size={16}/></button></div>}</div>
  </div>;
 }
 

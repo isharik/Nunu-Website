@@ -7,7 +7,7 @@ test('eight new cotton suits replace retired suit listings',()=>{
  assert.equal(suits.length,8);
  for(const p of suits){assert(p.id.startsWith('CS-'));assert.equal(p.price,1200);assert.equal(p.mrp,1500);assert(p.sideImage&&p.backImage);assert.equal(productPrice(p),'₹1,200')}
  assert.equal(products.filter(p=>p.category==='Bags').length,32);
- assert(products.some(p=>p.id==='KK-006'));
+ assert(!products.some(p=>p.id==='KK-006'));
  assert.equal(safeCart([{productId:'KK-001',size:'M',quantity:1}]).length,0);
 });
 test('cotton suit enquiry includes the correct price, image and selected size',()=>{

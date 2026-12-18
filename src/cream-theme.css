@@ -278,7 +278,7 @@ body{color:var(--ink);background:var(--paper)}
 
 .bag-tile-image .quick-add{position:relative;left:0;right:auto;bottom:auto;opacity:1;transform:none;margin:0}
 .bag-tile-image .quick-add-trigger{min-height:44px;font-size:12px;color:#3b362e;background:#fffcf5;border-color:#e4ddd0;backdrop-filter:none}
-.bag-tile-image .quick-add-options{position:absolute;bottom:44px;left:0;right:0;z-index:6}
+
 .bag-tile-image .quick-add-options>span{font-size:12px;color:#4e473d}
 .bag-tile-image .quick-add-options>div>button{font-size:12px;min-height:38px}
 .bag-tile-image .quick-add-confirm{min-height:44px;font-size:13px}
@@ -347,18 +347,32 @@ body{color:var(--ink);background:var(--paper)}
 @media(max-width:760px){.checkout-compact .checkout-topbar{flex-wrap:wrap;gap:12px}.checkout-compact .checkout-steps{width:100%;justify-content:space-between;gap:5px}.checkout-compact .checkout-steps li{font-size:12px}.checkout-compact .checkout-field input{font-size:16px}.checkout-compact .checkout-heading p{font-size:14px;line-height:1.6}}
 
 /* Catalog actions participate in layout for every product category. */
-.shop-card>.quick-add{
- position:relative;inset:auto;display:block;opacity:1;transform:none;
- width:100%;margin:0;z-index:auto;transition:none;
+
+@media(min-width:901px){
+ .shop-grid:has(>.shop-card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,calc((100% - 48px)/3)));justify-content:center}
 }
-.shop-card>.quick-add>.quick-add-trigger{
- min-height:44px;width:100%;font-size:12px;color:#39332b;
- background:#fffcf5;border:1px solid #e4ddd0;backdrop-filter:none;
+.shop-card:is([data-category=Kurtis],[data-category=Jackets]) .shop-card-image{background:white!important}
+:is(.shop-card,.bag-tile-image,.scroll-look-row article)>.quick-add{
+ position:relative;inset:auto;display:block;opacity:1;transform:none;width:100%;padding:6px 0;margin:0;z-index:auto;transition:none;
 }
-.shop-card>.quick-add>.quick-add-options{
- position:static;inset:auto;width:100%;padding:12px;
- background:#fffcf5;border:1px solid #e4ddd0;border-top:0;
- box-shadow:none;border-radius:0 0 8px 8px;
+.quick-add>.quick-add-trigger[aria-expanded]{
+ display:flex;width:min(120px,100%);margin:auto;min-height:34px;border-radius:99px;
+ font-size:12px;font-weight:600;color:#284332;background:#fffdf8;border:1px solid #28433240;
+ backdrop-filter:none;transition:background-color .18s,color .18s,border-color .18s;
+}
+.quick-add>.quick-add-trigger[aria-expanded=true]{background:#264230;color:white}
+@media(hover:hover){
+ .quick-add>.quick-add-trigger[aria-expanded=false]:hover{background:#e8eee6;border-color:#28433288}
+}
+@media(pointer:coarse){.quick-add>.quick-add-trigger[aria-expanded]{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){
+ .quick-add-trigger svg{transition:transform .2s ease-out}
+ .quick-add-trigger:active svg{transform:scale(.8)}
+ .quick-add-trigger[aria-expanded=false]:hover svg{transform:rotate(90deg)}
+}
+.quick-add.expanded>.quick-add-options{
+ position:static;inset:auto;width:100%;min-width:0;padding:10px;margin-top:6px;
+ background:#fffcf5;border:1px solid #e4ddd0;box-shadow:none;border-radius:8px;
 }
 .shop-card>.quick-add .quick-add-options>span{font-size:12px;color:#5c554b}
 .shop-card>.quick-add .quick-add-options>div{gap:6px}
@@ -424,4 +438,10 @@ body{color:var(--ink);background:var(--paper)}
  .heritage-nav .heritage-nav-links{gap:1px}
  .heritage-nav .heritage-nav-links>button{gap:4px;padding-inline:6px}
  .heritage-nav .nav-link-rule{margin-inline:4px}
+}
+
+@media(max-width:560px){
+ .scroll-look-row .quick-add>.quick-add-trigger[aria-expanded]{gap:3px;font-size:11px;padding:0 2px}
+ .scroll-look-row .quick-add.expanded>.quick-add-options{padding:5px}
+ .scroll-look-row .quick-add-confirm{padding:4px;min-height:40px}
 }

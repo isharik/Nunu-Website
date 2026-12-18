@@ -3,19 +3,28 @@ import BrandMark from './brand-mark';
 import type {Product} from '../shop';
 import './bag-arrival.css';
 
-// Outline the garment in each original 2:3 studio photo, excluding the model.
-// The origin is the centre of the neckline, so all pieces release from the same hook.
-const cuts: Record<string, [number, number, number, string]> = {
-  'KK-001': [135,71,.82,'M111 74 Q130 113 156 73 L203 81 207 363 172 355 158 346 84 349 86 190 92 173 87 178 69 155 81 81Z'],
-  'KK-002': [140,72,.89,'M116 74 Q140 103 160 73 L190 73 217 190 193 194 192 234 198 331 173 314 87 313 98 188 72 182 92 75Z'],
-  'KK-003': [136,69,.84,'M116 70 Q137 92 156 69 L185 77 201 190 178 190 171 245 189 355 173 354 169 329 79 329 92 208 70 207 88 76Z'],
-  'KK-004': [138,72,.97,'M121 74 Q138 93 155 73 L184 75 207 183 183 189 172 148 191 285 Q132 292 86 284 L102 148 92 188 69 185 90 75Z'],
-  'KK-005': [140,71,.82,'M121 83 Q140 91 158 72 L193 77 212 199 197 190 194 235 207 358 145 335 145 307 85 307 96 178 73 173 94 80 120 78 120 105Z'],
-  'KK-006': [136,61,1.09,'M121 63 L137 72 151 62 155 72 188 79 201 215 183 215 170 145 181 224 92 224 101 145 90 216 71 215 85 79 118 72Z'],
-  'KK-007': [140,50,.66,'M90 64 L130 46 120 93 154 95 151 46 192 63 241 420 37 420Z'],
-  'KK-008': [140,50,.66,'M80 76 L130 47 121 103 153 103 151 46 201 76 258 420 14 420Z'],
-  'KK-009': [140,44,.66,'M74 78 L123 43 137 96 153 96 158 43 206 78 257 420 21 420Z'],
+import {productThumbnail} from '../lib/image-variants.mjs';
+
+// Inner fabric edges measured in the 80 × 120 contained studio view.
+// [left shoulder, top centre, right shoulder, side inset, bottom inset, hem]
+const shawlEdges:Record<string,number[]> = {
+ 'KS-001':[15,12,65,14,8,110], 'KS-002':[12,9,68,10,5,113],
+ 'KS-003':[10,8,70,10,7,113], 'KS-004':[14,15,66,13,7,107],
+ 'KS-005':[10,8,70,11,7,113], 'KS-006':[13,11,67,12,5,112],
+ 'KS-007':[11,9,69,12,6,113], 'KS-008':[11,7,69,12,9,114],
+ 'LX-001':[11,20,69,12,10,109], 'LX-002':[12,16,68,13,13,108],
+ 'LX-003':[12,8,68,13,11,111], 'LX-004':[13,8,66,14,14,111],
+ 'LX-005':[13,11,66,14,13,108], 'LX-006':[14,10,66,14,13,109],
+ 'LX-007':[17,15,63,17,8,107], 'LX-008':[15,13,65,16,11,107],
+ 'LX-009':[14,17,66,15,10,109], 'LX-010':[16,16,63,17,11,107],
+ 'LX-011':[12,10,68,13,8,111], 'LX-012':[12,9,68,12,6,111],
+ 'LX-013':[14,14,66,16,9,108], 'LX-014':[16,15,63,18,9,106],
+ 'LX-015':[14,14,66,16,8,105], 'LX-016':[16,16,65,16,9,108],
+ 'LX-017':[12,6,67,13,12,113],
 };
+function shawlOutline([left,top,right,side,bottom,hem]:number[]){
+ return `M${left} ${top} Q40 ${top+3} ${right} ${top} L${80-side} 58 L${80-bottom} ${hem} Q40 ${hem-2} ${bottom} ${hem} L${side} 58Z`;
+}
 
 // Separate the embroidered bodice from the skirt. The two layers overlap
 // below the chest motif, above the hands in each front photograph.
@@ -33,9 +42,10 @@ const suitLayers:Record<string,{bodice:string;hem:string;offset:number}>={
 export default function BagArrival({article, dismiss}: {article: Product; dismiss: () => void}) {
   const suit=suitLayers[article.id];
   const dialog = useRef<HTMLDialogElement>(null);
-  const [x,y,scale,outline] = suit ? [135,74,.98,suit.bodice] : cuts[article.id] ??
-    (article.id.startsWith('LX-') ? [140,16,.57,'M42 21 Q140 29 238 21 L238 390 Q140 384 42 390Z'] :
-    [140,0,.59,'M0 0H280V420H0Z']);
+  const shawl=shawlEdges[article.id];
+  const garment=article.garmentImage;
+  const source=garment ? productThumbnail(garment) || garment : article.image;
+  const [x,y,scale]=suit?[135,74,.98]:shawl?[140,shawl[1]*3.5,.62]:[140,garment?10:0,article.category==='Jackets' ? .53 : .59];
   useLayoutEffect(() => {
     const node = dialog.current!;
     node.showModal();
@@ -55,7 +65,14 @@ export default function BagArrival({article, dismiss}: {article: Product; dismis
         <linearGradient id="kh-wood" x2="0" y2="1"><stop stopColor="#ab7651"/><stop offset="1" stopColor="#63412a"/></linearGradient>
         <radialGradient id="kh-shadow"><stop stopColor="#312312" stopOpacity=".36"/><stop offset="1" stopColor="#312312" stopOpacity="0"/></radialGradient>
         {suit && <clipPath id="kh-hem"><path d={suit.hem}/></clipPath>}
-        <clipPath id="kh-cut"><path d={outline}/></clipPath>
+        {suit&&<clipPath id="kh-cut"><path d={suit.bodice}/></clipPath>}
+        {shawl&&<clipPath id="kh-cloth"><path transform="scale(3.5)" d={shawlOutline(shawl)}/></clipPath>}
+        {garment&&<filter id="kh-white-studio" colorInterpolationFilters="sRGB">
+          {/* Fade just the near-white studio pixels, preserving the original colours. */}
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4 -4 -4 11.45 0" result="studio"/>
+          <feMorphology in="studio" operator="erode" radius="1" result="inset"/>
+          <feComposite in="SourceGraphic" in2="inset" operator="in"/>
+        </filter>}
       </defs>
       <ellipse className="bag-ground" cx="184" cy="424" rx="124" ry="19" fill="url(#kh-shadow)"/>
       <g className="bag-rise">
@@ -73,10 +90,11 @@ export default function BagArrival({article, dismiss}: {article: Product; dismis
           {suit && <g clipPath="url(#kh-hem)">
             <image href={article.image} y={-suit.offset} width="280" height="420"/>
           </g>}
-          <g clipPath="url(#kh-cut)">
-            <image href={article.image} width="280" height="420"/>
-            {article.id==='KK-001' && <image href={article.image} width="280" height="420" y="-61" clipPath="inset(213px 0 157px 0)"/>}
-          </g>
+          {(suit || shawl || garment || article.category==='Bags') &&
+            <image href={source} width="280" height="420"
+              clipPath={suit?'url(#kh-cut)':shawl?'url(#kh-cloth)':undefined}
+              filter={garment?'url(#kh-white-studio)':undefined}/>}
+
         </g>
       </g>
       <g className="bag-rise">

@@ -1,0 +1,32 @@
+.velvet{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(16px,3vw,52px);align-items:center;padding:clamp(32px,5vw,76px) max(5%,(100% - 1260px)/2);background:#faf9f5;color:#243f2e;border-bottom:1px solid #b096633d}
+.velvet h2,.velvet>button span{font:400 clamp(44px,4.6vw,74px)/1 'Cormorant Garamond',serif;letter-spacing:-.03em}
+.velvet h2{margin:20px 0;max-width:9ch;text-wrap:balance}
+.velvet header button,.velvet>button span{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.velvet header button{font-size:13px;border-bottom:1px solid #ac955f;padding:12px 0}
+.velvet>button{text-align:left;min-width:0;font-size:15px}
+.velvet>button img{display:block;background:white;width:100%;height:clamp(310px,49svh,520px);object-fit:contain;border-radius:6px}
+.velvet>button span{font-size:clamp(23px,2vw,32px);margin:15px 0 7px}
+.velvet del{color:#746c5e;font-size:12px;margin-left:5px}
+.product-modal :is([data-category=Kurtis],[data-category=Jackets]) :is(.gallery-main,.refined-gallery){background:white!important}
+@media(hover:hover){.velvet button:hover{color:#886932}}
+@media(max-width:700px){
+ .velvet{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;padding-inline:4%}
+ .velvet header{grid-column:1/-1;text-align:center}
+ .velvet h2{max-width:none;font-size:clamp(32px,9vw,44px);margin:10px 0 0}
+ .velvet header button{margin:auto}
+ .velvet>button img{height:66vw}
+ .velvet>button span{font-size:22px;gap:3px}
+ .velvet del{font-size:10px;margin-left:1px}
+}
+
+#short-coats header{grid-column:1/-1;text-align:center}
+#short-coats h2{max-width:none;margin:10px auto 0}
+#short-coats header button{margin:auto}
+@media(min-width:701px){
+ #short-coats{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:1.5vw;align-items:start}
+ #short-coats>button img{height:min(26vw,380px)}
+ #short-coats>button span{font-size:clamp(18px,2vw,26px);gap:4px}
+}
+@media(max-width:700px){
+ #short-coats>button:last-child:nth-child(even){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+}

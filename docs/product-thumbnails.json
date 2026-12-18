@@ -272,6 +272,22 @@
     "bytes": 44930
   },
   {
+    "file": "public/images/thumbs/kurti-forest-only.webp",
+    "bytes": 40186
+  },
+  {
+    "file": "public/images/thumbs/kurti-forest.webp",
+    "bytes": 19824
+  },
+  {
+    "file": "public/images/thumbs/kurti-mustard-only.webp",
+    "bytes": 37442
+  },
+  {
+    "file": "public/images/thumbs/kurti-mustard.webp",
+    "bytes": 20246
+  },
+  {
     "file": "public/images/thumbs/luxury-cover.webp",
     "bytes": 12142
   },
@@ -342,6 +358,30 @@
   {
     "file": "public/images/thumbs/luxury/lx-017.webp",
     "bytes": 73310
+  },
+  {
+    "file": "public/images/thumbs/luxury/lx-018-only.webp",
+    "bytes": 72090
+  },
+  {
+    "file": "public/images/thumbs/luxury/lx-018.webp",
+    "bytes": 34318
+  },
+  {
+    "file": "public/images/thumbs/luxury/lx-019-only.webp",
+    "bytes": 88880
+  },
+  {
+    "file": "public/images/thumbs/luxury/lx-019.webp",
+    "bytes": 40320
+  },
+  {
+    "file": "public/images/thumbs/luxury/lx-020-only.webp",
+    "bytes": 73256
+  },
+  {
+    "file": "public/images/thumbs/luxury/lx-020.webp",
+    "bytes": 31562
   },
   {
     "file": "public/images/thumbs/model-0-back.webp",
@@ -558,6 +598,46 @@
   {
     "file": "public/images/thumbs/shawl-studio.avif.webp",
     "bytes": 28904
+  },
+  {
+    "file": "public/images/thumbs/short-coat-1-only.webp",
+    "bytes": 84338
+  },
+  {
+    "file": "public/images/thumbs/short-coat-1.webp",
+    "bytes": 32868
+  },
+  {
+    "file": "public/images/thumbs/short-coat-2-only.webp",
+    "bytes": 81960
+  },
+  {
+    "file": "public/images/thumbs/short-coat-2.webp",
+    "bytes": 29450
+  },
+  {
+    "file": "public/images/thumbs/short-coat-3-only.webp",
+    "bytes": 58664
+  },
+  {
+    "file": "public/images/thumbs/short-coat-3.webp",
+    "bytes": 25120
+  },
+  {
+    "file": "public/images/thumbs/short-coat-4-only.webp",
+    "bytes": 77304
+  },
+  {
+    "file": "public/images/thumbs/short-coat-4.webp",
+    "bytes": 32522
+  },
+  {
+    "file": "public/images/thumbs/short-coat-5-only.webp",
+    "bytes": 83750
+  },
+  {
+    "file": "public/images/thumbs/short-coat-5.webp",
+    "bytes": 30886
   },
   {
     "file": "public/images/thumbs/sozni-artisan.webp",

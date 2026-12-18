@@ -1,3 +1,4 @@
+import {productThumbnail} from '../lib/image-variants.mjs';
 import './wish-arrival.css';
 import BagArrival from "./bag-arrival";
 import {useCallback,useEffect,useRef,useState} from 'react';
@@ -31,7 +32,7 @@ export function HeroSlideshow({go}:{go:(id:string)=>void}){
 
 
 
-export function QuickAdd({article,add}:{article:Product;add:(size:string)=>void}){const [open,setOpen]=useState(false),[size,setSize]=useState(['Shawls','Bags'].includes(article.category)?'One size':''),[error,setError]=useState(false);return <div className={'quick-add '+(open?'expanded':'')}><button className="quick-add-trigger" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-label={'Quick add '+article.name}>{open?<X size={14}/>:<Plus size={14}/>}Quick add</button>{open&&<div className="quick-add-options"><span>{article.category==='Bags'?'One size · Ready to add':'Select your size'}</span><div>{(['Shawls','Bags'].includes(article.category)?['One size']:['XS','S','M','L','XL']).map(value=><button key={value} aria-pressed={value===size} onClick={()=>{setSize(value);setError(false)}}>{value}</button>)}</div>{error&&<small role="alert">Choose a size first.</small>}<button className="quick-add-confirm" onClick={()=>{if(!size){setError(true);return}add(size);setOpen(false)}}><ShoppingBag size={14}/>Add to bag</button></div>}</div>}
+export function QuickAdd({article,add}:{article:Product;add:(size:string)=>void}){const [open,setOpen]=useState(false),[size,setSize]=useState(['Shawls','Bags'].includes(article.category)?'One size':''),[error,setError]=useState(false);return <div className={'quick-add '+(open?'expanded':'')}><button className="quick-add-trigger" onClick={()=>{if(!open&&article.garmentImage){const preview=new Image();preview.src=productThumbnail(article.garmentImage)||article.garmentImage}setOpen(v=>!v)}} aria-expanded={open} aria-label={'Quick add '+article.name}>{open?<X size={14}/>:<Plus size={14}/>}Quick add</button>{open&&<div className="quick-add-options"><span>{article.category==='Bags'?'One size · Ready to add':'Select your size'}</span><div>{(['Shawls','Bags'].includes(article.category)?['One size']:['XS','S','M','L','XL']).map(value=><button key={value} aria-pressed={value===size} onClick={()=>{setSize(value);setError(false)}}>{value}</button>)}</div>{error&&<small role="alert">Choose a size first.</small>}<button className="quick-add-confirm" onClick={()=>{if(!size){setError(true);return}add(size);setOpen(false)}}><ShoppingBag size={14}/>Add to bag</button></div>}</div>}
 
 type Arrival = {kind:'bag'|'wish'; article:Product};
 
