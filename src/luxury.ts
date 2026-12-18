@@ -14,3 +14,35 @@ export const luxuryProducts:Product[]=pieces.map(([color,description,mrp,price],
  return {id,category:'Shawls',subcategory,name:color+' '+subcategory,color,description,mrp,price,
   image:'/images/luxury/'+id.toLowerCase()+'.webp',detail:'Semi Pashmina'};
 });
+
+const lightGroups = [
+ {title:'Kalamkari',name:'Kashmiri Kalamkari shawl',detail:'Fine wool',mrp:7500,price:6000,variants:[
+  ['Vermilion','A red floral field framed by a dark botanical border and striped ends.'],
+  ['Onyx','Tiny multicoloured flowers scatter across black between narrow bands of stripes.'],
+  ['Taupe','Bright flowers and trailing vines soften a taupe ground with striped ends.']
+ ]},
+ {title:'Kashmiri Kani',name:'Kashmiri Kani shawl',detail:'',mrp:6000,price:4500,variants:[
+  ['Honey','Warm golden tones frame a floral centre with broad, intricate borders.'],
+  ['Espresso','Small flowers cover a dark brown field, framed by rose and gold tones.'],
+  ['Garnet','Tonal flowers fill the red centre between rows of finely patterned borders.']
+ ]},
+ {title:'Palledar',name:'Kashmiri Palledar shawl with Sozni needle embroidery',detail:'',mrp:6000,price:4500,variants:[
+  ['Navy','Pale paisleys in Sozni needlework span both ends of a deep navy shawl.'],
+  ['Snow','Delicate Sozni embroidery frames a sheer white centre with broad paisley panels.'],
+  ['Scarlet','Silver-toned Sozni paisleys stand out against a rich scarlet centre.'],
+  ['Sand','Fine Sozni borders trace the sides of a warm beige centre between paisley panels.']
+ ]},
+ {title:'Jamawari',name:'Jamawari Fine Wool shawl',detail:'Fine wool',mrp:15000,price:15000,variants:[
+  ['Copper','Rows of rosettes and leaf motifs alternate across a copper field between pale fringed ends.']
+ ]}
+] as const;
+
+export const lightPieces = lightGroups.flatMap(group=>group.variants.map(([color,description])=>({
+ color,description,subcategory:group.name,name:color+' '+group.name,category:'Shawls',
+ detail:group.detail,mrp:group.mrp,price:group.price
+}))).map((piece,i)=>{
+ const id='LX-'+String(i+7).padStart(3,'0');
+ return {...piece,id,image:'/images/luxury/'+id.toLowerCase()+'.webp'};
+});
+luxuryProducts.push(...lightPieces);
+export const lightGroupFor=(item:Product)=>lightGroups.find(g=>g.name===item.subcategory);

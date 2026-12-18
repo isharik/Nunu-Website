@@ -108,3 +108,27 @@
  .lx-cover>img{inset:auto -10% 0 auto;width:140%;height:auto;aspect-ratio:3/1;mask-image:linear-gradient(0deg,#000 0 70px,transparent 152px)}
  .lx-cover:before{background:linear-gradient(90deg,#f9efdfd9,#f9efdf75 58%,transparent)}
 }
+
+.lx-light{--studio:#fff8ee}
+.lx-chapter{display:flex;align-items:center;gap:20px;margin:14px 0 clamp(24px,4vw,48px);text-align:center}
+.lx-chapter:before,.lx-chapter:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#ad905a)}
+.lx-chapter:after{transform:rotate(180deg)}
+.lx-light .lx-frame{box-shadow:inset 0 0 0 1px #96733733}
+.lx-light .lx-frame svg{color:#71562e}
+/* Feather only the studio margins, including the matching HD canvas. */
+
+.lx-light .lx-frame img,.lx-dialog.lx-light .gallery-main>img,.lx-light .lx-zoom-image{
+ --edge:var(--matte,0%);
+ --studio-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),
+   linear-gradient(transparent var(--edge),#000 calc(var(--edge) + 1.2%),#000 calc(98.8% - var(--edge)),transparent calc(100% - var(--edge)));
+ -webkit-mask-image:var(--studio-mask);
+ mask-image:var(--studio-mask);
+ -webkit-mask-composite:source-in;
+ mask-composite:intersect;
+}
+.lx-light .lx-frame img{height:auto;width:auto;max-height:100%;max-width:100%;object-fit:contain}
+.lx-light header span:empty{display:none}
+@media(min-width:901px){.lx-light .lx-grid:has(>button:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.lx-light .lx-grid>button:nth-child(3):last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}}
+
+.lx-light .lx-grid>button:only-child{grid-column:1/-1;width:100%;max-width:620px;justify-self:center}

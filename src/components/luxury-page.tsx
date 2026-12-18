@@ -1,12 +1,34 @@
-import {useLayoutEffect,useRef} from 'react';
+import {useLayoutEffect,useRef,type CSSProperties} from 'react';
 import {ArrowUpRight,ChevronLeft,ChevronRight,ShoppingBag,X} from 'lucide-react';
-import {luxuryProducts as pieces} from '../luxury';
+import {luxuryProducts as pieces,lightGroupFor,lightPieces} from '../luxury';
 import {money,type Product} from '../shop';
 import ProductImage from './product-image';
 import ProductGallery from './product-gallery';
 
 type Props={piece?:string;show:(id:string)=>void;close:()=>void;bag:()=>void;count:number;add:(item:Product)=>void};
+// Match the studio edges in the card, preview and zoom. Portrait originals
+// exported from 3:4 to 2:3 have a 5.56% matte at each end.
+const studios:Record<string,[string,boolean]>={
+ 'LX-007':['#fef7ec',true],
+ 'LX-008':['#fdf6eb',true],
+ 'LX-009':['#fdf6ed',true],
+ 'LX-010':['#fdf4ec',true],
+ 'LX-011':['#faf3eb',false],
+ 'LX-012':['linear-gradient(#fdf3e7,#fdf6eb)',false],
+ 'LX-013':['#fdf3e8',true],
+ 'LX-014':['#fbf2ea',true],
+ 'LX-015':['#fdf7ed',true],
+ 'LX-016':['#fcf6ef',true],
+ 'LX-017':['#fef9f4',false]
+};
+function studioStyle(id:string){
+ const studio=studios[id];
+ if(!studio)return;
+ return {'--studio':studio[0],'--matte':studio[1]?'5.65%':'0%'} as CSSProperties;
+}
+
 function Price({item}:{item:Product}){
+ if(item.price===item.mrp)return <span className="lx-price">MRP {money(item.price!)}</span>
  return <span className="lx-price">{money(item.price!)} <del>MRP {money(item.mrp!)}</del> <small>{Math.round(100*(1-item.price!/item.mrp!))}% off</small></span>
 }
 function Piece({item,show,close,add}:{item:Product}&Pick<Props,'show'|'close'|'add'>){
@@ -19,7 +41,7 @@ function Piece({item,show,close,add}:{item:Product}&Pick<Props,'show'|'close'|'a
   return ()=>{dialog.close();document.body.style.overflow=previous};
  },[]);
  const step=(delta:number)=>{const target=group[index+delta];if(target)show(target.id)};
- return <dialog ref={ref} className="lx-dialog" data-lenis-prevent="" aria-labelledby="lx-name"
+ return <dialog ref={ref} style={studioStyle(item.id)} className={lightGroupFor(item)?'lx-dialog lx-light':'lx-dialog'} data-lenis-prevent="" aria-labelledby="lx-name"
   onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===ref.current)close()}}>
   <div className="lx-bar"><span>Luxury edit &nbsp; / &nbsp; {item.id}</span>
    <button aria-label="Previous shawl" disabled={index===0} onClick={()=>step(-1)}><ChevronLeft/></button>
@@ -29,7 +51,7 @@ function Piece({item,show,close,add}:{item:Product}&Pick<Props,'show'|'close'|'a
    <ProductGallery name={item.name} front={item.image}/>
    <div className="lx-copy"><span className="lx-label">{item.subcategory}</span><h2 id="lx-name">{item.color}</h2>
     <Price item={item}/><p>{item.description}</p>
-    <dl><div><dt>Fabric</dt><dd>{item.detail}</dd></div><div><dt>Size</dt><dd>One size</dd></div></dl>
+    <dl>{item.detail&&<div><dt>Fabric</dt><dd>{item.detail}</dd></div>}<div><dt>Size</dt><dd>One size</dd></div></dl>
     <button className="lx-buy" onClick={()=>add(item)}><ShoppingBag size={17}/> Add to bag</button><small className="lx-note">Studio rendering based on the original shawl. Fine motifs and colours may vary.</small>
    </div>
   </div>
@@ -50,13 +72,17 @@ export default function LuxuryPage({piece,show,bag,count,close,add}:Props){
     </svg>
    </div></div>
   </section>
-  {[...new Set(pieces.map(p=>p.subcategory))].map((groupName,i)=><section key={groupName} className="lx-set" id={'lx-'+i}>
-   <header><span className="lx-label">0{i+1}</span><h2>{groupName==='Jama shawl with Zari'?'Jama with Zari':groupName==='Kani border shawl'?'Kani Border':groupName}</h2><span className="lx-label">Semi Pashmina</span></header>
-   <div className="lx-grid">{pieces.filter(p=>p.subcategory===groupName).map(p=><button key={p.id} onClick={()=>show(p.id)} aria-label={'View '+p.name}>
-    <span className="lx-frame"><ProductImage src={p.image} sizes="(max-width: 700px) 48vw, 300px" alt={p.name} width="720" height="1080"/><ArrowUpRight/></span>
+  {[...new Set(pieces.map(p=>p.subcategory))].map((groupName,i)=>{
+   const group=pieces.filter(p=>p.subcategory===groupName);
+   const light=lightGroupFor(group[0]);
+   return <section key={groupName} className={light?'lx-set lx-light':'lx-set'} id={'lx-'+i}>
+   {group[0]===lightPieces[0] && <div className="lx-chapter lx-label">The light collection</div>}
+   <header><span className="lx-label">0{i+1}</span><h2>{groupName==='Jama shawl with Zari'?'Jama with Zari':groupName==='Kani border shawl'?'Kani Border':light?.title??groupName}</h2><span className="lx-label">{light?(light.detail|| (light.title==='Palledar'?'Sozni embroidery':'')):'Semi Pashmina'}</span></header>
+   <div className="lx-grid">{group.map(p=><button key={p.id} onClick={()=>show(p.id)} aria-label={'View '+p.name}>
+    <span className="lx-frame" style={studioStyle(p.id)}><ProductImage src={p.image} sizes="(max-width: 700px) 48vw, 300px" alt={p.name} width="720" height="1080"/><ArrowUpRight/></span>
     <span className="lx-name">{p.color}</span><Price item={p}/>
    </button>)}</div>
-  </section>)}
+  </section>})}
   {count>0&&<button className="lx-selection" onClick={bag}><ShoppingBag size={16}/> View bag ({count})</button>}
   {item&&<Piece item={item} show={show} close={close} add={add}/>}
  </main>
