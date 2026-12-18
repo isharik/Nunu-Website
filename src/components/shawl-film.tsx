@@ -33,13 +33,30 @@ export default function ShawlFilm() {
 
   useEffect(() => {
     const player = video.current!;
+    const phone = window.matchMedia('(max-width:700px)');
+    const footer = document.getElementById('footer');
+    let atFooter = false;
     const update = () => {
-      if (!visible || document.hidden) player.pause();
+      if (!visible || document.hidden || atFooter) player.pause();
       else if (!reduced && !pausedByUser.current) play(player);
     };
-    update();
+    // Pause as the phone footer takes over, even if part of the film is still visible.
+    const observer = new IntersectionObserver(([entry]) => {
+      atFooter = phone.matches && entry.intersectionRatio >= 0.5;
+      update();
+    }, {threshold: 0.5});
+    const watchFooter = () => {
+      observer.disconnect();
+      atFooter = false;
+      if (phone.matches && footer) observer.observe(footer);
+      update();
+    };
+    watchFooter();
+    phone.addEventListener('change', watchFooter);
     document.addEventListener('visibilitychange', update);
     return () => {
+      observer.disconnect();
+      phone.removeEventListener('change', watchFooter);
       document.removeEventListener('visibilitychange', update);
       player.pause();
     };

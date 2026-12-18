@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {storeConfig} from '../shop';
 import './site-footer.css';
-import {ArrowUpRight,ArrowUp,Mail,Phone,MapPin} from 'lucide-react';
+import {ArrowUpRight,ArrowUp,Heart,ShoppingBag,Mail,Phone,MapPin} from 'lucide-react';
 import InkHeadline from './ui/ink-headline';
 import DesignerCredit from './designer-credit';
 
@@ -20,6 +20,10 @@ export default function SiteFooter({open,catalog,go}:{open:(view:ShopView)=>void
   <div className="valley-signature">
    <span>Pahalgam · Kashmir</span>
    <InkHeadline as="h2" by="word" trigger="inView" duration={2400} stagger={300} ease="linear" className="footer-ink-title">Kashmir Handicrafts</InkHeadline>
+  </div>
+  <div className="valley-shortcuts">
+   <button onClick={()=>open('wishlist')}><Heart size={16} strokeWidth={1.5}/>Saved pieces</button>
+   <button onClick={()=>open('bag')}><ShoppingBag size={16} strokeWidth={1.5}/>Shopping bag</button>
   </div>
   <div className="valley-directory">
    <section>
@@ -41,7 +45,7 @@ export default function SiteFooter({open,catalog,go}:{open:(view:ShopView)=>void
     {groupHeading('Discover')}
     <button onClick={()=>go('kashmir')}>Our Kashmir</button>
     <button onClick={()=>go('craftsmanship')}>Craftsmanship</button>
-    <button onClick={()=>open('wishlist')}>Saved pieces</button>
+    <button className="valley-saved" onClick={()=>open('wishlist')}>Saved pieces</button>
    </nav>
    <nav aria-label="Customer care">
     {groupHeading('Customer care')}
