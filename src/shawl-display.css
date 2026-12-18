@@ -269,7 +269,7 @@
 .shawl-visual,.shawl-still-life{aspect-ratio:1672/941}
 .shawl-visual{mask-image:none}
 .shawl-still-life{
- mask-image:url('./studio-silhouette.svg');
+ mask-image:none;
  mask-size:100% 100%;
 }
 @media(min-width:1001px){
@@ -332,3 +332,6 @@
  .shawl-display .shawl-transition{display:none}
  .shawl-display .shawl-stage{min-height:calc(100dvh - min(34px, 6dvh))}
 }
+
+.shawl-display .shawl-still-life{mix-blend-mode:multiply;mask-image:none}
+.shawl-display .shawl-stage{background:#fcfcfb}

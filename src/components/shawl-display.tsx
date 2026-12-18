@@ -4,9 +4,9 @@ import ProductImage from './product-image';
 import {products} from '../shop';
 
 const pieces=[
- {image:'/images/shawl-ivory.webp',name:'Ivory botanical wrap',detail:'Winding stems and bright blooms on ivory cloth.',position:'ivory',path:'M30 542 Q128 352 230 330 Q392 288 430 191 Q495 -23 724 52 L663 74 Q656 433 504 508 Q343 511 323 630 L274 664 Z'},
- {image:'/images/shawl-navy.webp',name:'Midnight floral wrap',detail:'Rust and gold flowers frame the deep navy cloth.',position:'midnight',path:'M303 697 Q341 493 500 510 Q575 482 659 397 Q741 364 810 470 Q861 558 1055 548 Q1244 563 1292 754 Q1304 818 1410 878 Q1147 955 964 904 Q376 770 303 697 Z'},
- {image:'/images/shawl-red.webp',name:'Crimson botanical wrap',detail:'Fine crimson flowers and flowing vines on ivory.',position:'crimson',path:'M872 217 Q943 151 1065 164 Q1111 170 1173 338 L1274 385 Q1420 431 1496 550 L1655 680 Q1414 746 1217 619 Q1158 538 960 544 L941 237 Z'}
+ {image:'/images/regular-shawl-3.webp',name:'Gold Kani reversible shawl',detail:'A warm golden weave with intricate Kani borders.',position:'ivory',path:'M0 782 Q65 620 90 487 Q121 294 154 108 Q180 29 256 34 L431 32 Q478 33 480 65 L460 112 L440 708 Q421 772 369 797 Z'},
+ {image:'/images/regular-shawl-2.webp',name:'Wine Kani reversible shawl',detail:'Rich wine tones and a patterned reversible border.',position:'midnight',path:'M350 914 Q391 837 438 753 Q505 612 541 426 Q553 376 620 372 L1009 369 Q1078 370 1092 416 Q1134 584 1179 744 Q1214 832 1267 891 Q1050 942 820 942 L450 937 Z'},
+ {image:'/images/regular-shawl-8.webp',name:'Plain woolen reversible shawl',detail:'Soft wool in five available colours.',position:'crimson',path:'M1240 765 Q1225 610 1232 421 L1229 258 Q1230 220 1290 216 L1499 198 Q1581 191 1587 240 L1610 399 Q1635 569 1672 712 L1672 761 Q1465 796 1240 765 Z'}
 ];
 function WovenDivider(){
  const id=useId();
@@ -36,7 +36,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
  const visual=useRef<HTMLDivElement>(null);
  const clipId=useId();
  const [lift,setLift]=useState<{src:string;index:number;key:number}|null>(null);
- const marker={left:["12%","51%","85%"][selected],top:["13%","100%","24%"][selected]};
+ const marker={left:["14%","52%","85%"][selected],top:"100%"};
  const choose=(index:number)=>{
   setSelected(index);
   const photo=visual.current?.querySelector('img');
@@ -54,7 +54,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
   <WovenDivider/>
   <div className="shawl-stage">
    <div className="shawl-visual" ref={visual} data-piece={current.position}>
-   <ProductImage className="shawl-still-life" src="/images/shawl-studio.avif" alt="Ivory botanical, midnight floral and crimson shawls draped across round white plinths" sizes="(max-width: 1000px) 100vw, 64vw" width="1672" height="941"/>
+   <ProductImage className="shawl-still-life" src="/images/shawl-studio-new.webp" alt="Golden Kani, wine Kani and brown woolen shawls draped across white plinths" sizes="(max-width: 1000px) 100vw, 64vw" width="1672" height="941"/>
    <svg className="shawl-products" viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid meet" role="group" aria-label="Shop the displayed shawls">
     {/* Reuse the loaded responsive source, isolating just the selected fabric. */}
     {lift && lift.index===selected && <g key={lift.key} aria-hidden="true" pointerEvents="none">
@@ -73,19 +73,19 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
    <div className="shawl-intro">
     <span className="eyebrow">Shawls &amp; wraps</span>
     <h2 id="shawl-display-title">The shawl<br/> collection.</h2>
-    <p>Botanical embroidery. Framed borders.<br className="shawl-desktop-break"/> Colour, considered in every detail.</p>
+    <p>Kani patterns. Soft wool.<br className="shawl-desktop-break"/> Shawls for every day.</p>
    <button type="button" className="shawl-selected" onClick={()=>open(selected)} aria-live="polite">
     <span key={current.name}><span className="shawl-selection-label"><Check size={12}/> Selected shawl</span>{current.name}<small>{current.detail}</small></span><ArrowUpRight size={20}/>
    </button>
     <div className="shawl-choice-guide">Choose your shawl</div>
     <div className="shawl-swatches" role="group" aria-label="Choose a shawl">
-     {pieces.map((piece,index)=><button type="button" key={piece.image} onClick={()=>choose(index)} aria-label={'Select '+piece.name} aria-pressed={index===selected}><span className="shawl-sample" style={{backgroundImage:`url("${piece.image}")`}}/>{index===selected&&<Check className="shawl-sample-check" size={12} aria-hidden="true"/>}<small>{["Ivory","Midnight","Crimson"][index]}</small></button>)}
+     {pieces.map((piece,index)=><button type="button" key={piece.image} onClick={()=>choose(index)} aria-label={'Select '+piece.name} aria-pressed={index===selected}><span className="shawl-sample" style={{backgroundImage:`url("${piece.image}")`}}/>{index===selected&&<Check className="shawl-sample-check" size={12} aria-hidden="true"/>}<small>{["Gold","Wine","Brown"][index]}</small></button>)}
     </div>
     <div className="shawl-actions"><button type="button" className="shawl-explore" onClick={()=>open(selected)}>View shawl <ArrowRight size={20}/></button>
     <button type="button" className="shawl-all" onClick={catalog}>All shawls <ArrowUpRight size={15}/></button></div>
    </div>
 
-   <div className="shawl-selection-tray"><button type="button" className="shawl-near-selection" style={marker} onClick={()=>open(selected)}><span className="shawl-seal" aria-hidden="true"><Check size={12}/></span><span className="shawl-seal-copy"><strong>{["Ivory","Midnight","Crimson"][selected]}</strong></span></button></div>
+   <div className="shawl-selection-tray"><button type="button" className="shawl-near-selection" style={marker} onClick={()=>open(selected)}><span className="shawl-seal" aria-hidden="true"><Check size={12}/></span><span className="shawl-seal-copy"><strong>{["Gold","Wine","Brown"][selected]}</strong></span></button></div>
   </div>
   <WovenDivider/>
  </section>;

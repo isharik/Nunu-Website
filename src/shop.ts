@@ -1,21 +1,28 @@
 import {luxuryProducts} from './luxury.ts';
 import {cottonProducts} from './cotton-products.ts';
 import {bagProducts} from './bag-products.ts';
-export interface Product {id:string;name:string;category:string;color:string;description:string;image:string;sideImage?:string;backImage?:string;detail:string;subcategory?:string;price?:number;mrp?:number;}
+export interface Product {id:string;name:string;category:string;color:string;description:string;image:string;sideImage?:string;backImage?:string;detail:string;subcategory?:string;price?:number;mrp?:number;colourOptions?:string[];}
 export interface CartItem {productId:string;size:string;quantity:number;}
 export const products:Product[]=[
  ...cottonProducts,
  {id:'KK-006',name:'Saffron vine jacket',category:'Jackets',color:'Burgundy',description:'A burgundy stand-collar jacket embroidered with saffron, pink and green leafy vines. The motif follows the front opening, cuffs and lower edge.',image:'/images/model-5.webp',sideImage:'/images/model-5-side.webp',backImage:'/images/model-5-back.webp',detail:'Stand collar · Embroidered cuffs'},
- {id:'KK-007',name:'Ivory botanical wrap',category:'Shawls',color:'Ivory',description:'A hanging wrap concept based on the supplied reference textiles. The shop will confirm the final article, dimensions and availability before ordering.',image:'/images/shawl-ivory.webp',detail:'One-size textile concept · Exact length, width and fibre to be confirmed'},
- {id:'KK-008',name:'Midnight floral wrap',category:'Shawls',color:'Navy',description:'A hanging wrap concept based on the supplied reference textiles. The shop will confirm the final article, dimensions and availability before ordering.',image:'/images/shawl-navy.webp',detail:'One-size textile concept · Exact length, width and fibre to be confirmed'},
- {id:'KK-009',name:'Crimson botanical wrap',category:'Shawls',color:'Ivory',description:'A hanging wrap concept based on the supplied reference textiles. The shop will confirm the final article, dimensions and availability before ordering.',image:'/images/shawl-red.webp',detail:'One-size textile concept · Exact length, width and fibre to be confirmed'}
+ ...[
+  ['Stone','Stone Kani reversible shawl','The woven Kani pattern travels across muted stone and rose tones.'],
+  ['Wine','Wine Kani reversible shawl','A rich wine ground carries an intricate woven border.'],
+  ['Gold','Gold Kani reversible shawl','Warm gold is framed by an ornate reversible Kani pattern.'],
+  ['Pink','Pink Kani reversible shawl','Bright pink tones reveal a finely worked Kani border.'],
+  ['Mustard','Mustard Kani reversible shawl','Mustard and soft rose form a detailed reversible weave.'],
+  ['Crimson','Crimson Kani reversible shawl','Deep crimson cloth is framed by a repeating Kani border.'],
+  ['Rose','Rose Kani reversible shawl','Rose red motifs form a dense, framed reversible weave.']
+ ].map(([color,name,description],i)=>({id:'KS-'+String(i+1).padStart(3,'0'),name,category:'Shawls',subcategory:'Kani reversible',color,description,image:'/images/regular-shawl-'+(i+1)+'.webp',detail:'Reversible · Polyester',mrp:1000,price:800})),
+ {id:'KS-008',name:'Plain woolen reversible shawl',category:'Shawls',subcategory:'Plain woolen reversible',color:'Brown',colourOptions:['Brown','Black','Red','Pink','Blue'],description:'A soft plain woolen shawl, reversible and available in brown, black, red, pink and blue.',image:'/images/regular-shawl-8.webp',detail:'Reversible · Wool · Other colours are shown on request',mrp:3150,price:2362.5}
  ,...bagProducts
 ];
 export const colourValue=(color:string)=>({
  'Olive':'#939268','Crimson':'#a51d4d','Midnight':'#252737','Mauve':'#a16d9a','Aqua':'#63b9c1','Peacock blue':'#097f9b','Stone':'#b2ae9a','Mustard':'#c6a122',
  'Ivory':'#e9dfc9','Navy':'#1f2b40','Rose':'#b87482','Burgundy':'#74343d','Black':'#252421','Grey':'#8a8880','Charcoal':'#51534f','Brown':'#73503e','Tan':'#a97d5d','Teal':'#2d7d78','Taupe':'#8e8075'
 } as Record<string,string>)[color]||'#b0a58f';
-export const money=(value:number)=>'₹'+value.toLocaleString('en-IN');
+export const money=(value:number)=>'₹'+value.toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(value)?0:2,maximumFractionDigits:2});
 export const productPrice=(p:Product)=>p.price===undefined?'Price on request':money(p.price);
 export const matchesSearch=(p:Product,query:string)=>{
  const text=[p.name,p.color,p.id,p.category,p.subcategory||''].join(' ').toLowerCase();
@@ -49,7 +56,7 @@ export function publicOrigin(configured=storeConfig.publicSiteUrl,current=typeof
 }
 export function buildOrderMessage(items:CartItem[],note='',origin:string|null=publicOrigin()){
  const rows=items.map((item,i)=>{const p=productById(item.productId);if(!p)return '';return [
- `${i+1}. ${p.name}`,`Article: ${p.id}`,`Colour: ${p.color}`,`Preferred size: ${item.size}`,`Quantity: ${item.quantity}`,...(p.price!==undefined?[`Unit price: ${productPrice(p)}`,`Line total: ${money(p.price*item.quantity)}`]:[]),
+ `${i+1}. ${p.name}`,`Article: ${p.id}`,`Colour: ${p.colourOptions?item.size.split(' · ')[1]:p.color}`,`Preferred size: ${item.size.split(' · ')[0]}`,`Quantity: ${item.quantity}`,...(p.price!==undefined?[`Unit price: ${productPrice(p)}`,`Line total: ${money(p.price*item.quantity)}`]:[]),
  ...(origin?[`Product: ${origin}/?article=${encodeURIComponent(p.id)}`,`Image: ${origin}${p.image}`]:[]),
  ].join('\n')}).filter(Boolean);
  return ['Hello, I would like to enquire about these pieces from Kashmir Handicrafts Pahalgam.','',...rows.flatMap(x=>[x,'']),...(note.trim()?['My note: '+note.trim(),'']:[]),'Please confirm the price, size availability and delivery details.'].join('\n').trim();

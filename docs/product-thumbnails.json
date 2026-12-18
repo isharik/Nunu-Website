@@ -492,6 +492,38 @@
     "bytes": 89198
   },
   {
+    "file": "public/images/thumbs/regular-shawl-1.webp",
+    "bytes": 79546
+  },
+  {
+    "file": "public/images/thumbs/regular-shawl-2.webp",
+    "bytes": 86624
+  },
+  {
+    "file": "public/images/thumbs/regular-shawl-3.webp",
+    "bytes": 88084
+  },
+  {
+    "file": "public/images/thumbs/regular-shawl-4.webp",
+    "bytes": 86298
+  },
+  {
+    "file": "public/images/thumbs/regular-shawl-5.webp",
+    "bytes": 90870
+  },
+  {
+    "file": "public/images/thumbs/regular-shawl-6.webp",
+    "bytes": 84360
+  },
+  {
+    "file": "public/images/thumbs/regular-shawl-7.webp",
+    "bytes": 93846
+  },
+  {
+    "file": "public/images/thumbs/regular-shawl-8.webp",
+    "bytes": 27072
+  },
+  {
     "file": "public/images/thumbs/shawl-ivory-hd.webp",
     "bytes": 70990
   },
@@ -518,6 +550,10 @@
   {
     "file": "public/images/thumbs/shawl-red.webp",
     "bytes": 95248
+  },
+  {
+    "file": "public/images/thumbs/shawl-studio-new.webp",
+    "bytes": 32380
   },
   {
     "file": "public/images/thumbs/shawl-studio.avif.webp",
