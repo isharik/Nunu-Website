@@ -4,9 +4,9 @@ import ProductImage from './product-image';
 import {products} from '../shop';
 
 const pieces=[
- {image:'/images/regular-shawl-3.webp',name:'Gold Kani reversible shawl',detail:'A warm golden weave with intricate Kani borders.',position:'ivory',path:'M0 782 Q65 620 90 487 Q121 294 154 108 Q180 29 256 34 L431 32 Q478 33 480 65 L460 112 L440 708 Q421 772 369 797 Z'},
- {image:'/images/regular-shawl-2.webp',name:'Wine Kani reversible shawl',detail:'Rich wine tones and a patterned reversible border.',position:'midnight',path:'M350 914 Q391 837 438 753 Q505 612 541 426 Q553 376 620 372 L1009 369 Q1078 370 1092 416 Q1134 584 1179 744 Q1214 832 1267 891 Q1050 942 820 942 L450 937 Z'},
- {image:'/images/regular-shawl-8.webp',name:'Plain woolen reversible shawl',detail:'Soft wool in five available colours.',position:'crimson',path:'M1240 765 Q1225 610 1232 421 L1229 258 Q1230 220 1290 216 L1499 198 Q1581 191 1587 240 L1610 399 Q1635 569 1672 712 L1672 761 Q1465 796 1240 765 Z'}
+ {image:'/images/regular-shawl-3.webp',name:'Gold Kani reversible shawl',detail:'A warm golden weave with intricate Kani borders.',position:'gold',path:'M0 714 L14 665 Q95 555 128 440 L78 411 L177 89 Q190 39 238 34 Q413 8 465 49 L469 65 L407 70 Q393 199 401 494 Q404 637 381 797 Q110 804 0 732Z'},
+ {image:'/images/regular-shawl-2.webp',name:'Wine Kani reversible shawl',detail:'Rich wine tones and a patterned reversible border.',position:'wine',path:'M348 892 C430 795 504 750 535 628 Q560 530 577 433 Q583 405 618 389 Q663 361 787 360 Q990 366 1046 388 Q1080 406 1086 441 Q1107 622 1127 669 C1157 776 1219 814 1270 880 Q1040 939 670 929 Q440 920 348 892Z'},
+ {image:'/images/regular-shawl-8.webp',name:'Plain woolen reversible shawl',detail:'Soft wool in five available colours.',position:'brown',path:'M1246 256 Q1237 213 1311 202 Q1416 181 1480 190 Q1500 194 1501 215 Q1567 210 1581 272 L1634 664 L1672 713 L1672 730 Q1546 792 1292 791 Q1275 742 1282 593 Q1292 415 1305 284 Q1306 276 1298 275 C1274 271 1254 273 1246 256Z'}
 ];
 function WovenDivider(){
  const id=useId();
