@@ -91,7 +91,7 @@ export default function LuxuryPage({piece,show,bag,count,close,add}:Props){
   <section className="lx-cover">
    <img src="/images/luxury-cover.webp" fetchPriority="high" alt=""/>
    <div><span className="lx-label">Pahalgam &nbsp; · &nbsp; Kashmir</span>
-   <h1><span>Kashmir</span> <em>Shawls</em></h1>
+   <h1><span>Kashmir in</span> <em>every thread</em></h1>
    <div className="lx-ornament" aria-hidden="true">
     <svg viewBox="0 0 64 20" fill="none" stroke="currentColor" strokeWidth="1.15">
      <path d="M32 2Q39 10 32 18Q25 10 32 2ZM27 10Q22 3 13 6Q19 12 27 10ZM37 10Q42 3 51 6Q45 12 37 10ZM8 10Q17 17 27 12M56 10Q47 17 37 12"/>

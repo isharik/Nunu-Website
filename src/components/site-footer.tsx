@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {storeConfig} from '../shop';
 import './site-footer.css';
-import {ArrowUpRight,ArrowUp,MessageCircle,Plus,Mail,Phone,MapPin} from 'lucide-react';
+import {ArrowUpRight,ArrowUp,ArrowRight,MessageCircle,Plus,Mail,Phone,MapPin} from 'lucide-react';
 import InkHeadline from './ui/ink-headline';
 import DesignerCredit from './designer-credit';
 
@@ -45,10 +45,9 @@ export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:S
    <span>Kashmir Handicrafts · Pahalgam</span>
    <h2>The <em>Luxury</em> Edit</h2>
    <p>Ask our team about the weave, colours or availability of a piece.</p>
-   <div className="edit-actions">
-    <a href={chat} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <ArrowUpRight size={16}/></a>
-    <button onClick={()=>open('contact')}>Contact &amp; help</button>
-   </div>
+   <button className="edit-help" aria-haspopup="dialog" onClick={()=>open('contact')}>
+    Contact &amp; help <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/>
+   </button>
   </section>:<>
 
   <div className="valley-signature">

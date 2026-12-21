@@ -6,7 +6,7 @@
 .lx-cover{isolation:isolate;position:relative;overflow:hidden;height:clamp(245px,33svh,405px);display:flex;align-items:center;padding:0 0 0 7vw;background:#f7eddd}
 .lx-cover>img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 53%;z-index:-2}
 .lx-cover:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#faf8f0b8,transparent 62%)}
-.lx-cover h1{font-size:clamp(58px,min(6.1vw,10svh),116px);margin:18px 0 14px}
+.lx-cover h1{font-size:clamp(34px,min(4.7vw,9svh),100px);margin:18px 0 14px}
 .lx-cover em{color:#7b6030;font-weight:400}
 .lx-buy,.lx-bar,.lx-bar button,.lx-cover .lx-label{display:flex;align-items:center;gap:12px}
 .lx-cover .lx-label:before{content:'';height:1px;width:36px;background:currentColor}
@@ -31,7 +31,7 @@
 .lx-cover{height:270px;padding:0 5vw}
 .lx-cover>img{object-position:43% center}
 .lx-cover:before{background:linear-gradient(90deg,#faf5e9 0%,#faf5e9e6 53%,#faf5e9b0 65%,transparent 90%)}
-.lx-cover h1{font-size:clamp(39px,10.6vw,62px);margin:14px 0}
+.lx-cover h1{font-size:min(8.5vw,54px);margin:14px 0}
 .lx-set{width:92%}.lx-set header{gap:9px;margin-bottom:13px}.lx-set h2{font-size:7vw}.lx-label{font-size:8px;letter-spacing:.11em}
 .lx-grid{gap:20px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .lx-frame{height:60vw}.lx-frame svg{width:14px;bottom:4px;right:5px}
