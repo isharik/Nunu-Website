@@ -1,3 +1,4 @@
+import SimilarPieces from './similar-pieces';
 import {useLayoutEffect,useState,useRef,type CSSProperties} from 'react';
 import {ArrowUpRight,ChevronLeft,ChevronRight,ShoppingBag,X} from 'lucide-react';
 import {luxuryProducts as pieces,lightGroupFor,luxurySections} from '../luxury';
@@ -79,6 +80,7 @@ function Piece({item,show,close,add}:{item:Product}&Pick<Props,'show'|'close'|'a
      </fieldset>
     </>}
     <button className="lx-buy" disabled={coat&&!size} onClick={()=>add(item,coat?size+' · '+colour:'One size')}><ShoppingBag size={17}/> Add to bag</button><small className="lx-note">Studio rendering based on the original {coat?'coat':'shawl'}. Fine motifs and colours may vary.</small>
+    <SimilarPieces item={item} pool={pieces} choose={target=>{setYellow(false);setSize('');show(target.id);ref.current?.scrollTo(0,0)}}/>
    </div>
   </div>
  </dialog>

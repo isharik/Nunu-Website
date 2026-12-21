@@ -107,3 +107,18 @@ test('tablet bag subcategory selection still dismisses navigation',async()=>{
  assert.deepEqual(calls,[['catalog',button.textContent]]);
  assert.equal(menu.open,false);
 });
+
+test('phone search opens the search panel without a desktop dropdown',async()=>{
+ const {host,calls}=await mount();
+ await act(async()=>host.querySelector('[aria-label="Close navigation"]').click());
+ await act(async()=>host.querySelector('.heritage-nav-utilities [aria-label="Search products"]').click());
+ assert.deepEqual(calls,[['search','']]);
+ assert.equal(host.querySelector('.heritage-nav-panel'),null);
+});
+
+test('phone contact and help keeps the sidebar available underneath',async()=>{
+ const {menu,calls}=await mount();
+ await act(async()=>menu.querySelector('.menu-links button:last-child').click());
+ assert.deepEqual(calls,[['open','contact']]);
+ assert.equal(menu.open,true);
+});

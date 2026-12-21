@@ -1,7 +1,7 @@
 import {flushSync} from 'react-dom';
 import LuxuryPage from './components/luxury-page';
 import {luxuryProducts} from './luxury';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useEffectEvent,useRef,useState} from 'react';
 import {Check} from 'lucide-react';
 import RunwayLookbook from './components/ui/runway-lookbook';
 import ShawlDisplay from './components/shawl-display';
@@ -46,6 +46,14 @@ export default function App(){
  // A phone preview is local UI. Keep one reusable Back boundary, never an
  // article entry that a browser can preview during an edge swipe.
  const previewOrigin=useRef<{view:ShopView;url:string;luxury:boolean}|null>(null);
+ // Establish a neutral same-page entry before the first phone layer opens.
+ const guardPhoneBack=()=>{
+   if(!matchMedia('(max-width: 760px)').matches||history.state?.phoneBoundary)return;
+   const url=new URL(location.href);
+   url.searchParams.delete('article');
+   history.replaceState({},'',url);
+   history.pushState({phoneBoundary:true},'',url);
+ };
  const beginPhonePreview=()=>{
    if(!matchMedia('(max-width: 760px)').matches)return false;
    if(previewOrigin.current)return true;
@@ -54,10 +62,7 @@ export default function App(){
    const fromLink=view==='product'||!!piece;
    if(fromLink&&piece)url.searchParams.set('collection','luxury');
    previewOrigin.current={view:fromLink?null:view,url:url.href,luxury};
-   if(!history.state?.phoneBoundary){
-     history.replaceState({},'',url);
-     history.pushState({phoneBoundary:true},'',url);
-   }
+   guardPhoneBack();
    return true;
  };
  const endPhonePreview=(back=false)=>{
@@ -65,7 +70,7 @@ export default function App(){
    if(!origin)return false;
    previewOrigin.current=null;
    // A native Back can leave a cached preview in Forward. Discard it.
-   if(back)history.pushState({phoneBoundary:true},'',origin.url);
+   if(back){history.replaceState({},'',origin.url);history.pushState({phoneBoundary:true},'',origin.url)}
    else history.replaceState({phoneBoundary:true},'',origin.url);
    setPiece(undefined);
    setLuxury(origin.luxury);
@@ -94,7 +99,7 @@ export default function App(){
  useEffect(()=>{if(luxury)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))},[luxury]);
  useEffect(()=>{
    const restore=()=>{
-     if(endPhonePreview(true))return;
+     if(handleMobileBack())return;
      const url=new URL(location.href);
      const state=history.state;
      const mobile=matchMedia('(max-width: 760px)').matches;
@@ -133,7 +138,7 @@ export default function App(){
    if(matchMedia('(max-width: 760px)').matches) history.replaceState(history.state,'',url);
    else history.pushState({},'',url);
  };
- const navigateLuxury=()=>fadeCollection(()=>{setCollectionUrl('?collection=luxury');setEntering(!matchMedia('(prefers-reduced-motion: reduce)').matches);setLuxury(true);setView(null);window.scrollTo({top:0,behavior:'instant'})});
+ const navigateLuxury=()=>{guardPhoneBack();fadeCollection(()=>{setCollectionUrl('?collection=luxury');setEntering(!matchMedia('(prefers-reduced-motion: reduce)').matches);setLuxury(true);setView(null);window.scrollTo({top:0,behavior:'instant'})})};
  const leaveLuxury=(id='home')=>fadeCollection(()=>{setCollectionUrl(location.pathname);setEntering(false);setLuxury(false);window.scrollTo({top:0,behavior:'instant'});if(id!=='home')requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'instant'}))});
  const [journalOpen,setJournalOpen]=useState(false),[mobileNavOpen,setMobileNavOpen]=useState(false),[searchSeed,setSearchSeed]=useState('');
  const [view,setView]=useState<ShopView>(null),[selected,setSelected]=useState(0),[category,setCategory]=useState('All pieces'),[activeLook,setActiveLook]=useState(0),[toast,setToast]=useState('');
@@ -143,7 +148,26 @@ export default function App(){
  const notify=(message:string)=>setToast(message);
  useEffect(()=>{if(!toast)return;const id=setTimeout(()=>setToast(''),2800);return()=>clearTimeout(id)},[toast]);
  useEffect(()=>{const id=new URLSearchParams(window.location.search).get('article');const index=products.findIndex(p=>p.id===id);if(index>=0){setSequence(restoredSequence(index));setSelected(index);setView('product')}},[]);
- const open=(v:ShopView)=>{if(v==='wishlist')setCategory('All pieces');setView(v)};
+ const handleMobileBack=useEffectEvent(()=>{
+   if(!matchMedia('(max-width: 760px)').matches)return false;
+   if(!view&&!piece&&!mobileNavOpen&&!luxury&&!journalOpen)return false;
+   const nested=document.querySelector<HTMLDialogElement>('.size-guide-dialog[open],.order-review-dialog[open]');
+   if(nested){
+     guardPhoneBack();
+     if(nested.dispatchEvent(new Event('cancel',{cancelable:true})))nested.close();
+     return true;
+   }
+   if(previewOrigin.current)return endPhonePreview(true);
+   guardPhoneBack();
+   if(view==='order')document.querySelector<HTMLButtonElement>('.checkout-back')?.click();
+   else if(view)setView(null);
+   else if(piece)dismissPiece();
+   else if(mobileNavOpen)setMobileNavOpen(false);
+   else if(journalOpen)document.querySelector<HTMLButtonElement>('.journal-close')?.click();
+   else leaveLuxury();
+   return true;
+ });
+ const open=(v:ShopView)=>{if(v)guardPhoneBack();if(v==='wishlist')setCategory('All pieces');setView(v)};
  const select=(i:number,source?:readonly Product[])=>{
    const group=pieceSequence(products[i],source);
    setSequence(group);
@@ -164,6 +188,7 @@ export default function App(){
  };
  const closePanel=()=>{
    if(endPhonePreview())return;
+   if(view==='order'&&matchMedia('(max-width:760px)').matches){setView('bag');return}
    if(view==='product' && history.state?.productOverlay){
      // Remove the article before the browser caches this entry for Forward.
      if(matchMedia('(max-width: 760px)').matches){
@@ -184,7 +209,7 @@ export default function App(){
  return <SmoothScroll locked={entering||!!piece||view!==null||journalOpen||mobileNavOpen}>
   <a className="skip-link" href="#main">Skip to content</a>
   {luxury && entering && <LuxuryEntrance onDone={()=>setEntering(false)}/>}
-  <SiteNavigation luxury={luxury} bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} mobile={mobileNavOpen} onMobileChange={setMobileNavOpen} search={query=>{setSearchSeed(query);setCategory('All pieces');setView('search')}}/>
+  <SiteNavigation luxury={luxury} bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} mobile={mobileNavOpen} onMobileChange={next=>{if(next)guardPhoneBack();setMobileNavOpen(next)}} search={query=>{setSearchSeed(query);setCategory('All pieces');open('search')}}/>
   {luxury?<LuxuryPage bag={()=>open('bag')} count={total} piece={piece} show={showLuxury} close={dismissPiece} add={(article,size)=>{quickAdd(article,size);if(previewOrigin.current){previewOrigin.current=null;history.replaceState({phoneBoundary:true},"","?collection=luxury");setPiece(undefined);return}history.replaceState({},"","?collection=luxury");setPiece(undefined)}}/>:<main id="main">
    <HeroSlideshow go={go}/>
    <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>Shawls &amp; wraps</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
@@ -197,7 +222,7 @@ export default function App(){
    <ChapterDivider number="02" label="The making" line="Before a shawl, there is a pair of hands."/>
    <Craftsmanship/>
   </main>}
-  <SiteFooter open={open} catalog={catalog} go={go}/>
+  <SiteFooter open={open} go={go}/>
   <ShopPanel openLuxury={showLuxury} closePanel={closePanel} initialQuery={searchSeed} view={view} setView={next=>{if(next!=='product')previewOrigin.current=null;setView(next)}} selected={selected} sequence={sequence} select={select} category={category} setCategory={setCategory} wishlist={wishlist} toggleWish={toggleWish} cart={cart} setCart={setCart} notify={notify} go={go} message={toast}/><CommerceFeedback/><div className={'refined-toast '+(toast?'visible':'')} role="status"><Check size={15}/><span>{toast}</span></div>
  </SmoothScroll>;
 }

@@ -23,6 +23,7 @@ import './luxury.css';
 import './textile-refinement.css';
 
 import './shawl-display.css';
+import './shop-experience.css';
 
 // Dialog autofocus and focus restoration can happen without a pointer event.
 const clearKeyboardMode = () => document.documentElement.removeAttribute('data-keyboard-input')

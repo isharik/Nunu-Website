@@ -22,7 +22,7 @@ footer.valley-footer{
  margin:16px auto 0;max-width:none;text-align:center;
 }
 .valley-directory{
- display:grid;grid-template-columns:1.65fr 1fr 1fr 1fr auto;
+ display:grid;grid-template-columns:1.5fr 1fr 1fr;
  align-items:start;gap:24px;padding:clamp(32px,4vw,64px) 0;
 }
 .valley-directory :is(nav,section){display:flex;flex-direction:column;align-items:flex-start;min-width:0}
@@ -36,9 +36,15 @@ footer.valley-footer{
 .valley-directory .valley-chat{
  margin-top:18px;color:#fff9e8;gap:22px;border-bottom:1px solid var(--thread);padding:6px 0 9px
 }
-.valley-directory .valley-top{
- width:46px;height:46px;justify-content:center;border:1px solid var(--line);border-radius:50%;color:var(--thread);
+.valley-footer .valley-top{
+ display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 22px;
+ color:#f2e3c4;font-size:13px;border:1px solid var(--line);border-radius:30px;padding:0 22px;min-height:44px
 }
+.valley-directory .valley-toggle{display:none}
+.valley-directory h3 span{font:inherit}
+.valley-footer .valley-directory{padding:clamp(30px,3vw,48px) 0}
+.valley-signature>span:before{background:linear-gradient(90deg,transparent,var(--thread))}
+.valley-signature>span:after{background:linear-gradient(270deg,transparent,var(--thread))}
 .valley-colophon{
  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:24px 0;
  border-top:1px solid var(--line);color:#c0cabc;font-size:12px
@@ -57,51 +63,28 @@ footer.valley-footer{
 @media(prefers-reduced-motion:no-preference){
  .valley-footer :is(button,a,svg){transition:color .18s ease-out,transform .18s ease-out,border-color .18s ease-out}
 }
-@media(max-width:940px){
- .valley-directory{grid-template-columns:repeat(3,minmax(0,1fr));position:relative;gap:28px 12px}
- .valley-directory section{grid-column:1/-1;padding-right:56px;padding-bottom:24px;border-bottom:1px solid var(--line)}
- .valley-directory .valley-top{position:absolute;right:0;top:30px}
- .valley-directory h3{margin-bottom:8px}
- .valley-directory .valley-chat{margin-top:6px}
-}
 
-.valley-shortcuts,.valley-directory .valley-toggle{display:none}
-@media(max-width:700px){
+@media(max-width:760px){
  footer.valley-footer{
-  min-height:calc(100vh - var(--header));
-  min-height:calc(100dvh - var(--header));
-  /* Keep space above the links stable as groups open and browser chrome moves. */
-  --footer-room:max(0px, 100svh - var(--header) - 540px);
-  display:grid;grid-template-rows:auto auto auto 1fr;align-content:start;
-  scroll-margin-top:var(--header);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+  --room:max(0px,100svh - var(--header) - 540px);
+  min-height:calc(100dvh - var(--header));display:flex;flex-direction:column;
+  scroll-margin-top:var(--header);padding-bottom:env(safe-area-inset-bottom,0px)
  }
- .valley-signature{display:flex;flex-direction:column;justify-content:center;padding:12px 0 24px}
- .valley-signature{border-bottom:0;min-height:calc(180px + var(--footer-room) * .34)}
- .valley-shortcuts{min-height:calc(52px + var(--footer-room) * .22);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
- .valley-shortcuts button{min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#f9f5e9}
- .valley-shortcuts button+button{position:relative}
- .valley-shortcuts button+button::before{content:"";position:absolute;left:0;width:1px;height:18px;background:var(--line)}
- .valley-shortcuts svg{color:var(--thread)}
- .valley-shortcuts button:active{background:#ffffff0c}
- .valley-directory nav>button.valley-saved{display:none!important}
- .valley-signature .footer-ink-title{font-size:min(15vw,70px);line-height:.98;max-width:7em;margin-top:12px}
+ .valley-signature{padding:calc(24px + var(--room)*.18) 0}
+ .valley-signature .footer-ink-title{font-size:min(15vw,74px);line-height:.98;max-width:7em;margin-top:14px}
  .valley-signature>span{font-size:10px;gap:12px}
- .valley-directory{display:grid;grid-template-columns:1fr;grid-template-rows:60px auto auto auto;align-items:stretch;gap:0;padding:0}
- .valley-directory section{justify-content:center}
- .valley-directory nav{grid-column:1/-1}
- .valley-directory section{padding:8px 56px 8px 0}
- .valley-directory section>:not(.valley-chat){display:none}
- .valley-directory .valley-chat{margin:0;border:0;min-height:44px;padding:0;gap:10px}
- .valley-directory .valley-top{top:8px;width:44px;height:44px}
- .valley-directory nav:not(:last-of-type){border-bottom:1px solid var(--line)}
+ .valley-footer .valley-directory{display:block;padding:0}
+ .valley-directory section{align-items:center;padding:calc(14px + var(--room)*.08) 0;border-bottom:1px solid var(--line)}
+ .valley-directory section h3,.valley-directory h3>span{display:none}
+ .valley-directory .valley-chat{margin:0;min-height:44px;gap:12px}
+ .valley-directory nav{border-bottom:1px solid var(--line)}
  .valley-directory h3{width:100%;margin:0}
- .valley-directory h3>span{display:none}
- .valley-directory .valley-toggle{display:flex;justify-content:space-between;width:100%;min-height:calc(49px + var(--footer-room) * .08);color:inherit;font:500 23px/1.15 'Cormorant Garamond',serif}
- .valley-toggle span{font:400 18px/1 'Manrope Variable',sans-serif}
- .valley-directory nav>button{display:none;font-size:14px;min-height:44px;width:100%}
+ .valley-directory .valley-toggle{display:flex;justify-content:space-between;width:100%;min-height:calc(52px + var(--room)*.08);color:inherit;font:500 23px/1.15 'Cormorant Garamond',serif}
+ .valley-directory .valley-toggle span{font:400 18px/1 'Manrope Variable',sans-serif}
+ .valley-directory nav>button{display:none;min-height:44px;width:100%}
  .valley-directory nav:has([aria-expanded=true])>button{display:flex}
  .valley-directory nav>button:last-child{margin-bottom:10px}
- .valley-colophon{min-height:calc(80px + var(--footer-room) * .20);align-content:center;grid-template-columns:1fr auto;font-size:11px;gap:12px 6px;padding:16px 0}
+ .valley-footer .valley-top{order:1;margin:0 auto 20px}
+ .valley-colophon{margin-top:auto;border:0;grid-template-columns:1fr auto;font-size:11px;gap:15px 6px;padding:22px 0}
  .valley-colophon .designer-credit{grid-row:2;grid-column:1/-1}
 }
