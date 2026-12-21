@@ -3,20 +3,6 @@ import {productById, productPrice, money, selectionPrice, type CartItem} from '.
 import {checkoutLinks, checkoutGreeting, checkoutClosing, type CheckoutCustomer} from '../../checkout';
 import {useState, useEffect, useRef} from 'react';
 
-// Adapted from the supplied printer. Duplicate stops give the paper its short motor pauses.
-const weights = Array.from({length:21}, (_, i) =>
-  1 + ((i * 7) % 5) * .13 + ([4,11,16].includes(i) ? .9 : 0)
-);
-const total = weights.reduce((sum, weight) => sum + weight, 0);
-let elapsed = 0;
-const feed: Keyframe[] = [{transform:'translateY(-100%)', offset:0}];
-weights.forEach((weight, i) => {
-  const transform = 'translateY(' + ((i + 1) / weights.length - 1) * 100 + '%)';
-  feed.push({transform, offset:(elapsed + Math.min(.62, weight * .6)) / total});
-  elapsed += weight;
-  feed.push({transform, offset:elapsed / total});
-});
-
 function WovenBand() {
   return <svg viewBox="0 0 120 20" fill="none" stroke="currentColor" aria-hidden="true">
     <path d="M0 10h36m48 0h36M8 7h23m58 0h23M8 13h23m58 0h23" strokeWidth=".7"/>
@@ -40,7 +26,10 @@ export default function ReceiptPrinter({items, customer, note}: Props) {
       setPrinting(false);
       return;
     }
-    const motor = el.animate(feed, {duration:1900, delay:180, fill:'backwards'});
+    const motor = el.animate(
+      [{transform:'translateY(-100%)'}, {transform:'translateY(0)'}],
+      {duration:1250, delay:90, easing:'cubic-bezier(.32,.08,.28,1)', fill:'backwards'}
+    );
     motor.onfinish = () => setPrinting(false);
     const finish = () => motor.finish();
     el.addEventListener('focusin', finish);
@@ -98,7 +87,10 @@ export default function ReceiptPrinter({items, customer, note}: Props) {
             <svg className="kh-bars" viewBox="0 0 220 24" aria-hidden="true">
               {Array.from({length:55},(_,i)=><rect key={i} x={i*4} width={[1,2.5,1.5,3,0,2][(i*13+i*i%7)%6]} height="24" fill="currentColor"/>)}
             </svg>
-            {!printing && <span className="kh-seal"><BrandMark/></span>}
+            {!printing && <span className="kh-stamp">
+                <span className="kh-seal"><BrandMark/></span>
+                <span className="kh-holder"><span className="kh-grip"/></span>
+              </span>}
           </div>
         </div>
       </div>
