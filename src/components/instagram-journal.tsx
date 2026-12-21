@@ -12,28 +12,18 @@ const posts=[
  {id:'DHqiPcApUqW',type:'p',alt:'A waistcoat covered in paisley motifs'},
 ];
 
-function Flower({position}: {position: string}) {
- return <g transform={position} stroke="#a47c40">
-  {Array.from({length:8},(_,i)=><path key={i} transform={`rotate(${45*i})`}
-   d="M0 -4 C-5 -7 -8 -17 -3 -19 Q0 -22 3 -19 C8 -17 5 -7 0 -4 M0 -5 L0 -15" />)}
-  <circle r="3" fill="#bb8a48"/>
- </g>
-}
-
-function MarginVine(){
- return <svg aria-hidden="true" className="ig-vine" viewBox="0 0 120 340" fill="none"
-  stroke="#738462" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
-  <path d="M32 330 C115 283 27 250 44 191 S124 123 59 41 M46 232 Q32 214 18 217 M68 151 Q47 137 43 111 M66 302 Q97 272 94 244"/>
-  {['43 195 -30','55 259 54','74 144 40','82 93 -68','56 313 -70','43 112 -34','92 269 33'].map(pos=>{
-   const [x,y,angle]=pos.split(' ');
-   return <path key={pos} transform={`translate(${x} ${y}) rotate(${angle})`}
-    d="M0 0 Q-17 -21 2 -42 Q16 -17 0 0 M0 0 Q-3 -19 2 -42 M-1 -13 L-6 -21 M0 -19 L5 -26"/>
-  })}
-  <Flower position="translate(59 31) scale(.78)"/>
-  <Flower position="translate(44 103) scale(.5)"/>
-  <Flower position="translate(45 215)"/>
-  <Flower position="translate(94 240) scale(.56)"/>
-  <path stroke="#b49356" strokeDasharray="1 5" d="M10 182 Q25 150 51 148 M85 185 Q117 191 111 226 M35 278 Q33 298 15 306"/>
+function WovenTrim() {
+ return <svg className="ig-trim" aria-hidden="true" viewBox="0 0 260 32" fill="none" stroke="#ae8a50">
+  <path d="M0 16h64m132 0h64M24 13h36m140 0h36M24 19h36m140 0h36" strokeWidth=".85"/>
+  <path d="M38 16h23m138 0h23" stroke="#f9f7f1" strokeDasharray="2 3"/>
+  {[0, 1].map(side => <g key={side} transform={side ? 'translate(260) scale(-1 1)' : undefined}>
+   <path d="M65 16l4 -4 4 4 -4 4Z" fill="#96733e"/>
+   <path d="M77 16l8 -8 8 8 -8 8Z M96 10l6 6 -6 6"/>
+   <path d="M82 16l3 -3 3 3 -3 3Z" fill="#61735a" stroke="none"/>
+  </g>)}
+  <path d="M108 16h5v-5h6V6h6V2h10v4h6v5h6v5h5l-5 0v5h-6v5h-6v4h-10v-4h-6v-5h-6v-5Z"/>
+  <path d="M117 16l13 -10 13 10 -13 10Z" stroke="#61735a"/>
+  <path d="M123 16l7 -5 7 5 -7 5Z" fill="#ad854b"/>
  </svg>
 }
 
@@ -54,8 +44,6 @@ function stopPreview(link: HTMLAnchorElement) {
 
 export default function InstagramJournal(){
  return <section id="instagram" aria-labelledby="instagram-heading">
-  <MarginVine/>
-  <MarginVine/>
   <header>
    <div>
     <span><Instagram size={15} strokeWidth={1.6}/> On Instagram</span>
@@ -63,7 +51,10 @@ export default function InstagramJournal(){
    </div>
    <a href={profile} target="_blank" rel="noopener noreferrer">@kashmirhandicrafts_ <ArrowUpRight size={16}/></a>
   </header>
-  <div className="ig-collage">
+  <div className="ig-frame">
+   <WovenTrim/>
+   <WovenTrim/>
+   <div className="ig-collage">
    {posts.map(({id,type,alt})=>{
     const reel=type==='reel';
     return <a key={id} href={profile+type+'/'+id+'/'} target="_blank" rel="noopener noreferrer"
@@ -80,6 +71,7 @@ export default function InstagramJournal(){
      {reel?<span><Play size={12} fill="currentColor"/>Watch reel</span>:<Layers size={17} aria-hidden="true"/>}
     </a>
    })}
+   </div>
   </div>
  </section>
 }
