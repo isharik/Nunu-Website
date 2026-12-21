@@ -27,14 +27,30 @@ export function ContactView({care=false}:{care?:boolean}){
   {topics.map(([name,body])=><details key={name} name="help-topic"><summary>{name}<Plus size={16}/></summary><p>{body}</p></details>)}
  </section>
 }
-export default function SiteFooter({open,go}:{open:(view:ShopView)=>void;go:(id:string)=>void}){
+export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:ShopView)=>void;go:(id:string)=>void}){
  const [expanded,setExpanded]=useState<string[]>([]);
  function groupHeading(title:string){
   const active=expanded.includes(title);
   return <h3><span>{title}</span><button className="valley-toggle" aria-expanded={active}
     onClick={()=>setExpanded(groups=>groups.includes(title)?groups.filter(group=>group!==title):[...groups,title])}>{title}<span aria-hidden="true">{active?'−':'+'}</span></button></h3>
  }
- return <footer id="footer" className="valley-footer">
+ return <footer id="footer" className={luxury?'valley-footer edit-footer':'valley-footer'}>
+  {luxury?<section className="edit-service">
+   <div aria-hidden="true" className="edit-flower">
+    <svg viewBox="-24 -24 48 48" fill="none" stroke="currentColor" strokeWidth="1.2">
+     {Array.from({length:8},(_,i)=><path key={i} transform={'rotate('+i*45+')'} d="M0 -5 C-6 -10 -4 -16 0 -21 C4 -16 6 -10 0 -5Z M0 -8V-14"/>)}
+     <circle r="2.5" fill="currentColor"/>
+    </svg>
+   </div>
+   <span>Kashmir Handicrafts · Pahalgam</span>
+   <h2>The <em>Luxury</em> Edit</h2>
+   <p>Ask our team about the weave, colours or availability of a piece.</p>
+   <div className="edit-actions">
+    <a href={chat} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <ArrowUpRight size={16}/></a>
+    <button onClick={()=>open('contact')}>Contact &amp; help</button>
+   </div>
+  </section>:<>
+
   <div className="valley-signature">
    <span>Pahalgam · Kashmir</span>
    <InkHeadline as="h2" by="word" trigger="inView" duration={2400} stagger={300} ease="linear" className="footer-ink-title">Kashmir Handicrafts</InkHeadline>
@@ -56,7 +72,8 @@ export default function SiteFooter({open,go}:{open:(view:ShopView)=>void;go:(id:
     <button onClick={()=>open('care')}>Orders, delivery &amp; returns</button>
    </nav>
   </div>
-  <button className="valley-top" onClick={()=>go('home')}>Back to top <ArrowUp size={16}/></button>
+  </>}
+  <button className="valley-top" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>Back to top <span aria-hidden="true"><ArrowUp size={16}/><ArrowUp size={16}/></span></button>
   <div className="valley-colophon">
    <span>© {new Date().getFullYear()} Kashmir Handicrafts</span>
    <DesignerCredit/>
