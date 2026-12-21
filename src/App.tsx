@@ -1,3 +1,4 @@
+import InstagramJournal from './components/instagram-journal';
 import {flushSync} from 'react-dom';
 import LuxuryPage from './components/luxury-page';
 import {luxuryProducts} from './luxury';
@@ -221,6 +222,7 @@ export default function App(){
    <KashmirJournal onModalChange={setJournalOpen}/>
    <ChapterDivider number="02" label="The making" line="Before a shawl, there is a pair of hands."/>
    <Craftsmanship/>
+   <InstagramJournal/>
   </main>}
   <SiteFooter luxury={luxury} open={open} go={go}/>
   <ShopPanel openLuxury={showLuxury} closePanel={closePanel} initialQuery={searchSeed} view={view} setView={next=>{if(next!=='product')previewOrigin.current=null;setView(next)}} selected={selected} sequence={sequence} select={select} category={category} setCategory={setCategory} wishlist={wishlist} toggleWish={toggleWish} cart={cart} setCart={setCart} notify={notify} go={go} message={toast}/><CommerceFeedback/><div className={'refined-toast '+(toast?'visible':'')} role="status"><Check size={15}/><span>{toast}</span></div>
