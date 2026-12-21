@@ -1,3 +1,4 @@
+import BrandMark from '../brand-mark';
 import {productById, productPrice, money, selectionPrice, type CartItem} from '../../shop';
 import {checkoutLinks, checkoutGreeting, checkoutClosing, type CheckoutCustomer} from '../../checkout';
 import {useState, useEffect, useRef} from 'react';
@@ -32,11 +33,13 @@ type Props = {
 
 export default function ReceiptPrinter({items, customer, note}: Props) {
   const paper = useRef<HTMLDivElement>(null);
-  const [printing, setPrinting] = useState(false);
+  const [printing, setPrinting] = useState(true);
   useEffect(() => {
     const el = paper.current;
-    if (!el?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setPrinting(true);
+    if (!el?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPrinting(false);
+      return;
+    }
     const motor = el.animate(feed, {duration:1900, delay:180, fill:'backwards'});
     motor.onfinish = () => setPrinting(false);
     const finish = () => motor.finish();
@@ -91,9 +94,12 @@ export default function ReceiptPrinter({items, customer, note}: Props) {
             {note.trim() && <div className="kh-note"><b>Note for the shop</b> {note.trim()}</div>}
           </div>
           <p className="kh-entry">{checkoutClosing}</p>
-          <svg className="kh-bars" viewBox="0 0 220 24" aria-hidden="true">
-            {Array.from({length:55},(_,i)=><rect key={i} x={i*4} width={[1,2.5,1.5,3,0,2][(i*13+i*i%7)%6]} height="24" fill="currentColor"/>)}
-          </svg>
+          <div className="kh-imprint" aria-hidden="true">
+            <svg className="kh-bars" viewBox="0 0 220 24" aria-hidden="true">
+              {Array.from({length:55},(_,i)=><rect key={i} x={i*4} width={[1,2.5,1.5,3,0,2][(i*13+i*i%7)%6]} height="24" fill="currentColor"/>)}
+            </svg>
+            {!printing && <span className="kh-seal"><BrandMark/></span>}
+          </div>
         </div>
       </div>
     </div>
