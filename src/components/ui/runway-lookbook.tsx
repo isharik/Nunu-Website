@@ -454,19 +454,29 @@ export default function RunwayLookbook({
     return () => ro.disconnect()
   }, [render])
 
-  // Lock the gesture to its starting half. Left swipes use native page scroll.
+  // Only a swipe starting in the strip beside the model browses the looks.
   const verticalSwipe = React.useRef(false)
   React.useEffect(() => {
     const section = trackRef.current?.closest<HTMLElement>("#runway")
     if (!phoneMode || !section) return
-    const fullyVisible = () => {
-      const rect = trackRef.current?.getBoundingClientRect()
-      if (!rect) return false
+    const runwayReady = () => {
+      const track = trackRef.current?.getBoundingClientRect()
+      const floor = stageRef.current?.getBoundingClientRect()
+      if (!track || !floor) return false
       const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header')) || 54
       const viewport = window.visualViewport
       const top = Math.max(header, viewport?.offsetTop || 0)
       const bottom = (viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight)
-      return rect.top >= top - 8 && rect.bottom <= bottom + 8
+      // Safari's browser bars can crop the floor without hiding the models.
+      return track.top <= top + 64 && floor.top < bottom * .5 &&
+        floor.bottom > top + (bottom - top) * .65
+    }
+    const inBrowseStrip = (touch: Touch) => {
+      const floor = stageRef.current?.getBoundingClientRect()
+      if (!floor) return false
+      const x = (touch.clientX - floor.left) / floor.width
+      const y = (touch.clientY - floor.top) / floor.height
+      return x >= .72 && x <= 1 && y >= .25 && y <= .83
     }
     // Wait for the approach scroll to settle before showing the one-time cues.
     let hintTimer: number | undefined
@@ -480,7 +490,7 @@ export default function RunwayLookbook({
       if (shown) return dismiss()
       window.clearTimeout(hintTimer)
       hintTimer = window.setTimeout(() => {
-        if (!fullyVisible()) return
+        if (!runwayReady()) return
         shown = true
         hint.disconnect()
         section.setAttribute('data-gesture-hint', '')
@@ -502,13 +512,13 @@ export default function RunwayLookbook({
     }
     const begin = (event: TouchEvent) => {
       reset()
-      if (event.touches.length !== 1 || lenis?.isStopped || !fullyVisible()) return
+      if (event.touches.length !== 1 || lenis?.isStopped || !runwayReady()) return
       const touch = event.touches[0]
-      if (touch.clientX >= window.innerWidth / 2) start = touch
+      if (inBrowseStrip(touch)) start = touch
     }
     const move = (event: TouchEvent) => {
       if (!start || event.touches.length !== 1 || !event.cancelable) return
-      if (!fullyVisible()) { reset(); return }
+      if (!runwayReady()) { reset(); return }
       const finger = event.touches[0]
       const dy = start.clientY - finger.clientY
       const dx = start.clientX - finger.clientX
