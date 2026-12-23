@@ -29,16 +29,22 @@ export function ContactView({care=false}:{care?:boolean}){
   {topics.map(([name,body])=><details key={name} name="help-topic"><summary>{name}<Plus size={16}/></summary><p>{body}</p></details>)}
  </section>
 }
-function ChinarLeaf(){
- const motif=useRef<SVGSVGElement>(null);
- const visible=useInView(motif,{once:true,amount:0.35});
- return <svg ref={motif} className="valley-leaf" data-visible={visible} viewBox="0 0 120 132" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
-  <g transform="rotate(18 60 66)">
-   <path pathLength="1" d="M59 94Q47 88 25 101L29 90L15 89Q24 80 31 78Q21 66 7 61L16 58L3 42L24 46L22 37Q39 44 43 57Q46 43 31 22L46 27L46 16L52 20L61 2L68 21L77 14L75 29L89 24Q76 45 78 56Q86 42 99 36L98 46L117 40L105 58L114 62Q96 66 89 78Q100 81 105 90L90 89L94 101Q73 89 59 94Z"/>
-   <path pathLength="1" d="M53 127Q64 114 59 94Q56 68 61 13M59 94Q46 69 13 49M59 94Q75 68 108 49M59 94Q43 85 24 87M59 94Q79 85 96 87"/>
-   <path pathLength="1" strokeWidth="1" d="M58 69Q54 49 39 30M58 64Q64 49 81 33M59 45L51 30M60 41L69 31M39 71L20 62M39 71L30 49M80 71L99 62M80 71L91 50M48 90L34 95M71 90L84 95"/>
-  </g>
- </svg>
+function ChinarBackdrop(){
+ const field=useRef<HTMLDivElement>(null);
+ const visible=useInView(field,{once:true,amount:0.1});
+ return <div className="valley-canopy" ref={field} data-visible={visible} aria-hidden="true">
+  {['left','middle','right'].map(side=>
+   <svg className={'valley-leaf leaf-'+side} key={side} viewBox="-120 0 240 260" fill="none" stroke="currentColor" strokeLinejoin="round" strokeLinecap="round">
+    {[1,-1].map(direction=><g key={direction} transform={'scale('+direction+' 1)'}>
+     <path fill="currentColor" fillOpacity=".17" strokeWidth=".72" d="M0 5Q4 25 16 44L19 34Q21 54 26 61Q32 60 43 44C40 65 23 94 33 109Q46 104 55 77L58 88Q72 85 81 62L82 76Q95 77 117 61Q108 79 94 90L106 89Q85 100 83 112L96 115C81 117 60 125 53 137Q63 145 79 139L76 145Q85 148 106 143Q94 154 81 157L89 164Q75 161 64 169L70 180C43 165 22 191 0 185"/>
+     <path strokeWidth=".83" d="M0 185Q8 117 1 22M0 185C18 141 65 102 106 72M0 185Q39 152 94 148"/>
+     <path strokeWidth=".48" d="M4 133Q7 97 36 58M4 102Q5 79 19 57M3 76L12 45M8 111L9 89M17 91L30 77M25 77L27 65M18 153Q18 127 28 111M34 134Q39 127 55 90M48 120Q66 99 78 76M62 107L96 96M44 124Q59 115 81 115M32 138Q41 132 53 132M67 102L74 87M81 92L88 78M24 169Q35 153 54 144M16 175Q38 172 57 175M41 161Q58 158 74 160M62 154L78 153"/>
+     <path strokeWidth=".32" opacity=".75" d="M3 165L13 130M6 163L30 144M11 169L34 153M27 174L44 178M50 162L63 166M53 155L67 146M38 158L51 149M38 135L49 136M55 116L68 110M66 103L84 98M79 94L86 88M32 132L37 114M45 117L49 100M56 105L62 91M66 91L70 83M11 104L25 91M7 122L25 98M13 99L16 78M7 95L17 76M3 64L7 50"/>
+    </g>)}
+    <path strokeWidth="1.35" d="M0 185Q-4 225 18 253"/>
+   </svg>
+  )}
+ </div>
 }
 
 export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:ShopView)=>void;go:(id:string)=>void}){
@@ -64,8 +70,8 @@ export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:S
    </button>
   </section>:<>
 
+  <ChinarBackdrop/>
   <div className="valley-signature">
-   <ChinarLeaf/><ChinarLeaf/>
    <span>Pahalgam · Kashmir</span>
    <InkHeadline as="h2" by="word" trigger="inView" duration={2400} stagger={300} ease="linear" className="footer-ink-title">Kashmir Handicrafts</InkHeadline>
   </div>
