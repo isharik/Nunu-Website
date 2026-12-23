@@ -48,3 +48,5 @@ document.addEventListener('contextmenu', event => {
   if (event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return
   event.preventDefault()
 })
+
+import './components/collection-stripe.css';

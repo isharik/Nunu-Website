@@ -1,3 +1,4 @@
+import CollectionStripe from './collection-stripe';
 import PheranGallery from './pheran-gallery';
 import {ArrowRight,ArrowUpRight} from 'lucide-react';
 import {products,productPrice,money} from '../shop';
@@ -11,10 +12,7 @@ export default function VelvetKurtis({select,catalog,coats=false,pherans=false}:
  const items=products.filter(p=>p.category===(coats?'Jackets':'Kurtis'));
  const id=coats?'short-coats':'kurtis';
  return <section id={id} className="velvet" aria-labelledby={id+'-title'}>
-  <header className="garment-heading">
-   <span className="eyebrow">Kashmir · Embroidery</span>
-   <h2 id={id+'-title'}>{coats?'Short coats':'Long velvet kurtis'}</h2>
-  </header>
+  <CollectionStripe id={id+"-title"} title={coats?"Short coats":"Long velvet kurtis"} label="Kashmir · Embroidery"/>
   {items.slice(0,4).map(p=><button key={p.id} onClick={()=>select(products.indexOf(p))} aria-label={'View '+p.name}>
    <ProductImage src={p.image} alt={p.name} width="1024" height="1536" sizes="(max-width:700px) 46vw, 340px"/>
    <span>{p.color} <ArrowUpRight size={17}/></span>

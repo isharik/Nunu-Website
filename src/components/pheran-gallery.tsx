@@ -1,3 +1,4 @@
+import CollectionStripe from './collection-stripe';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowUpRight,ArrowRight} from 'lucide-react';
 import {products,productPrice,money} from '../shop';
@@ -39,11 +40,7 @@ export default function PheranGallery({select,catalog}:{select:(index:number)=>v
  };
  const {first,count}=position;
  return <section id="pherans" className="pheran-section" aria-labelledby="pheran-title">
-  <header className="pheran-heading">
-   <span className="eyebrow">Wool &amp; embroidery</span>
-   <h2 id="pheran-title">Kashmiri pherans</h2>
-   <p>Colour, warmth and a little of the valley.</p>
-  </header>
+  <CollectionStripe id="pheran-title" title="Kashmiri pherans" label="Wool & embroidery"/>
   <div className="pheran-browser">
   <div id="pheran-gallery" className="pheran-window" ref={viewport} tabIndex={0} role="region" aria-label="Featured pherans">
      {pieces.map(p=><button type="button" key={p.id} className="pheran-piece" onClick={()=>select(products.indexOf(p))} aria-label={'View '+p.name}>

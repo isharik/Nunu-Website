@@ -1,3 +1,4 @@
+import CollectionStripe from './collection-stripe';
 import ProductImage from './product-image';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowUpRight,ShoppingBag,Plus} from 'lucide-react';
@@ -28,9 +29,7 @@ export default function BagCollection({select,add,catalog}:{select:(i:number,sou
 
  const showCategory=category!=='All bags'&&products.filter(p=>p.subcategory===category).length>8;
  return <section id="bags" className="bag-collection" aria-labelledby="bag-title">
-  <header className="bag-introduction">
-    <div className="bag-heading"><span className="eyebrow">Kashmir, carried with you</span><h2 id="bag-title">The bag collection</h2></div>
-  </header>
+  <CollectionStripe id="bag-title" title="The bag collection" label="Kashmir, carried with you"/>
   <div className="bag-browse-bar">
     <div className="bag-category-tabs" role="group" aria-label="Bag categories">
      <span aria-hidden="true" className="bag-indicator" style={{transform:'translateX('+100*categories.indexOf(category)+'%)'}}/>

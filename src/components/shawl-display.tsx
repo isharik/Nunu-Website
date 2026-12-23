@@ -52,7 +52,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
  };
  return <section id="shawls" className="shawl-display" aria-labelledby="shawl-display-title">
   <WovenDivider/>
-  <header className="garment-heading">
+  <header className="garment-heading phone-shawl-stripe">
    <span className="eyebrow">Kashmir &middot; Weaves</span>
    <h2 id="shawl-display-title">Shawls &amp; wraps</h2>
   </header>

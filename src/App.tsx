@@ -13,6 +13,7 @@ import SiteNavigation from './components/site-navigation';
 import VelvetKurtis from './components/velvet-kurtis';
 import BagCollection from './components/bag-collection';
 import SiteFooter from './components/site-footer';
+import CollectionStripe from './components/collection-stripe';
 import ChapterDivider from './components/chapter-divider';
 import {KashmirJournal,Craftsmanship} from './components/kashmir-journal';
 import ShopPanel,{type ShopView} from './components/shop-panel';
@@ -213,7 +214,7 @@ export default function App(){
   <SiteNavigation luxury={luxury} bagCount={total} savedCount={wishlist.length} catalog={catalog} select={select} go={go} open={open} mobile={mobileNavOpen} onMobileChange={next=>{if(next)guardPhoneBack();setMobileNavOpen(next)}} search={query=>{setSearchSeed(query);setCategory('All pieces');open('search')}}/>
   {luxury?<LuxuryPage bag={()=>open('bag')} count={total} piece={piece} show={showLuxury} close={dismissPiece} add={(article,size)=>{quickAdd(article,size);if(previewOrigin.current){previewOrigin.current=null;history.replaceState({phoneBoundary:true},"","?collection=luxury");setPiece(undefined);return}history.replaceState({},"","?collection=luxury");setPiece(undefined)}}/>:<main id="main">
    <HeroSlideshow go={go}/>
-   <section id="runway" className="runway-section" aria-label="Modeled suit collection"><div className="chapter-heading"><span>The suit collection</span><span>Scroll through the looks</span><button onClick={()=>go('shawls')}>Shawls &amp; wraps</button></div><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="Florals in motion" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
+   <section id="runway" className="runway-section" aria-label="Modeled suit collection"><CollectionStripe id="florals-title" label="The suit collection" title="Florals in motion" action={<button onClick={()=>go('shawls')} aria-label="Go to Shawls and wraps"><span>Shawls &amp; wraps</span><span aria-hidden="true">↘</span></button>}/><RunwayLookbook looks={looks} loop={false} height="calc(100svh - var(--header))" title="" blurb="Cotton, white Aari work and eight colours. Explore the embroidery, the borders and the drape." fontSrc={null} tabs={[]} nav={[]} onShopLook={i=>select(products.indexOf(runwayProducts[i]))} ctaLabel="View this piece" onIndexChange={setActiveLook} scrollPerLook={.65}/><div className="runway-bottom"><span>{runwayProducts[activeLook].name}</span><button className="text-link" onClick={()=>catalog('Suits')}>View all pieces</button><span>Eight looks · Cotton Aari work</span></div></section>
    <ShawlDisplay select={select} catalog={()=>catalog('Shawls')}/>
    <VelvetKurtis select={select} catalog={()=>catalog('Kurtis')}/>
    <VelvetKurtis coats select={select} catalog={()=>catalog('Jackets')}/>

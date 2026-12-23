@@ -468,7 +468,8 @@ export default function RunwayLookbook({
       const top = Math.max(header, viewport?.offsetTop || 0)
       const bottom = (viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight)
       // Safari's browser bars can crop the floor without hiding the models.
-      return track.top <= top + 64 && floor.top < bottom * .5 &&
+      const titleHeight = section.querySelector('.collection-stripe')?.getBoundingClientRect().height ?? 56
+      return track.top <= top + titleHeight + 48 && floor.top < bottom * .6 &&
         floor.bottom > top + (bottom - top) * .65
     }
     const inBrowseStrip = (touch: Touch) => {
@@ -772,7 +773,7 @@ export default function RunwayLookbook({
               <span className="runway-look-cue"><i/><i/><i/></span>
             </div>}
             <div className="rwl-copy">
-              <h2 className="rwl-title rwl-cap">{title}</h2>
+              {title&&<h2 className="rwl-title rwl-cap">{title}</h2>}
               {blurb && <p className="rwl-blurb">{blurb}</p>}
             </div>
             <div className="rwl-floor" ref={stageRef}>
