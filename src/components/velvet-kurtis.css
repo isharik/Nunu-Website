@@ -41,16 +41,10 @@
  content:"";position:absolute;bottom:0;left:6%;width:88%;height:1px;
  background:linear-gradient(90deg,transparent,#b59c6b66 20%,#aa8751 50%,#b59c6b66 80%,transparent)
 }
-.velvet::before{
- content:"";position:absolute;bottom:-4px;left:50%;z-index:1;
- width:30px;height:9px;transform:translateX(-50%);
- background:radial-gradient(ellipse 14px 4px at center,#aa8751 12%,transparent 20% 78%,#b79a62 84% 94%,transparent 100%),var(--paper,#faf9f5);
- border-radius:50%
-}
 
 @media(min-width:1001px){
 
- :is(#shawls,#kurtis,#short-coats,#pherans){scroll-margin-top:calc(-1 * var(--header));min-height:100dvh}
+ :is(#shawls,#kurtis,#short-coats,#pherans){min-height:100dvh}
  .velvet{align-content:center;padding-block:clamp(42px,7dvh,92px);gap:clamp(20px,3dvh,40px)}
  #kurtis{grid-template-columns:repeat(2,minmax(0,min(31vw,52dvh,520px)))}
  #kurtis>button img{height:clamp(280px,min(56dvh,100dvh - 368px),640px)}
