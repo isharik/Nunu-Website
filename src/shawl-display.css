@@ -144,7 +144,6 @@
  height:18px;line-height:0;
  background:linear-gradient(#e7e5df,#fcfcfb);
 }
-.shawl-stage + .shawl-transition{background:linear-gradient(#fcfcfb,#fbf9f4)}
 .shawl-transition svg{display:block;opacity:.77;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 @media(min-width:1001px){
  .shawl-intro{width:29%;padding:clamp(40px,6svh,70px) 0 42px 4%}
@@ -358,7 +357,6 @@
   background:linear-gradient(100deg,#f5f4eb 0%,#fcfcfb 36%);
  }
  .shawl-display>.shawl-transition{grid-column:1/-1;grid-row:1}
- .shawl-display>.shawl-transition:last-child{grid-row:6}
  .shawl-display>.garment-heading{grid-area:3/2;padding:0;text-align:left}
  .shawl-display>.garment-heading .eyebrow{display:flex;align-items:center;gap:15px;letter-spacing:.19em}
  .shawl-display>.garment-heading .eyebrow:before{content:"";width:40px;height:1px;background:#ae8b52}

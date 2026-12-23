@@ -2,29 +2,33 @@
 :is(#runway,#kurtis,#short-coats,#pherans,#bags)>.collection-stripe{
  position:relative;isolation:isolate;grid-column:1/-1;text-align:center;
  display:flex;flex-direction:column;align-items:center;justify-content:center;
- gap:5px;min-height:104px;width:100%;margin:0;padding:18px 16px;color:#304536
+ gap:5px;min-height:104px;width:100%;margin:0;padding:18px 16px;color:#393731
 }
 
-/* Let the thread fade into an unpatterned centre behind the type. */
-#runway{--thread:#955340;--cloth:#f6eee9}
-#kurtis{--thread:#774667;--cloth:#f3edf0}
-#short-coats{--thread:#49556a;--cloth:#edf0f3}
-#pherans{--thread:#536245;--cloth:#eff1ea}
-#bags{--thread:#855729;--cloth:#f5efe5}
+/* Sample only the embroidery. Keep the edges tonal and the centre clear for type. */
+#runway{--detail:url('/images/thumbs/cotton-suits/cs-003-front.webp');--crop:420%;--x:47%;--y:27%;--tone:invert(1)}
+#kurtis{--detail:url('/images/thumbs/kurti-forest-only.webp');--crop:270%;--x:50%;--y:22%;--tone:invert(1)}
+#short-coats{--detail:url('/images/thumbs/short-coat-1-only.webp');--crop:210%;--x:50%;--y:42%;--tone:invert(1)}
+#pherans{--detail:url('/images/thumbs/dec23/ph-003-garment.webp');--crop:410%;--x:50%;--y:11%;--tone:invert(1)}
+#bags{--detail:url('/images/thumbs/bags/bag-001-cutout.webp');--crop:150%;--x:50%;--y:48%;--tone:invert(0)}
 .stripe-weave{
  position:absolute;inset-block:0;left:50%;transform:translateX(-50%);width:100vw;
- z-index:-1;pointer-events:none;display:flex;justify-content:space-between;
- background:var(--cloth);color:var(--thread);border-block:1px solid #695a431a
+ z-index:-1;pointer-events:none;overflow:hidden;isolation:isolate;
+ background:#efede7;border-block:1px solid #695a431a
 }
-.stripe-weave svg{
- width:min(32vw,500px);height:100%;opacity:.24;
- mask-image:linear-gradient(to right,#000,transparent 98%)
+.stripe-weave::before,.stripe-weave::after{
+ content:"";position:absolute;inset-block:0;width:min(30vw,320px);
+ background:var(--detail) no-repeat var(--x) var(--y) / var(--crop) auto;
+ filter:grayscale(1) var(--tone) contrast(1.35) sepia(.3);
+ mix-blend-mode:multiply;opacity:.16;
+ mask-image:linear-gradient(90deg,#000, #000b 40%,transparent 98%)
 }
-.stripe-weave svg:last-child{transform:scaleX(-1)}
-#runway .stripe-weave svg:last-child{opacity:.11}
+.stripe-weave::before{left:0}
+.stripe-weave::after{right:0;transform:scaleX(-1)}
+#runway .stripe-weave::after{opacity:.08}
 
 .collection-stripe-label{
- display:flex;align-items:center;gap:9px;font-size:10px;font-weight:600;line-height:1.4;letter-spacing:.15em;text-transform:uppercase;color:var(--thread)
+ display:flex;align-items:center;gap:9px;font-size:10px;font-weight:600;line-height:1.4;letter-spacing:.15em;text-transform:uppercase;color:#685d4e
 }
 .collection-stripe h2{
  font:400 clamp(30px,2.8vw,43px)/1.12 'Cormorant Garamond',serif;
@@ -53,7 +57,7 @@
 
 .collection-stripe-action{position:absolute;right:var(--edge,5vw);top:50%;transform:translateY(-50%)}
 .collection-stripe-action button{
- min-height:44px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:550;color:#384d3b
+ min-height:44px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:550;color:#474236
 }
 .collection-stripe-action svg{flex:none}
 @media(prefers-reduced-motion:no-preference){
@@ -65,8 +69,8 @@
 }
 @media(max-width:760px){
  #shawls{scroll-margin-top:0}
- .stripe-weave svg{width:24vw}
- #runway .stripe-weave svg{opacity:.12}
+ .stripe-weave::before,.stripe-weave::after{width:clamp(114px,26vw,180px);opacity:.12;mask-image:linear-gradient(90deg,#000,transparent 82%)}
+ #runway .stripe-weave::before{opacity:.07}
  #runway>.collection-stripe{
   padding-inline:6vw 5vw;gap:0 8px;display:grid;grid-template-columns:1fr auto;
   align-content:center;text-align:left;row-gap:5px

@@ -89,6 +89,5 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
 
    <div className="shawl-selection-tray"><button type="button" className="shawl-near-selection" style={marker} onClick={()=>open(selected)}><span className="shawl-seal" aria-hidden="true"><Check size={12}/></span><span className="shawl-seal-copy"><strong>{["Gold","Wine","Brown"][selected]}</strong></span></button></div>
   </div>
-  <WovenDivider/>
  </section>;
 }
