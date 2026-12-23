@@ -459,6 +459,15 @@ export default function RunwayLookbook({
   React.useEffect(() => {
     const section = trackRef.current?.closest<HTMLElement>("#runway")
     if (!phoneMode || !section) return
+    const fullyVisible = () => {
+      const rect = trackRef.current?.getBoundingClientRect()
+      if (!rect) return false
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header')) || 54
+      const viewport = window.visualViewport
+      const top = Math.max(header, viewport?.offsetTop || 0)
+      const bottom = (viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight)
+      return rect.top >= top - 8 && rect.bottom <= bottom + 8
+    }
     // Wait for the approach scroll to settle before showing the one-time cues.
     let hintTimer: number | undefined
     let shown = false
@@ -471,6 +480,7 @@ export default function RunwayLookbook({
       if (shown) return dismiss()
       window.clearTimeout(hintTimer)
       hintTimer = window.setTimeout(() => {
+        if (!fullyVisible()) return
         shown = true
         hint.disconnect()
         section.setAttribute('data-gesture-hint', '')
@@ -492,12 +502,13 @@ export default function RunwayLookbook({
     }
     const begin = (event: TouchEvent) => {
       reset()
-      if (event.touches.length !== 1 || lenis?.isStopped) return
+      if (event.touches.length !== 1 || lenis?.isStopped || !fullyVisible()) return
       const touch = event.touches[0]
       if (touch.clientX >= window.innerWidth / 2) start = touch
     }
     const move = (event: TouchEvent) => {
       if (!start || event.touches.length !== 1 || !event.cancelable) return
+      if (!fullyVisible()) { reset(); return }
       const finger = event.touches[0]
       const dy = start.clientY - finger.clientY
       const dx = start.clientX - finger.clientX
@@ -747,14 +758,8 @@ export default function RunwayLookbook({
         <div className="rwl-body">
           <div className="rwl-stage">
             {phoneMode && <div className="runway-gestures" aria-hidden="true">
-              <svg viewBox="0 0 24 56">
-                <path d="M8 10l4-4 4 4M8 46l4 4 4-4"/>
-                <g><rect x="5" y="19" width="14" height="18" rx="2"/><path d="M8 24h8M8 28h8M8 32h5"/></g>
-              </svg>
-              <svg viewBox="0 0 24 56">
-                <path d="M8 10l4-4 4 4M8 46l4 4 4-4"/>
-                <g><path d="M7 17h10M7 39h10M9 20q3 5 6 0l6 3-2 5-3-1 1 9H7l1-9-3 1-2-5Z"/></g>
-              </svg>
+              <span className="runway-page-cue"><i/></span>
+              <span className="runway-look-cue"><i/><i/><i/></span>
             </div>}
             <div className="rwl-copy">
               <h2 className="rwl-title rwl-cap">{title}</h2>

@@ -24,8 +24,10 @@
  .kh-loop{transform-box:view-box;transform-origin:center}
  .kh-medallion{animation:none}
  .kh-refresh{height:100dvh;animation:kh-veil .18s .98s ease-out forwards}
- body>.kh-refresh{animation:none}
+ body>.kh-refresh{animation:kh-veil .18s .84s ease-out forwards}
  @media(prefers-reduced-motion:no-preference){
   #root .kh-loop{animation-delay:-.18s}
  }
 }
+
+@media(prefers-reduced-motion:reduce){.kh-refresh{animation:none}}

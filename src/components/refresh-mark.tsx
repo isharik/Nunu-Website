@@ -6,14 +6,20 @@ export default function RefreshMark({luxury=false,onStart}:{luxury?:boolean;onSt
  const [pending,setPending]=useState(false);
  useEffect(()=>{
   if(!pending)return;
-  const timer=window.setTimeout(()=>window.location.reload(),180);
-  return ()=>window.clearTimeout(timer);
+  // Let the medallion paint, then return home without restarting the mobile app.
+  const frame=requestAnimationFrame(()=>{
+   window.scrollTo({top:0,behavior:'instant'});
+   window.dispatchEvent(new Event('kh-home-refresh'));
+  });
+  const timer=window.setTimeout(()=>setPending(false),1100);
+  return ()=>{cancelAnimationFrame(frame);window.clearTimeout(timer)};
  },[pending]);
  return <><a href={luxury?'?collection=luxury':'#home'} className={luxury?'lx-refresh':'heritage-nav-brand'}
   aria-label={luxury?'Refresh the Luxury Edit':'Refresh Kashmir Handicrafts home'}
   onClick={event=>{
    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    event.preventDefault();
+   if(pending)return;
    onStart();
    const url=new URL(window.location.href);
    url.hash='';
