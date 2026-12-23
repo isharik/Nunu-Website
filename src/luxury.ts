@@ -55,7 +55,24 @@ luxuryProducts.push(...lightPieces,...coats.map(([id,color,description])=>({
  image:'/images/luxury/'+id.toLowerCase()+'.webp',garmentImage:'/images/luxury/'+id.toLowerCase()+'-only.webp',description,
  detail:'Count',mrp:4500,price:3375
 })));
-export const lightGroupFor=(item:Product)=>lightGroups.find(g=>g.name===item.subcategory);
+const newKaniGroups = [
+ {name:'Kashmiri Kani fine wool shawl',title:'Kani · Fine wool',detail:'Fine wool',mrp:6500,price:5000,variants:[
+  ['LX-025','Rose','Rose and ivory motifs form a diamond lattice, framed by intricate woven borders.'],
+  ['LX-026','Saffron','Golden lattice motifs cover a deep wine ground within finely patterned borders.'],
+  ['LX-027','Sage','Rows of rose-toned paisleys cover a pale sage ground, enclosed by woven borders.']
+ ]},
+ {name:'Kashmiri Kani all-over fine wool shawl',title:'Kani · All over',detail:'Fine wool',mrp:6000,price:4500,variants:[
+  ['LX-021','Black','Small multicoloured floral motifs cover a black centre between paisley panels and striped ends.'],
+  ['LX-022','Fuchsia','An all-over floral field in vivid pink is framed by woven paisley panels and striped ends.'],
+  ['LX-023','Ivory','Fine floral motifs cover an ivory centre, framed by muted paisley panels and striped ends.'],
+  ['LX-024','Crimson','Tonal flowers cover a crimson centre within rich woven borders and striped ends.']
+ ]}
+] as const;
+luxuryProducts.push(...newKaniGroups.flatMap(group=>group.variants.map(([id,color,description])=>({
+ id,category:'Shawls',subcategory:group.name,name:color+' '+group.name,color,description,
+ detail:group.detail,mrp:group.mrp,price:group.price,image:'/images/luxury/'+id.toLowerCase()+'.webp'
+}))));
+export const lightGroupFor=(item:Product)=>[...lightGroups,...newKaniGroups].find(g=>g.name===item.subcategory);
 
 // Sort whole sections by peak selling price. Equal prices retain catalogue order.
 export const luxurySections = [...new Set(luxuryProducts.map(p=>p.subcategory))]

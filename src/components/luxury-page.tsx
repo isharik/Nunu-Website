@@ -10,6 +10,13 @@ type Props={piece?:string;show:(id:string)=>void;close:()=>void;bag:()=>void;cou
 // Match the studio edges in the card, preview and zoom. Portrait originals
 // exported from 3:4 to 2:3 have a 5.56% matte at each end.
 const studios:Record<string,[string,boolean]>={
+ 'LX-021':['#fff',false],
+ 'LX-022':['#fff',false],
+ 'LX-023':['#fff',false],
+ 'LX-024':['#fff',false],
+ 'LX-025':['#fff',false],
+ 'LX-026':['#fff',false],
+ 'LX-027':['#fff',false],
  'LX-018':['#fff',false],
  'LX-019':['#fff',false],
  'LX-020':['#fff',false],

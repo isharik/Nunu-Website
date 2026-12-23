@@ -30,3 +30,7 @@ The shawl display uses public/images/shawl-studio.avif (1672 x 941, 195840 bytes
 The desktop selection seal is placed in the clear floor beneath each selected textile. It is hidden on phones, where the named selection controls remain visible. The photograph fades into the section background below the fringe.
 
 The current six-step film is shawl-journey-six-steps-v2.mp4. The repeated 1.5 seconds at the beginning of the fourth scene have been removed (36 frames from the prior film, beginning at frame 754). The fifth and sixth captions now begin at 39.9 and 44 seconds. The revised film remains a continuous silent loop.
+
+## Fine-wool Kani additions
+
+LX-021 through LX-024 are the four client-supplied all-over fine-wool Kani shawls, selling at INR 4500 with MRP INR 6000. LX-025 through LX-027 are the three fine-wool Kani shawls, selling at INR 5000 with MRP INR 6500. Each has a generated studio front based on its individual supplied photograph, with 900px WebP, 480px thumbnail and six on-demand zoom tiles. Generated studio images can vary in fine weave details. Source photos are retained in the local work/kani-new folder.
