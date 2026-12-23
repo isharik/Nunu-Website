@@ -31,13 +31,13 @@ export default function PheranGallery({select,catalog}:{select:(index:number)=>v
   viewport.current!.scrollTo({left:(first+direction)*step});
  };
  const {first,count}=position;
- const end=Math.min(first+count,pieces.length);
  return <section id="pherans" className="pheran-section" aria-labelledby="pheran-title">
   <header className="pheran-heading">
    <span className="eyebrow">Wool &amp; embroidery</span>
    <h2 id="pheran-title">Kashmiri pherans</h2>
    <p>Colour, warmth and a little of the valley.</p>
   </header>
+  <div className="pheran-browser">
   <div id="pheran-gallery" className="pheran-window" ref={viewport} tabIndex={0} role="region" aria-label="Featured pherans">
      {pieces.map(p=><button type="button" key={p.id} className="pheran-piece" onClick={()=>select(products.indexOf(p))} aria-label={'View '+p.name}>
       <div className="pheran-photo"><ProductImage src={p.image} alt={p.name} width="1024" height="1536" sizes="(max-width:700px) 46vw, 260px"/></div>
@@ -52,8 +52,8 @@ export default function PheranGallery({select,catalog}:{select:(index:number)=>v
   </div>
   <div className="pheran-controls">
    <button type="button" aria-label="Previous pheran" aria-controls="pheran-gallery" disabled={first===0} onClick={()=>move(-1)}><ArrowLeft size={18}/></button>
-   <span aria-live="polite">{first+1===end?end:first+1+'\u2013'+end} of {pieces.length}</span>
    <button type="button" aria-label="Next pheran" aria-controls="pheran-gallery" disabled={first+count>pieces.length} onClick={()=>move(1)}><ArrowRight size={18}/></button>
+  </div>
   </div>
  </section>;
 }

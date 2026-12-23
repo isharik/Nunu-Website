@@ -1,6 +1,8 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App';
+import {BrandIntro} from './components/refresh-mark';
+import './refresh-mark.css';
 import './styles.css';
 import '@fontsource-variable/manrope';
 import '@fontsource/cormorant-garamond/400.css';
@@ -9,7 +11,7 @@ import './edition.css';
 import './journal.css';
 import './atelier.css';
 import './shawl-film.css';
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App/><BrandIntro/></React.StrictMode>);
 import './navigation.css';
 import './size-guide.css';
 import './warm-navigation.css';

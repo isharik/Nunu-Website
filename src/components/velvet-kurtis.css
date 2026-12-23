@@ -35,3 +35,17 @@
 .product-modal :is([data-category=Pherans],[data-shawl^="DF-"],[data-shawl^="DW-"]) :is(.gallery-main,.refined-gallery,.angle-gallery-footer){background:#fff!important}
 
 .refined-product:is([data-shawl^="DF-"],[data-shawl^="DW-"]){--shawl-paper:#fff}
+
+/* A fine brass seam between garment collections. */
+.velvet{position:relative;border-bottom:0;padding-block:clamp(44px,5.5vw,84px)}
+#short-coats{background:#f6f5ef}
+.velvet::after{
+ content:"";position:absolute;bottom:0;left:6%;width:88%;height:1px;
+ background:linear-gradient(90deg,transparent,#b59c6b66 20%,#aa8751 50%,#b59c6b66 80%,transparent)
+}
+.velvet::before{
+ content:"";position:absolute;bottom:-4px;left:50%;z-index:1;
+ width:30px;height:9px;transform:translateX(-50%);
+ background:radial-gradient(ellipse 14px 4px at center,#aa8751 12%,transparent 20% 78%,#b79a62 84% 94%,transparent 100%),var(--paper,#faf9f5);
+ border-radius:50%
+}

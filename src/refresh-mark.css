@@ -1,0 +1,21 @@
+.lx-refresh{display:grid;place-items:center;justify-self:start;min-width:44px;min-height:44px}
+.kh-refresh{
+ position:fixed;z-index:2147483646;inset:0;display:grid;place-items:center;margin:auto;
+ width:100%;height:100%;max-width:none;max-height:none;
+ padding:0;border:0;border-radius:0;box-shadow:none;outline:none;
+ background:#faf8f2;overflow:hidden;overscroll-behavior:none;touch-action:none
+}
+.kh-medallion{display:grid;place-items:center;width:clamp(124px,15vw,162px);aspect-ratio:1}
+.kh-medallion>svg{grid-area:1/1}
+.kh-medallion .kh-thread{width:100%;height:100%;color:#997238}
+.kh-medallion .brand-mark{width:48%;height:auto;transform:translateX(-2%);filter:none}
+.kh-medallion .brand-mark path{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+.kh-loop{transform-origin:72px 72px}
+@media(prefers-reduced-motion:no-preference){
+ .kh-refresh{animation:kh-veil .21s .84s ease-out forwards}
+ .kh-loop{animation:kh-turn 1.05s linear infinite}
+ .kh-medallion{animation:kh-settle .36s cubic-bezier(.22,1,.36,1) both}
+}
+@keyframes kh-veil{to{opacity:0;visibility:hidden}}
+@keyframes kh-turn{to{transform:rotate(360deg)}}
+@keyframes kh-settle{from{transform:scale(.9)}to{transform:scale(1)}}

@@ -10,7 +10,7 @@
 .pheran-window{
  --columns:5;display:grid;grid-auto-flow:column;gap:var(--pheran-gap);
  grid-auto-columns:calc((100% + var(--pheran-gap))/var(--columns) - var(--pheran-gap));
- width:min(92%,1490px);margin:auto;overflow-x:auto;scroll-snap-type:x mandatory;
+ width:100%;margin:auto;overflow-x:auto;scroll-snap-type:x mandatory;
  scrollbar-width:none;overscroll-behavior-x:contain;outline-offset:-3px
 }
 .pheran-window::-webkit-scrollbar{display:none}
@@ -19,7 +19,7 @@
 .pheran-piece{text-align:left;display:flex;flex-direction:column}
 .pheran-photo{width:100%}
 .pheran-photo{overflow:hidden;border-radius:7px;background:white;border:1px solid #ab9b7921}
-.pheran-photo img{display:block;width:100%;height:clamp(280px,28vw,380px);object-fit:contain;background:#fff}
+.pheran-photo img{display:block;width:100%;height:var(--photo-height);object-fit:contain;background:#fff}
 .pheran-piece-name{display:flex;align-items:flex-start;width:100%;justify-content:space-between;gap:10px;font:400 clamp(19px,1.7vw,25px)/1.12 'Cormorant Garamond',serif;min-height:2.24em;margin:12px 0 8px;padding-inline:1px}
 .pheran-piece-name svg{flex-shrink:0;margin-top:3px}
 .pheran-piece-price{display:flex;align-items:center;margin-top:auto;gap:8px;font-size:14px;white-space:nowrap;padding:0 1px 4px}
@@ -33,8 +33,13 @@
  font:500 clamp(22px,2vw,32px)/1.1 'Cormorant Garamond',serif
 }
 .pheran-more .eyebrow{font:600 10px/1.4 'Manrope Variable',sans-serif;letter-spacing:.13em;color:#785925}
-.pheran-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:22px}
-.pheran-controls span{font-size:13px;font-variant-numeric:tabular-nums;width:78px;text-align:center}
+.pheran-browser{
+ position:relative;--photo-height:clamp(280px,28vw,380px);
+ width:min(92%,calc(100% - 124px),1490px);margin:auto
+}
+.pheran-controls button{position:absolute;top:calc(var(--photo-height) / 2 - 21px)}
+.pheran-controls button:first-child{right:calc(100% + 10px)}
+.pheran-controls button:last-child{left:calc(100% + 10px)}
 .pheran-controls button,.pheran-more svg{display:grid;place-items:center;width:44px;height:44px;border:1px solid #a88b5480;border-radius:50%;background:#fff}
 .pheran-more svg{padding:10px}
 .pheran-controls button:disabled{opacity:.38;cursor:default}
@@ -45,6 +50,9 @@
 @media(prefers-reduced-motion:no-preference){
  .pheran-window{scroll-behavior:smooth}
  .pheran-photo img{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+ .pheran-controls button:enabled:hover svg{translate:2px 0}
+ .pheran-controls button:first-child:enabled:hover svg{translate:-2px 0}
+ .pheran-controls button svg{transition:translate .2s ease-out}
  .pheran-controls button,.pheran-more svg{transition:background-color .2s,color .2s}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.pheran-piece:hover img{transform:scale(1.025)}}
@@ -61,4 +69,8 @@
  .pheran-piece-price{gap:4px;font-size:13px;flex-wrap:wrap}
  .pheran-piece-price small{font-size:9px;padding:2px 4px}
  .pheran-piece-price del{font-size:9px}
+}
+@media(max-width:760px), (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:500px){
+ .pheran-browser{width:92%}
+ .pheran-controls{display:none}
 }

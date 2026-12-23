@@ -29,14 +29,15 @@ export function ContactView({care=false}:{care?:boolean}){
   {topics.map(([name,body])=><details key={name} name="help-topic"><summary>{name}<Plus size={16}/></summary><p>{body}</p></details>)}
  </section>
 }
-function PaisleyThread(){
+function ChinarLeaf(){
  const motif=useRef<SVGSVGElement>(null);
  const visible=useInView(motif,{once:true,amount:0.35});
- return <svg ref={motif} className="valley-thread" data-visible={visible} viewBox="0 0 240 180" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-  <path pathLength="1" d="M5 175C87 158 18 66 97 29C144 7 202 29 191 63C184 86 149 76 161 57C166 49 176 54 173 60C159 36 123 61 130 100C142 163 68 182 5 175Z"/>
-  <path pathLength="1" d="M27 169C89 143 32 68 104 36C137 21 180 32 182 52M150 43C104 55 130 107 117 131C103 156 66 165 27 169"/>
-  <path pathLength="1" d="M49 159C125 122 57 94 111 48M78 137Q85 113 67 100Q60 121 78 137M91 116Q115 108 111 84Q89 95 91 116M88 91Q92 75 81 68Q74 81 88 91M11 156C39 134 18 70 63 37Q86 19 96 5M103 167C169 145 122 90 201 88Q223 87 233 72"/>
-  <path d="M18 165C70 129 16 68 93 23M61 170Q136 159 136 108" strokeDasharray="1 5" strokeWidth="2"/>
+ return <svg ref={motif} className="valley-leaf" data-visible={visible} viewBox="0 0 120 132" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
+  <g transform="rotate(18 60 66)">
+   <path pathLength="1" d="M59 94Q47 88 25 101L29 90L15 89Q24 80 31 78Q21 66 7 61L16 58L3 42L24 46L22 37Q39 44 43 57Q46 43 31 22L46 27L46 16L52 20L61 2L68 21L77 14L75 29L89 24Q76 45 78 56Q86 42 99 36L98 46L117 40L105 58L114 62Q96 66 89 78Q100 81 105 90L90 89L94 101Q73 89 59 94Z"/>
+   <path pathLength="1" d="M53 127Q64 114 59 94Q56 68 61 13M59 94Q46 69 13 49M59 94Q75 68 108 49M59 94Q43 85 24 87M59 94Q79 85 96 87"/>
+   <path pathLength="1" strokeWidth="1" d="M58 69Q54 49 39 30M58 64Q64 49 81 33M59 45L51 30M60 41L69 31M39 71L20 62M39 71L30 49M80 71L99 62M80 71L91 50M48 90L34 95M71 90L84 95"/>
+  </g>
  </svg>
 }
 
@@ -64,7 +65,7 @@ export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:S
   </section>:<>
 
   <div className="valley-signature">
-   <PaisleyThread/><PaisleyThread/>
+   <ChinarLeaf/><ChinarLeaf/>
    <span>Pahalgam · Kashmir</span>
    <InkHeadline as="h2" by="word" trigger="inView" duration={2400} stagger={300} ease="linear" className="footer-ink-title">Kashmir Handicrafts</InkHeadline>
   </div>
