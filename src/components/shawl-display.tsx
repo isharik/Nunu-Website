@@ -52,6 +52,10 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
  };
  return <section id="shawls" className="shawl-display" aria-labelledby="shawl-display-title">
   <WovenDivider/>
+  <header className="garment-heading">
+   <span className="eyebrow">Kashmir &middot; Weaves</span>
+   <h2 id="shawl-display-title">Shawls &amp; wraps</h2>
+  </header>
   <div className="shawl-stage">
    <div className="shawl-visual" ref={visual} data-piece={current.position}>
    <ProductImage className="shawl-still-life" src="/images/shawl-studio-new.webp" alt="Golden Kani, wine Kani and brown woolen shawls draped across white plinths" sizes="(max-width: 1000px) 100vw, 64vw" width="1672" height="941"/>
@@ -71,8 +75,6 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
 
    </div>
    <div className="shawl-intro">
-    <span className="eyebrow">Shawls &amp; wraps</span>
-    <h2 id="shawl-display-title">The shawl<br/> collection.</h2>
     <p>Kani patterns. Soft wool.<br className="shawl-desktop-break"/> Shawls for every day.</p>
    <button type="button" className="shawl-selected" onClick={()=>open(selected)} aria-live="polite">
     <span key={current.name}><span className="shawl-selection-label"><Check size={12}/> Selected shawl</span>{current.name}<small style={{whiteSpace:'pre-line'}}>{current.detail}</small></span><ArrowUpRight size={20}/>

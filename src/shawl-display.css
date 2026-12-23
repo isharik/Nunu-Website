@@ -335,3 +335,14 @@
 
 .shawl-display .shawl-still-life{mix-blend-mode:multiply;mask-image:none}
 .shawl-display .shawl-stage{background:#fcfcfb}
+
+.shawl-display>.garment-heading{padding:clamp(24px,4svh,48px) 16px 0}
+@media(min-width:1001px){
+ .shawl-display .shawl-stage{height:clamp(440px,calc(100dvh - 220px),790px)}
+ .shawl-stage .shawl-intro>p{font:400 clamp(22px,2vw,34px)/1.18 'Cormorant Garamond',serif;color:#243f2e;margin:0}
+}
+@media(max-width:1000px){
+ .shawl-display{display:grid;align-content:center;min-height:calc(100svh - var(--header))}
+ .shawl-display .shawl-stage{min-height:0;padding-block:22px 36px}
+ .shawl-display .shawl-visual{max-width:96vw}
+}

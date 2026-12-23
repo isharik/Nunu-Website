@@ -11,15 +11,17 @@ export default function VelvetKurtis({select,catalog,coats=false,pherans=false}:
  const items=products.filter(p=>p.category===(coats?'Jackets':'Kurtis'));
  const id=coats?'short-coats':'kurtis';
  return <section id={id} className="velvet" aria-labelledby={id+'-title'}>
-  <header>
+  <header className="garment-heading">
    <span className="eyebrow">Kashmir · Embroidery</span>
    <h2 id={id+'-title'}>{coats?'Short coats':'Long velvet kurtis'}</h2>
-   <button onClick={catalog}>View all {coats?'short coats':'kurtis'} <ArrowRight size={17}/></button>
   </header>
   {items.map(p=><button key={p.id} onClick={()=>select(products.indexOf(p))} aria-label={'View '+p.name}>
    <ProductImage src={p.image} alt={p.name} width="1024" height="1536" sizes="(max-width:700px) 46vw, 340px"/>
    <span>{p.color} <ArrowUpRight size={17}/></span>
    <strong>{productPrice(p)}</strong> {p.mrp&&<del>MRP {money(p.mrp)}</del>}
   </button>)}
+  <div className="garment-action">
+   <button type="button" onClick={catalog}>View all {coats?'short coats':'kurtis'} <ArrowRight size={17}/></button>
+  </div>
  </section>
 }

@@ -1,11 +1,18 @@
 import {useEffect,useRef,useState} from 'react';
-import {ArrowUpRight,ArrowRight,ArrowLeft} from 'lucide-react';
+import {ArrowUpRight,ArrowRight} from 'lucide-react';
 import {products,productPrice,money} from '../shop';
 import ProductImage from './product-image';
 import './pheran-gallery.css';
 
 const featured=['PH-001','PH-003','PH-006','PH-007','PH-010','PH-011','PH-013','PH-017','PH-018','PH-019'];
 const pieces=featured.map(id=>products.find(p=>p.id===id)!);
+
+function PheranArrow(){
+ return <svg viewBox="0 0 48 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <path d="M7 16H43M31 6Q34 13 43 16Q34 19 31 26"/>
+  <path d="M18 16Q9 16 4 9Q14 9 18 16ZM18 16Q9 16 4 23Q14 23 18 16Z" stroke="#a3854e" strokeWidth="1.3"/>
+ </svg>
+}
 
 export default function PheranGallery({select,catalog}:{select:(index:number)=>void;catalog:()=>void}){
  const viewport=useRef<HTMLDivElement>(null);
@@ -51,8 +58,8 @@ export default function PheranGallery({select,catalog}:{select:(index:number)=>v
    </button>
   </div>
   <div className="pheran-controls">
-   <button type="button" aria-label="Previous pheran" aria-controls="pheran-gallery" disabled={first===0} onClick={()=>move(-1)}><ArrowLeft size={18}/></button>
-   <button type="button" aria-label="Next pheran" aria-controls="pheran-gallery" disabled={first+count>pieces.length} onClick={()=>move(1)}><ArrowRight size={18}/></button>
+   <button type="button" aria-label="Previous pheran" aria-controls="pheran-gallery" disabled={first===0} onClick={()=>move(-1)}><PheranArrow/></button>
+   <button type="button" aria-label="Next pheran" aria-controls="pheran-gallery" disabled={first+count>pieces.length} onClick={()=>move(1)}><PheranArrow/></button>
   </div>
   </div>
  </section>;

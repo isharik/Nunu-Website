@@ -37,21 +37,25 @@
  position:relative;--photo-height:clamp(280px,28vw,380px);
  width:min(92%,calc(100% - 124px),1490px);margin:auto
 }
-.pheran-controls button{position:absolute;top:calc(var(--photo-height) / 2 - 21px)}
+.pheran-controls button{position:absolute;top:calc(var(--photo-height) / 2 - 23px)}
 .pheran-controls button:first-child{right:calc(100% + 10px)}
 .pheran-controls button:last-child{left:calc(100% + 10px)}
-.pheran-controls button,.pheran-more svg{display:grid;place-items:center;width:44px;height:44px;border:1px solid #a88b5480;border-radius:50%;background:#fff}
+.pheran-controls button{display:grid;place-items:center;width:48px;height:48px;color:#284433}
+.pheran-controls button svg{width:42px;height:28px}
+.pheran-controls button:first-child svg{transform:scaleX(-1)}
+.pheran-more svg{display:grid;place-items:center;width:44px;height:44px;border:1px solid #a88b5480;border-radius:50%;background:#fff}
 .pheran-more svg{padding:10px}
 .pheran-controls button:disabled{opacity:.38;cursor:default}
 @media(hover:hover){
  .pheran-piece:hover .pheran-piece-name{color:#8a662c}
- .pheran-controls button:enabled:hover,.pheran-more:hover svg{background:#243f2e;color:white}
+ .pheran-controls button:enabled:hover{color:#946728}
+ .pheran-more:hover svg{background:#243f2e;color:white}
 }
 @media(prefers-reduced-motion:no-preference){
  .pheran-window{scroll-behavior:smooth}
  .pheran-photo img{transition:transform .45s cubic-bezier(.22,1,.36,1)}
- .pheran-controls button:enabled:hover svg{translate:2px 0}
- .pheran-controls button:first-child:enabled:hover svg{translate:-2px 0}
+ .pheran-controls button:enabled:hover svg{translate:4px 0}
+ .pheran-controls button:first-child:enabled:hover svg{translate:-4px 0}
  .pheran-controls button svg{transition:translate .2s ease-out}
  .pheran-controls button,.pheran-more svg{transition:background-color .2s,color .2s}
 }
