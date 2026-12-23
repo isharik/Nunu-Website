@@ -217,6 +217,7 @@ export default function App(){
    <ShawlDisplay select={select} catalog={()=>catalog('Shawls')}/>
    <VelvetKurtis select={select} catalog={()=>catalog('Kurtis')}/>
    <VelvetKurtis coats select={select} catalog={()=>catalog('Jackets')}/>
+   <VelvetKurtis pherans select={select} catalog={()=>catalog('Pherans')}/>
    <BagCollection select={select} add={quickAdd} catalog={catalog}/>
    <ChapterDivider number="01" label="Our story" line="A landscape remembered in thread."/>
    <KashmirJournal onModalChange={setJournalOpen}/>

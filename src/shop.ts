@@ -1,3 +1,4 @@
+import {decemberProducts} from './december-products.ts';
 import {luxuryProducts} from './luxury.ts';
 import {cottonProducts} from './cotton-products.ts';
 import {bagProducts} from './bag-products.ts';
@@ -29,10 +30,11 @@ export const products:Product[]=[
  {id:'KS-008',name:'Plain woolen reversible shawl',category:'Shawls',subcategory:'Plain woolen reversible',color:'Brown',colourOptions:['Brown','Black','Red','Pink','Blue'],description:'A soft plain woolen shawl, reversible and available in brown, black, red, pink and blue.',image:'/images/regular-shawl-8.webp',detail:'Reversible · Wool · Other colours are shown on request',mrp:3150,price:2362.5}
  ,{id:'VK-001',name:'Mustard long velvet kurti',category:'Kurtis',color:'Mustard',description:'Coral flowers and teal leaves fan out from the split neckline on mustard velvet.',detail:'Velvet · Embroidered neckline, cuffs and hem',image:'/images/kurti-mustard.webp',garmentImage:'/images/kurti-mustard-only.webp',mrp:1200,price:1000},
  {id:'VK-002',name:'Forest green long velvet kurti',category:'Kurtis',color:'Forest green',description:'Silver and mint vines frame the neckline, finishing in a cluster of Chinar leaves.',detail:'Velvet · Embroidered neckline, cuffs and hem',image:'/images/kurti-forest.webp',garmentImage:'/images/kurti-forest-only.webp',mrp:1200,price:1000},
- ...bagProducts
+ ...bagProducts,
+ ...decemberProducts
 ];
 export const colourValue=(color:string)=>({
- 'Bottle green':'#133425','Lilac':'#9b9cd3','Forest green':'#143624','Olive':'#939268','Crimson':'#a51d4d','Midnight':'#252737','Mauve':'#a16d9a','Aqua':'#63b9c1','Peacock blue':'#097f9b','Stone':'#b2ae9a','Mustard':'#c6a122',
+ 'Fuchsia':'#d6007f','Emerald':'#006846','Royal blue':'#1757b8','Sand':'#c8a05a','Silver grey':'#aaa9a2','Saffron':'#dea807','Coral':'#ef543c','Cobalt':'#155391','Sage':'#a5b295','Mint':'#6bd2a4','Bottle green':'#133425','Lilac':'#9b9cd3','Forest green':'#143624','Olive':'#939268','Crimson':'#a51d4d','Midnight':'#252737','Mauve':'#a16d9a','Aqua':'#63b9c1','Peacock blue':'#097f9b','Stone':'#b2ae9a','Mustard':'#c6a122',
  'Ivory':'#e9dfc9','Navy':'#1f2b40','Rose':'#b87482','Burgundy':'#74343d','Black':'#252421','Grey':'#8a8880','Charcoal':'#51534f','Brown':'#73503e','Tan':'#a97d5d','Teal':'#2d7d78','Taupe':'#8e8075'
 } as Record<string,string>)[color]||'#b0a58f';
 export const money=(value:number)=>'₹'+value.toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(value)?0:2,maximumFractionDigits:2});

@@ -1,0 +1,593 @@
+{
+  "note": "Original folder prices retained. Names describe visible colour and embroidery. Main catalog only. Front-only shawls. Female model and separate product-only front views for pherans.",
+  "prompts": {
+    "shawl": "Generate ONE premium ecommerce product photograph of the exact Kashmiri Duhardar shawl shown in the reference. Front view only, full rectangular shawl suspended vertically with gentle natural folds and tiny shadow beneath; no people, hands, hangers, shop, props, text or labels. Seamless pure white #ffffff background. Preserve exact base color, fine wool textile texture, precise woven ornamental borders and corner motifs from source, no invented decorations. Narrow side borders and wider bottom border, accurate proportions. All edges and fringe visible with whitespace, shawl fills 86% portrait canvas. Highly detailed realistic textile, soft even studio lighting.",
+    "model": "Create ONE full length front-view premium ecommerce photograph. Dress an adult Kashmiri/South Asian female catalog model in the EXACT women's woolen pheran from reference. Preserve the original garment's color, loose wide traditional knee-length silhouette, neckline shape, full sleeves, chest embroidery, cuffs, pocket trim and hem motifs precisely. Keep embroidery faithful in its individual colors and arrangement. Do not use carpet patterns as garment details. Neutral standing pose with arms relaxed slightly away from body so garment is visible, black straight trousers, understated flat shoes. Natural dark hair, minimal styling, adult woman with warm medium skin, consistent premium clothing catalog style. Full head and feet inside frame, garment crisp detailed wool texture. Seamless PURE WHITE #ffffff background and floor, no cream/gray bars, props, text or borders. Soft even front light, portrait composition, entire person fills 91% height. Output only ONE model front photograph.",
+    "garment": "Create ONE premium studio product-only photograph of the EXACT women's woolen Kashmiri pheran in the reference. Remove people, carpet, room and everything else. The garment alone floats upright, front facing, invisible mannequin, naturally filled wool fabric and sleeves spread slightly downwards. Preserve exact base color, neckline, embroidery shape and thread colors, all chest motifs, cuffs, pockets and hem border from reference. Traditional loose wide knee-length pheran, not a fitted dress or long coat. All edges visible, balanced portrait composition, pure WHITE #ffffff background, no props, no hangers, no visible mannequin, no text. Highly crisp fine textile details and realistic small folds. Single product only."
+  },
+  "products": [
+    {
+      "id": "DF-001",
+      "name": "Stone Duhardar fine wool shawl",
+      "category": "Shawls",
+      "subcategory": "Duhardar fine wool",
+      "color": "Stone",
+      "description": "Maroon paisley borders frame the pale stone wool, with a pair of corner butas.",
+      "detail": "Fine wool · Duhardar woven border",
+      "image": "/images/dec23/df-001.webp",
+      "mrp": 2500,
+      "price": 2000,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.41.45 PM (1).jpeg",
+      "sourceFolder": "KASHMIRI DUHARDAR SHAWL FABRIC FINE WOOL, MRP 2500, PRICE 2000"
+    },
+    {
+      "id": "DF-002",
+      "name": "Sand Duhardar fine wool shawl",
+      "category": "Shawls",
+      "subcategory": "Duhardar fine wool",
+      "color": "Sand",
+      "description": "A warm sand ground is framed by maroon paisley borders and corner butas.",
+      "detail": "Fine wool · Duhardar woven border",
+      "image": "/images/dec23/df-002.webp",
+      "mrp": 2500,
+      "price": 2000,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.41.45 PM.jpeg",
+      "sourceFolder": "KASHMIRI DUHARDAR SHAWL FABRIC FINE WOOL, MRP 2500, PRICE 2000"
+    },
+    {
+      "id": "DF-003",
+      "name": "Taupe Duhardar fine wool shawl",
+      "category": "Shawls",
+      "subcategory": "Duhardar fine wool",
+      "color": "Taupe",
+      "description": "Muted taupe wool is finished with dark paisley borders and corner butas.",
+      "detail": "Fine wool · Duhardar woven border",
+      "image": "/images/dec23/df-003.webp",
+      "mrp": 2500,
+      "price": 2000,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.41.46 PM.jpeg",
+      "sourceFolder": "KASHMIRI DUHARDAR SHAWL FABRIC FINE WOOL, MRP 2500, PRICE 2000"
+    },
+    {
+      "id": "DW-001",
+      "name": "Crimson Duhardar woolen shawl",
+      "category": "Shawls",
+      "subcategory": "Duhardar woolen",
+      "color": "Crimson",
+      "description": "A crimson ground with subtle woven texture is framed by a contrasting patterned border.",
+      "detail": "Wool · Duhardar woven border",
+      "image": "/images/dec23/dw-001.webp",
+      "mrp": 2000,
+      "price": 1500,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.40.07 PM (1).jpeg",
+      "sourceFolder": "KASHMIRI DUHARDAR SHAWL FABRIC WOOLEN MRP 2000, PRICE 1500"
+    },
+    {
+      "id": "DW-002",
+      "name": "Black Duhardar woolen shawl",
+      "category": "Shawls",
+      "subcategory": "Duhardar woolen",
+      "color": "Black",
+      "description": "A black ground and a contrasting woven border create a quiet, framed finish.",
+      "detail": "Wool · Duhardar woven border",
+      "image": "/images/dec23/dw-002.webp",
+      "mrp": 2000,
+      "price": 1500,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.40.07 PM.jpeg",
+      "sourceFolder": "KASHMIRI DUHARDAR SHAWL FABRIC WOOLEN MRP 2000, PRICE 1500"
+    },
+    {
+      "id": "DW-003",
+      "name": "Mustard Duhardar woolen shawl",
+      "category": "Shawls",
+      "subcategory": "Duhardar woolen",
+      "color": "Mustard",
+      "description": "Mustard wool is framed by a dark woven paisley border.",
+      "detail": "Wool · Duhardar woven border",
+      "image": "/images/dec23/dw-003.webp",
+      "mrp": 2000,
+      "price": 1500,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.40.08 PM (1).jpeg",
+      "sourceFolder": "KASHMIRI DUHARDAR SHAWL FABRIC WOOLEN MRP 2000, PRICE 1500"
+    },
+    {
+      "id": "DW-004",
+      "name": "Silver grey Duhardar woolen shawl",
+      "category": "Shawls",
+      "subcategory": "Duhardar woolen",
+      "color": "Silver grey",
+      "description": "A silver grey ground is finished with dark ornamental woven borders.",
+      "detail": "Wool · Duhardar woven border",
+      "image": "/images/dec23/dw-004.webp",
+      "mrp": 2000,
+      "price": 1500,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.40.08 PM.jpeg",
+      "sourceFolder": "KASHMIRI DUHARDAR SHAWL FABRIC WOOLEN MRP 2000, PRICE 1500"
+    },
+    {
+      "id": "PH-001",
+      "name": "Fuchsia botanical woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Fuchsia",
+      "description": "Golden yellow flowers frame the neckline of a fuchsia woolen pheran, with a fine matching border.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-001.webp",
+      "garmentImage": "/images/dec23/ph-001-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.34 PM (1).jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-002",
+      "name": "Crimson mint-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Crimson",
+      "description": "Mint floral embroidery frames a split neckline, with delicate cuff, pocket and hem detailing.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-002.webp",
+      "garmentImage": "/images/dec23/ph-002-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.34 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-003",
+      "name": "Emerald paisley woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Emerald",
+      "description": "Golden yellow and pink paisleys surround the neckline on emerald wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-003.webp",
+      "garmentImage": "/images/dec23/ph-003-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.35 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-004",
+      "name": "Royal blue paisley woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Royal blue",
+      "description": "Pink and yellow paisley embroidery accents royal blue wool, with a fine pink border.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-004.webp",
+      "garmentImage": "/images/dec23/ph-004-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.36 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-005",
+      "name": "Ivory multicolour botanical woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Ivory",
+      "description": "Blue, green and purple botanical embroidery surrounds the neckline on ivory wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-005.webp",
+      "garmentImage": "/images/dec23/ph-005-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.37 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-006",
+      "name": "Saffron pink-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Saffron",
+      "description": "Pink floral embroidery and a fine pink border brighten a saffron woolen pheran.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-006.webp",
+      "garmentImage": "/images/dec23/ph-006-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.38 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-007",
+      "name": "Ivory blue-sprig woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Ivory",
+      "description": "Slender blue flowering stems and green leaves form a delicate neckline on ivory wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-007.webp",
+      "garmentImage": "/images/dec23/ph-007-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.40 PM (1).jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-008",
+      "name": "Emerald framed-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Emerald",
+      "description": "Peach flowers fill a framed neckline, with fine embroidery at the cuffs, pockets and hem.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-008.webp",
+      "garmentImage": "/images/dec23/ph-008-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.40 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-009",
+      "name": "Ivory autumn-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Ivory",
+      "description": "Orange, coral and pink flowers surround the neckline on ivory wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-009.webp",
+      "garmentImage": "/images/dec23/ph-009-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.41 PM (1).jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-010",
+      "name": "Coral turquoise-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Coral",
+      "description": "Turquoise flowers and golden leaves form a bright neckline on coral wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-010.webp",
+      "garmentImage": "/images/dec23/ph-010-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.41 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-011",
+      "name": "Cobalt golden-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Cobalt",
+      "description": "Golden flowers surround a split neckline on cobalt blue wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-011.webp",
+      "garmentImage": "/images/dec23/ph-011-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.42 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-012",
+      "name": "Taupe paisley woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Taupe",
+      "description": "Pink, yellow and peach paisleys frame the neckline, finished with a fine peach border.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-012.webp",
+      "garmentImage": "/images/dec23/ph-012-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.43 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-013",
+      "name": "Sage coral-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Sage",
+      "description": "Coral flowers and yellow accents frame the neckline on soft sage green wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-013.webp",
+      "garmentImage": "/images/dec23/ph-013-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.45 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-014",
+      "name": "Emerald ivory-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Emerald",
+      "description": "Ivory botanical embroidery fills a framed neckline, with matching cuffs, pockets and hem.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-014.webp",
+      "garmentImage": "/images/dec23/ph-014-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.46 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-015",
+      "name": "Mustard blue-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Mustard",
+      "description": "Blue and white flowers frame the neckline on mustard wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-015.webp",
+      "garmentImage": "/images/dec23/ph-015-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.56 PM (1).jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-016",
+      "name": "Mint paisley woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Mint",
+      "description": "Pink, orange and yellow paisleys frame the neckline on mint green wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-016.webp",
+      "garmentImage": "/images/dec23/ph-016-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.56 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-017",
+      "name": "Ivory pink-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Ivory",
+      "description": "Pink flowers and green leaves fill a framed neckline on ivory wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-017.webp",
+      "garmentImage": "/images/dec23/ph-017-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.57 PM (1).jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-018",
+      "name": "Emerald peach-floral woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Emerald",
+      "description": "Peach, pink and yellow flowers frame a split neckline on emerald wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-018.webp",
+      "garmentImage": "/images/dec23/ph-018-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.57 PM (2).jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    },
+    {
+      "id": "PH-019",
+      "name": "Coral turquoise-paisley woolen pheran",
+      "category": "Pherans",
+      "subcategory": "Woolen pherans",
+      "color": "Coral",
+      "description": "Turquoise and blue paisley leaves flow down from a split neckline on coral wool.",
+      "detail": "Wool · Embroidered neckline, cuffs, pockets and hem",
+      "image": "/images/dec23/ph-019.webp",
+      "garmentImage": "/images/dec23/ph-019-garment.webp",
+      "mrp": 1200,
+      "price": 900,
+      "sourceFilename": "WhatsApp Image 2026-12-22 at 9.37.58 PM.jpeg",
+      "sourceFolder": "KASHMIRI PHERAN LADIES FABRIC WOOLEN MRP 1200, PRICE 900"
+    }
+  ],
+  "duplicatePhotos": [
+    {
+      "source": 6,
+      "listedAs": "DW-003"
+    },
+    {
+      "source": 15,
+      "listedAs": "PH-001"
+    },
+    {
+      "source": 23,
+      "listedAs": "PH-019"
+    },
+    {
+      "source": 28,
+      "listedAs": "PH-011"
+    }
+  ],
+  "images": [
+    {
+      "name": "df-001.webp",
+      "bytes": 173222
+    },
+    {
+      "name": "df-002.webp",
+      "bytes": 193122
+    },
+    {
+      "name": "df-003.webp",
+      "bytes": 183266
+    },
+    {
+      "name": "dw-001.webp",
+      "bytes": 171372
+    },
+    {
+      "name": "dw-002.webp",
+      "bytes": 198072
+    },
+    {
+      "name": "dw-003.webp",
+      "bytes": 195434
+    },
+    {
+      "name": "dw-004.webp",
+      "bytes": 176384
+    },
+    {
+      "name": "ph-001.webp",
+      "bytes": 106816
+    },
+    {
+      "name": "ph-001-garment.webp",
+      "bytes": 188100
+    },
+    {
+      "name": "ph-002.webp",
+      "bytes": 115650
+    },
+    {
+      "name": "ph-002-garment.webp",
+      "bytes": 185952
+    },
+    {
+      "name": "ph-003.webp",
+      "bytes": 106530
+    },
+    {
+      "name": "ph-003-garment.webp",
+      "bytes": 198254
+    },
+    {
+      "name": "ph-004.webp",
+      "bytes": 128170
+    },
+    {
+      "name": "ph-004-garment.webp",
+      "bytes": 180926
+    },
+    {
+      "name": "ph-005.webp",
+      "bytes": 95152
+    },
+    {
+      "name": "ph-005-garment.webp",
+      "bytes": 149100
+    },
+    {
+      "name": "ph-006.webp",
+      "bytes": 94648
+    },
+    {
+      "name": "ph-006-garment.webp",
+      "bytes": 179432
+    },
+    {
+      "name": "ph-007.webp",
+      "bytes": 86238
+    },
+    {
+      "name": "ph-007-garment.webp",
+      "bytes": 155880
+    },
+    {
+      "name": "ph-008.webp",
+      "bytes": 108172
+    },
+    {
+      "name": "ph-008-garment.webp",
+      "bytes": 193920
+    },
+    {
+      "name": "ph-009.webp",
+      "bytes": 83338
+    },
+    {
+      "name": "ph-009-garment.webp",
+      "bytes": 141118
+    },
+    {
+      "name": "ph-010.webp",
+      "bytes": 118322
+    },
+    {
+      "name": "ph-010-garment.webp",
+      "bytes": 187942
+    },
+    {
+      "name": "ph-011.webp",
+      "bytes": 138342
+    },
+    {
+      "name": "ph-011-garment.webp",
+      "bytes": 190906
+    },
+    {
+      "name": "ph-012.webp",
+      "bytes": 108450
+    },
+    {
+      "name": "ph-012-garment.webp",
+      "bytes": 165442
+    },
+    {
+      "name": "ph-013.webp",
+      "bytes": 127736
+    },
+    {
+      "name": "ph-013-garment.webp",
+      "bytes": 199798
+    },
+    {
+      "name": "ph-014.webp",
+      "bytes": 108750
+    },
+    {
+      "name": "ph-014-garment.webp",
+      "bytes": 189634
+    },
+    {
+      "name": "ph-015.webp",
+      "bytes": 109084
+    },
+    {
+      "name": "ph-015-garment.webp",
+      "bytes": 183934
+    },
+    {
+      "name": "ph-016.webp",
+      "bytes": 144108
+    },
+    {
+      "name": "ph-016-garment.webp",
+      "bytes": 169452
+    },
+    {
+      "name": "ph-017.webp",
+      "bytes": 93280
+    },
+    {
+      "name": "ph-017-garment.webp",
+      "bytes": 173510
+    },
+    {
+      "name": "ph-018.webp",
+      "bytes": 122346
+    },
+    {
+      "name": "ph-018-garment.webp",
+      "bytes": 187960
+    },
+    {
+      "name": "ph-019.webp",
+      "bytes": 124754
+    },
+    {
+      "name": "ph-019-garment.webp",
+      "bytes": 185634
+    }
+  ]
+}

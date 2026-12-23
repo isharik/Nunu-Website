@@ -24,7 +24,7 @@ test('mixed results and direct links never cross product categories',()=>{
 test('filtered results retain their displayed order and omit unrelated products',()=>{
  const results=products.filter(p=>p.category==='Shawls').reverse();
  const wraps=results.filter(p=>p.category==='Shawls');
- assert.equal(wraps.length,8);
+ assert.equal(wraps.length,15);
  assert.deepEqual(pieceSequence(wraps[0],results),wraps);
  assert.deepEqual(pieceSequence(wraps[0],[]),[wraps[0]]);
 });

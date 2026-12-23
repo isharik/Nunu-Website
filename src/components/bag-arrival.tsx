@@ -8,6 +8,10 @@ import {productThumbnail} from '../lib/image-variants.mjs';
 // Inner fabric edges measured in the 80 × 120 contained studio view.
 // [left shoulder, top centre, right shoulder, side inset, bottom inset, hem]
 const shawlEdges:Record<string,number[]> = {
+ 'DF-001':[3,8,76,3,3,112], 'DF-002':[1,3,78,1,6,117],
+ 'DF-003':[4,4,75,4,4,114], 'DW-001':[2,4,77,2,2,114],
+ 'DW-002':[2,6,77,2,2,113], 'DW-003':[3,5,76,3,3,116],
+ 'DW-004':[1,5,77,2,1,114],
  'KS-001':[15,12,65,14,8,110], 'KS-002':[12,9,68,10,5,113],
  'KS-003':[10,8,70,10,7,113], 'KS-004':[14,15,66,13,7,107],
  'KS-005':[10,8,70,11,7,113], 'KS-006':[13,11,67,12,5,112],
