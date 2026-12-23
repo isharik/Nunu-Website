@@ -12,21 +12,6 @@ const posts=[
  {id:'DHqiPcApUqW',type:'p',alt:'A waistcoat covered in paisley motifs'},
 ];
 
-function WovenTrim() {
- return <svg className="ig-trim" aria-hidden="true" viewBox="0 0 260 32" fill="none" stroke="#ae8a50">
-  <path d="M0 16h64m132 0h64M24 13h36m140 0h36M24 19h36m140 0h36" strokeWidth=".85"/>
-  <path d="M38 16h23m138 0h23" stroke="#f9f7f1" strokeDasharray="2 3"/>
-  {[0, 1].map(side => <g key={side} transform={side ? 'translate(260) scale(-1 1)' : undefined}>
-   <path d="M65 16l4 -4 4 4 -4 4Z" fill="#96733e"/>
-   <path d="M77 16l8 -8 8 8 -8 8Z M96 10l6 6 -6 6"/>
-   <path d="M82 16l3 -3 3 3 -3 3Z" fill="#61735a" stroke="none"/>
-  </g>)}
-  <path d="M108 16h5v-5h6V6h6V2h10v4h6v5h6v5h5l-5 0v5h-6v5h-6v4h-10v-4h-6v-5h-6v-5Z"/>
-  <path d="M117 16l13 -10 13 10 -13 10Z" stroke="#61735a"/>
-  <path d="M123 16l7 -5 7 5 -7 5Z" fill="#ad854b"/>
- </svg>
-}
-
 function preview(link: HTMLAnchorElement) {
  const video = link.querySelector('video');
  if (!video || !window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) return;
@@ -52,8 +37,6 @@ export default function InstagramJournal(){
    <a href={profile} target="_blank" rel="noopener noreferrer">@kashmirhandicrafts_ <ArrowUpRight size={16}/></a>
   </header>
   <div className="ig-frame">
-   <WovenTrim/>
-   <WovenTrim/>
    <div className="ig-collage">
    {posts.map(({id,type,alt})=>{
     const reel=type==='reel';

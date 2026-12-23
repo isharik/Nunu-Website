@@ -43,7 +43,7 @@ export default function SiteNavigation(p:Props){
      reset();
      if(e.touches.length!==1 || !matchMedia('(max-width: 760px)').matches ||
        window.visualViewport && window.visualViewport.scale>1 ||
-       (e.target as Element).closest('input,textarea,select,video,.shawl-rail,.rwl-hit,[role="slider"]'))return;
+       (e.target as Element).closest('input,textarea,select,video,.pheran-window,.shawl-rail,.rwl-hit,[role="slider"]'))return;
      const target=e.target as Element;
      layer=target.closest('dialog[open],[role="dialog"][aria-modal="true"]');
      if(!layer && (document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]') || target.closest('[data-lenis-prevent]')))return;

@@ -1,13 +1,15 @@
 #instagram{
- position:relative;width:min(78%,1080px);margin:auto;padding:clamp(64px,10svh,120px) 0 clamp(72px,11svh,132px);
- color:#243f30;scroll-margin-top:var(--header)
+ position:relative;width:min(89%,1440px);margin:auto;box-sizing:border-box;
+ display:flex;flex-direction:column;justify-content:center;
+ min-height:100vh;min-height:100dvh;padding:24px 0;
+ color:#243f30;scroll-margin-top:calc(-1 * var(--header))
 }
 #instagram header{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 28px}
 #instagram header span,#instagram header a,.ig-film span{display:inline-flex;align-items:center}
 #instagram header span{gap:9px;letter-spacing:.18em;text-transform:uppercase;font-size:10px;font-weight:600;color:#806230}
 #instagram h2{font:400 clamp(36px,3.7vw,56px)/1.06 'Cormorant Garamond',serif;letter-spacing:-.036em;margin:9px 0 0}
 #instagram header a{gap:14px;font-size:14px;font-weight:550;padding:11px 0;border-bottom:1px solid #ad935e}
-.ig-collage{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.35fr;grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:2.8;gap:clamp(6px,.8vw,12px)}
+.ig-collage{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.35fr;grid-template-rows:repeat(2,minmax(0,1fr));height:clamp(220px,min(36vw,100svh - var(--header) - 190px),600px);gap:clamp(6px,.8vw,12px)}
 .ig-collage a{position:relative;display:block;overflow:hidden;border-radius:6px;background:#e9e5d9;isolation:isolate;min-width:0}
 .ig-film video{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .22s ease-out}
 .ig-film video.is-playing{opacity:1}
@@ -24,27 +26,32 @@
  #instagram header a:hover svg{transform:translate(2px,-2px)}
 }
 .ig-frame{position:relative}
-.ig-trim{position:absolute;top:50%;width:24%;pointer-events:none;transform:translate(-50%,-50%) rotate(90deg)}
-.ig-trim:first-child{left:-10%}
-.ig-trim:nth-child(2){left:110%}
-@media(max-width:900px){
- #instagram{width:86%}
- .ig-trim:first-child{left:-4%}
- .ig-trim:nth-child(2){left:104%}
+.ig-frame::before,.ig-frame::after{
+ content:"";position:absolute;top:25%;height:50%;width:2px;
+ background:linear-gradient(transparent,#b0966366,transparent);border-radius:2px
 }
+.ig-frame::before{left:-2%}
+.ig-frame::after{right:-2%}
 @media(max-width:700px){
- #instagram{width:92%;display:flex;flex-direction:column;padding:clamp(46px,8svh,76px) 0}
- .ig-frame{position:static}
- #instagram .ig-trim{width:17%;top:calc(clamp(46px,8svh,76px) + 10px);transform:translate(-50%,-50%)}
- .ig-trim:first-child{left:13%}
- .ig-trim:nth-child(2){left:87%}
+ #instagram{width:94%;padding-block:14px}
  #instagram header{display:contents}
  #instagram header div{text-align:center;margin-bottom:24px}
  #instagram h2{font-size:clamp(26px,7.6vw,38px);margin-top:6px}
  #instagram header a{order:2;align-self:center;margin-top:16px;font-size:13px}
- .ig-collage{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,2fr) minmax(0,1fr);width:100%;min-height:0;aspect-ratio:1.08}
+ .ig-collage{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,2fr) minmax(0,1fr);width:100%;min-height:0;height:clamp(240px,min(116vw,100svh - var(--header) - 184px),620px)}
  .ig-film:first-child{grid-area:1/1/2/3}
  .ig-film:nth-child(2){grid-area:1/3/2/5}
  .ig-film span{left:9px;bottom:9px;padding:8px 11px;font-size:11px;gap:6px}
  .ig-photo svg{top:5px;right:5px;width:13px}
+}
+
+@media(max-height:530px) and (orientation:landscape){
+ #instagram{padding-block:6px}
+ #instagram header{display:flex;margin-bottom:8px}
+ #instagram header div,#instagram header a{margin:0}
+ #instagram header span{display:none}
+ #instagram h2{font-size:25px;margin:0}
+ .ig-collage{height:calc(100svh - var(--header) - 70px);grid-template-columns:1.35fr 1fr 1fr 1.35fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+ .ig-film:first-child{grid-area:1/1/3/2}
+ .ig-film:nth-child(2){grid-area:1/4/3/5}
 }
