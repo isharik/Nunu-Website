@@ -47,3 +47,16 @@
  background:radial-gradient(ellipse 14px 4px at center,#aa8751 12%,transparent 20% 78%,#b79a62 84% 94%,transparent 100%),var(--paper,#faf9f5);
  border-radius:50%
 }
+
+@media(min-width:1001px){
+
+ :is(#shawls,#kurtis,#short-coats,#pherans){scroll-margin-top:calc(-1 * var(--header));min-height:100dvh}
+ .velvet{align-content:center;padding-block:clamp(42px,7dvh,92px);gap:clamp(20px,3dvh,40px)}
+ #kurtis{grid-template-columns:repeat(2,minmax(0,min(31vw,52dvh,520px)))}
+ #kurtis>button img{height:clamp(280px,min(56dvh,100dvh - 368px),640px)}
+ #short-coats{padding-inline:max(4%,(100% - 1560px)/2)}
+ #short-coats>button img{height:clamp(260px,min(29vw,100dvh - 368px),475px)}
+ #pherans.pheran-section{display:flex;flex-direction:column;justify-content:center;padding-block:clamp(36px,6dvh,84px)}
+ #pherans .pheran-browser{--photo-height:clamp(260px,min(30vw,100dvh - 370px),490px);width:min(calc(100% - 148px),1570px)}
+ #pherans .pheran-heading{margin-bottom:clamp(22px,4dvh,50px)}
+}

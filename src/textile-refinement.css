@@ -177,11 +177,13 @@
 
 /* Bag chapter heading and category navigation */
 #bags.bag-collection{padding-top:clamp(38px,5vw,72px);border-top:1px solid #c7bda74d}
-#bags>.bag-introduction{display:block;margin:0 0 28px;padding:0}
-#bags .bag-heading .eyebrow{color:#746346;font-size:10px;letter-spacing:.18em;display:flex;gap:14px;align-items:center}
-#bags .bag-heading .eyebrow:before{content:"";width:32px;height:1px;background:#ad9266}
-#bags .bag-heading h2{font-size:clamp(38px,4.6vw,65px);line-height:1.03;color:#304333;margin:14px 0 0;letter-spacing:-.035em;text-wrap:balance}
-#bags .bag-heading h2 span{color:#9c7b49}
+#bags>.bag-introduction{display:block;margin:0 0 clamp(42px,4vw,64px);padding:0;text-align:center}
+#bags .bag-heading .eyebrow{color:#746346;font-size:10px;letter-spacing:.18em;display:flex;gap:14px;align-items:center;justify-content:center}
+#bags .bag-heading .eyebrow:before,#bags .bag-heading .eyebrow:after{
+ content:"";width:clamp(24px,5vw,74px);height:1px;background:linear-gradient(90deg,transparent,#ae8b52)
+}
+#bags .bag-heading .eyebrow:after{transform:rotate(180deg)}
+#bags .bag-heading h2{font-size:clamp(40px,4.4vw,70px);line-height:1.08;color:#243f2e;margin:15px auto 0;letter-spacing:-.035em;text-wrap:balance}
 #bags .bag-browse-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;border-block:1px solid #c7bda770;margin-bottom:28px}
 #bags .bag-browse-label{font-size:11px;color:#747260;white-space:nowrap}
 #bags .bag-category-tabs{padding:0;gap:24px;scrollbar-width:none;min-width:0}
@@ -193,8 +195,8 @@
 #bags .bag-category-tabs button:active{opacity:.7}
 @media(hover:hover){#bags .bag-category-tabs button:hover{color:#2b4230}}
 @media(max-width:760px){
- #bags>.bag-introduction{margin-bottom:22px}
- #bags .bag-heading h2{font-size:clamp(37px,10vw,49px);margin-top:12px}
+ #bags>.bag-introduction{margin-bottom:32px}
+ #bags .bag-heading h2{font-size:clamp(32px,10vw,49px);margin-top:12px}
  #bags .bag-browse-label{display:none}
  #bags .bag-browse-bar{display:block;margin-bottom:24px}
  #bags .bag-category-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}

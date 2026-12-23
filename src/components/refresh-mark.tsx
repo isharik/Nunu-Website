@@ -1,8 +1,15 @@
 import {useEffect, useState} from 'react';
+import {createPortal} from 'react-dom';
 import BrandMark from './brand-mark';
 
 export default function RefreshMark({luxury=false,onStart}:{luxury?:boolean;onStart:()=>void}){
- return <a href={luxury?'?collection=luxury':'#home'} className={luxury?'lx-refresh':'heritage-nav-brand'}
+ const [pending,setPending]=useState(false);
+ useEffect(()=>{
+  if(!pending)return;
+  const timer=window.setTimeout(()=>window.location.reload(),180);
+  return ()=>window.clearTimeout(timer);
+ },[pending]);
+ return <><a href={luxury?'?collection=luxury':'#home'} className={luxury?'lx-refresh':'heritage-nav-brand'}
   aria-label={luxury?'Refresh the Luxury Edit':'Refresh Kashmir Handicrafts home'}
   onClick={event=>{
    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
@@ -12,8 +19,11 @@ export default function RefreshMark({luxury=false,onStart}:{luxury?:boolean;onSt
    url.hash='';
    url.search=luxury?'?collection=luxury':'';
    history.replaceState(history.state?.phoneBoundary?{phoneBoundary:true}:{},'',url);
-   window.location.reload();
-  }}><BrandMark/></a>;
+   if(window.matchMedia('(max-width:760px), (pointer:coarse)').matches)setPending(true);
+   else window.location.reload();
+  }}><BrandMark/></a>
+  {pending&&createPortal(<Medallion/>,document.body)}
+ </>;
 }
 
 // Mount once per document, including browser reloads and logo clicks.
@@ -21,10 +31,17 @@ export function BrandIntro(){
  const [visible,setVisible]=useState(true);
  useEffect(()=>{
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const timer=window.setTimeout(()=>setVisible(false),reduced?160:1100);
-  return ()=>window.clearTimeout(timer);
+  // Count the intro from its first frame, even on a busy mobile startup.
+  let timer:number;
+  const frame=requestAnimationFrame(()=>{
+   timer=window.setTimeout(()=>setVisible(false),reduced?500:1250);
+  });
+  return ()=>{cancelAnimationFrame(frame);window.clearTimeout(timer)};
  },[]);
- if(!visible)return null;
+ return visible?<Medallion/>:null;
+}
+
+function Medallion(){
  return <div className="kh-refresh" role="status" aria-label="Loading Kashmir Handicrafts">
    <div className="kh-medallion">
     <svg className="kh-thread" viewBox="0 0 144 144" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true">

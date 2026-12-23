@@ -19,3 +19,13 @@
 @keyframes kh-veil{to{opacity:0;visibility:hidden}}
 @keyframes kh-turn{to{transform:rotate(360deg)}}
 @keyframes kh-settle{from{transform:scale(.9)}to{transform:scale(1)}}
+
+@media(max-width:760px), (pointer:coarse){
+ .kh-loop{transform-box:view-box;transform-origin:center}
+ .kh-medallion{animation:none}
+ .kh-refresh{height:100dvh;animation:kh-veil .18s .98s ease-out forwards}
+ body>.kh-refresh{animation:none}
+ @media(prefers-reduced-motion:no-preference){
+  #root .kh-loop{animation-delay:-.18s}
+ }
+}

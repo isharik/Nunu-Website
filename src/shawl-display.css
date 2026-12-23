@@ -346,3 +346,46 @@
  .shawl-display .shawl-stage{min-height:0;padding-block:22px 36px}
  .shawl-display .shawl-visual{max-width:96vw}
 }
+
+/* Desktop spread. The photo, hit paths and selection marker share one grid area. */
+@media(min-width:1001px){
+ .shawl-display{
+  --copy:clamp(310px,26vw,470px);
+  --inset:max(4.5vw,(100vw - 1800px)/2);
+  display:grid;grid-template-columns:var(--inset) var(--copy) 1fr var(--inset);
+  grid-template-rows:18px 1fr auto auto 1fr 18px;
+  min-height:100dvh;padding:0;
+  background:linear-gradient(100deg,#f5f4eb 0%,#fcfcfb 36%);
+ }
+ .shawl-display>.shawl-transition{grid-column:1/-1;grid-row:1}
+ .shawl-display>.shawl-transition:last-child{grid-row:6}
+ .shawl-display>.garment-heading{grid-area:3/2;padding:0;text-align:left}
+ .shawl-display>.garment-heading .eyebrow{display:flex;align-items:center;gap:15px;letter-spacing:.19em}
+ .shawl-display>.garment-heading .eyebrow:before{content:"";width:40px;height:1px;background:#ae8b52}
+ .shawl-display>.garment-heading h2{font-size:clamp(46px,3.85vw,70px);margin:15px 0 0;letter-spacing:-.045em}
+ .shawl-display .shawl-stage{display:contents;container-type:normal}
+ .shawl-stage .shawl-intro{grid-area:4/2;width:100%;padding:0}
+ .shawl-stage .shawl-intro>p{font:400 clamp(13px,.95vw,16px)/1.6 'Manrope Variable',sans-serif;color:#616559;margin-top:12px}
+ .shawl-desktop-break{display:none}
+ .shawl-display .shawl-selected{margin:clamp(18px,3vh,36px) 0 0;padding:clamp(16px,2.6vh,30px) 0 0}
+ .shawl-display .shawl-selected>span{font-size:clamp(23px,1.85vw,33px)}
+ .shawl-display .shawl-selected small{display:block;font-size:14px;line-height:1.5;max-width:30ch;min-height:3em}
+ .shawl-display .shawl-choice-guide{margin-top:18px;font-size:12px}
+ .shawl-display .shawl-swatches{gap:10px;margin:9px 0 22px}
+ .shawl-display .shawl-swatches button{flex:1;height:clamp(72px,9vh,92px);background:#ffffff90}
+ .shawl-display .shawl-swatches button[aria-pressed=true]{background:#e9eee4;border-color:#385641}
+ .shawl-display .shawl-swatches small{font-size:12px}
+ .shawl-display .shawl-actions{display:flex;align-items:center;gap:7%}
+ .shawl-display .shawl-explore{width:auto;max-width:none;flex:1;gap:10px;border-radius:4px}
+ .shawl-display .shawl-all{margin:0;font-size:13px}
+ .shawl-display .shawl-stage :is(.shawl-visual,.shawl-selection-tray){
+  grid-area:2/3/6/4;position:relative;place-self:center end;inset:auto;transform:none;
+  width:min(95%,calc((100dvh - 154px)*1672/941));height:auto;aspect-ratio:1672/941;margin:0 0 38px
+ }
+}
+@media(min-width:1001px) and (max-height:730px){
+ .shawl-display>.garment-heading h2{font-size:46px;margin-top:8px}
+ .shawl-display .shawl-selected small{font-size:12px}
+ .shawl-display .shawl-swatches{margin-bottom:14px}
+ .shawl-display .shawl-choice-guide{margin-top:10px}
+}

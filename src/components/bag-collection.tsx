@@ -7,9 +7,9 @@ import {QuickAdd} from './storefront-extras';
 export default function BagCollection({select,add,catalog}:{select:(i:number,source:Product[])=>void;add:(p:Product,size:string)=>void;catalog:(c:string)=>void}){
  const [category,setCategory]=useState('All bags');
  const items=products.filter(p=>p.category==='Bags'&&(category==='All bags'||p.subcategory===category));
- return <section id="bags" className="bag-collection">
+ return <section id="bags" className="bag-collection" aria-labelledby="bag-title">
   <header className="bag-introduction">
-    <div className="bag-heading"><span className="eyebrow">Kashmir, carried with you</span><h2>The bag collection<span>.</span></h2></div>
+    <div className="bag-heading"><span className="eyebrow">Kashmir, carried with you</span><h2 id="bag-title">The bag collection</h2></div>
   </header>
   <div className="bag-browse-bar"><span className="bag-browse-label">Find your everyday piece</span>
     <div className="bag-category-tabs" role="group" aria-label="Bag categories">{['All bags',...bagCategories].map(c=><button key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>

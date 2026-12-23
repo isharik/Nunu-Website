@@ -7,3 +7,19 @@
 @media(hover:none){.quick-add{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.nav-embroidered-mark .brand-mark path{animation:none;stroke-dashoffset:0}.heritage-nav,.rwl-fig>img,.quick-add,.designer-credit a>span{transition:none}}
 .designer-credit{font-family:'Manrope Variable',sans-serif;font-size:10px!important;font-weight:400;letter-spacing:.01em;color:#989795;padding:17px 0 7px;border-top:1px solid #a5a4a222;line-height:1.7}.designer-credit a{color:#82817f;border-bottom:1px solid #96959355}.designer-credit a:hover{color:#575654}.designer-credit a>span{font-size:8px;bottom:calc(100% + 9px);padding:8px 10px}.footer-image-credits{font-size:7px;color:#b0afad;padding-bottom:15px}
+
+/* Rendered only when the two touch zones are active. */
+.runway-gestures{
+ position:absolute;inset:48% 10px auto;transform:translateY(-50%);z-index:8;
+ display:flex;justify-content:space-between;pointer-events:none;color:#455340
+}
+.runway-gestures svg{
+ width:29px;height:64px;padding:3px;fill:none;stroke:currentColor;stroke-width:1.45;
+ stroke-linejoin:round;stroke-linecap:round;border-radius:20px;background:#fffdf4bf
+}
+.runway-gestures svg>path{stroke:#8b6c3b}
+@media(prefers-reduced-motion:no-preference){
+ [data-gesture-hint] .runway-gestures g{animation:runway-nudge 1.35s .3s ease-in-out 2}
+ [data-gesture-hint] .runway-gestures svg+svg g{animation-delay:.68s}
+ @keyframes runway-nudge{0%,100%{transform:translateY(0)}35%{transform:translateY(-4px)}70%{transform:translateY(3px)}}
+}

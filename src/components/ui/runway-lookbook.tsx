@@ -459,6 +459,13 @@ export default function RunwayLookbook({
   React.useEffect(() => {
     const section = trackRef.current?.closest<HTMLElement>("#runway")
     if (!phoneMode || !section) return
+    const hint = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        section.setAttribute('data-gesture-hint', '')
+        hint.disconnect()
+      }
+    }, {threshold:0.42})
+    hint.observe(section)
     let start: Touch | undefined
     let stepped = false
     const reset = () => {
@@ -492,6 +499,8 @@ export default function RunwayLookbook({
     section.addEventListener("touchcancel", reset)
     return () => {
       reset()
+      hint.disconnect()
+      section.removeAttribute('data-gesture-hint')
       section.removeEventListener("touchstart", begin)
       section.removeEventListener("touchmove", move)
       section.removeEventListener("touchend", reset)
@@ -719,6 +728,16 @@ export default function RunwayLookbook({
         </nav>
         <div className="rwl-body">
           <div className="rwl-stage">
+            {phoneMode && <div className="runway-gestures" aria-hidden="true">
+              <svg viewBox="0 0 24 56">
+                <path d="M8 10l4-4 4 4M8 46l4 4 4-4"/>
+                <g><rect x="5" y="19" width="14" height="18" rx="2"/><path d="M8 24h8M8 28h8M8 32h5"/></g>
+              </svg>
+              <svg viewBox="0 0 24 56">
+                <path d="M8 10l4-4 4 4M8 46l4 4 4-4"/>
+                <g><path d="M7 17h10M7 39h10M9 20q3 5 6 0l6 3-2 5-3-1 1 9H7l1-9-3 1-2-5Z"/></g>
+              </svg>
+            </div>}
             <div className="rwl-copy">
               <h2 className="rwl-title rwl-cap">{title}</h2>
               {blurb && <p className="rwl-blurb">{blurb}</p>}
@@ -747,7 +766,7 @@ export default function RunwayLookbook({
                     onPointerCancel={()=>{turnDrag.current.moved=true}}
                     onKeyDown={event=>{event.currentTarget.removeAttribute('data-touch');if(i===index&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();setTurn(value=>value+(event.key==='ArrowRight'?90:-90))}}}
                     onClick={() => {if(turnDrag.current.moved){turnDrag.current.moved=false;return}i===index?onShopLook?.(i):bringForward(i)}}
-                  />                </div>
+                  />                </div>
               ))}
             </div>
             <div className="runway-turn-controls"><span>Drag to change the view · Click for details</span><div>{['Front','Side','Back'].map((label,face)=><button key={label} aria-pressed={((Math.round(turn/90)%4)+4)%4===face} onClick={()=>setTurn(face*90)}>{label}</button>)}</div><small>Studio views</small></div>
