@@ -73,7 +73,6 @@ export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:S
    <section>
     <h3>From Pahalgam</h3>
     <p>Main Market, Pahalgam<br/>Jammu &amp; Kashmir, India</p>
-    <a className="valley-chat" href={chat} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <ArrowUpRight size={16}/></a>
    </section>
    <nav aria-label="Discover Kashmir">
     {groupHeading('Discover')}

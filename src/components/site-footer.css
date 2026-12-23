@@ -33,9 +33,6 @@ footer.valley-footer{
  color:#e5e9df;font-size:14px;line-height:1.5;min-height:34px;display:flex;align-items:center;
  text-align:left;overflow-wrap:anywhere;max-width:100%;margin:0
 }
-.valley-directory .valley-chat{
- margin-top:18px;color:#fff9e8;gap:22px;border-bottom:1px solid var(--thread);padding:6px 0 9px
-}
 .valley-footer .valley-top{
  display:flex;align-items:center;justify-content:center;gap:15px;margin:0 auto 24px;
  color:#f5e8ca;font-size:13px;font-weight:550;border:1px solid var(--line);border-radius:30px;
@@ -63,7 +60,6 @@ footer.valley-footer{
 @media(hover:hover){
  .valley-footer :is(a,button):hover{color:#efd09b}
  .valley-footer .valley-top:hover{background:#ffffff10;border-color:var(--thread)}
- .valley-chat:hover svg{transform:translate(2px,-2px)}
 }
 @media(prefers-reduced-motion:no-preference){
  .valley-footer :is(button,a,svg){transition:color .18s ease-out,transform .18s ease-out,border-color .18s ease-out}
@@ -81,7 +77,6 @@ footer.valley-footer{
  .valley-footer .valley-directory{display:block;padding:0}
  .valley-directory section{align-items:center;padding:calc(14px + var(--room)*.08) 0;border-bottom:1px solid var(--line)}
  .valley-directory section h3,.valley-directory h3>span{display:none}
- .valley-directory .valley-chat{margin:0;min-height:44px;gap:12px}
  .valley-directory nav{border-bottom:1px solid var(--line)}
  .valley-directory h3{width:100%;margin:0}
  .valley-directory .valley-toggle{display:flex;justify-content:space-between;width:100%;min-height:calc(52px + var(--room)*.08);color:inherit;font:500 23px/1.15 'Cormorant Garamond',serif}
