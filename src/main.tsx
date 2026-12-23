@@ -16,6 +16,7 @@ import './navigation.css';
 import './size-guide.css';
 import './warm-navigation.css';
 import './storefront-update.css';
+import './components/brand-initials.css';
 
 import './cream-theme.css';
 import './collection-weave.css';

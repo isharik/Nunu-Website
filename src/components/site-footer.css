@@ -207,19 +207,3 @@ footer.valley-footer:not(.edit-footer){position:relative;isolation:isolate;overf
  .valley-canopy[data-visible=true] .leaf-right{animation-delay:.18s}
  @keyframes chinar-unfold{from{opacity:0;translate:0 12px;scale:.97}}
 }
-
-.valley-signature [data-ink-word]{display:inline-block;white-space:nowrap}
-.valley-signature [data-ink-initial]{
- display:inline-block;position:relative;width:.88em;height:.88em;overflow:hidden;color:transparent;
- margin-right:-.05em;vertical-align:baseline;line-height:0;--vein:#183429
-}
-.valley-signature [data-ink-initial=H]{width:.73em;height:.797em;margin-right:-.01em}
-.valley-signature [data-ink-initial] svg{position:absolute;inset:0;width:100%;height:100%;color:#e6c68b}
-@media(prefers-reduced-motion:no-preference){
- .valley-signature [data-ink-dry] [data-ink-initial] svg{animation:kh-gild .85s ease-out both}
- @keyframes kh-gild{from{color:#f9f5e9}to{color:#e6c68b}}
-}
-@media(forced-colors:active){
- .valley-signature [data-ink-initial]{width:auto;height:auto;margin-right:0;color:CanvasText}
- .valley-signature [data-ink-initial] svg{display:none}
-}
