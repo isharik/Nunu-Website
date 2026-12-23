@@ -31,14 +31,6 @@
  #short-coats>button:last-child:nth-child(even){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
 }
 
-#pherans header{grid-column:1/-1;text-align:center}
-#pherans h2{max-width:none;margin:10px auto 0}
-#pherans header button{margin:auto}
-@media(min-width:701px){
- #pherans{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 2vw}
- #pherans>button img{height:min(31vw,420px)}
- #pherans>button span{font-size:clamp(19px,2vw,28px)}
-}
 .shop-card[data-studio=white] .shop-card-image,
 .product-modal :is([data-category=Pherans],[data-shawl^="DF-"],[data-shawl^="DW-"]) :is(.gallery-main,.refined-gallery,.angle-gallery-footer){background:#fff!important}
 

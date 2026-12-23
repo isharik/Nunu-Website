@@ -1,3 +1,4 @@
+import SocialMark from './social-marks';
 import {useState} from 'react';
 import {storeConfig} from '../shop';
 import './site-footer.css';
@@ -57,7 +58,7 @@ export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:S
   <div className="valley-directory">
    <section>
     <h3>From Pahalgam</h3>
-    <p>Jammu &amp; Kashmir, India</p>
+    <p>Main Market, Pahalgam<br/>Jammu &amp; Kashmir, India</p>
     <a className="valley-chat" href={chat} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <ArrowUpRight size={16}/></a>
    </section>
    <nav aria-label="Discover Kashmir">
@@ -69,6 +70,11 @@ export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:S
     {groupHeading('Customer care')}
     <button onClick={()=>open('contact')}>Contact &amp; help</button>
     <button onClick={()=>open('care')}>Orders, delivery &amp; returns</button>
+    <div className="valley-socials" role="group" aria-label="Connect with Kashmir Handicrafts">
+     <a href="https://www.instagram.com/kashmirhandicrafts_/" target="_blank" rel="noopener noreferrer" aria-label="Kashmir Handicrafts on Instagram"><SocialMark brand="instagram"/></a>
+     <a href={chat} target="_blank" rel="noopener noreferrer" aria-label="Chat with Kashmir Handicrafts on WhatsApp"><SocialMark brand="whatsapp"/></a>
+     {contactDetails.email?<a href={'mailto:'+contactDetails.email} aria-label="Email Kashmir Handicrafts"><Mail size={18}/></a>:<span className="footer-social-pending" role="img" aria-label="Email address coming soon" title="Email address coming soon"><Mail size={18}/></span>}
+    </div>
    </nav>
   </div>
   </>}

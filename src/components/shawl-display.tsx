@@ -6,7 +6,7 @@ import {products} from '../shop';
 const pieces=[
  {image:'/images/regular-shawl-3.webp',name:'Gold Kani reversible shawl',detail:'A warm golden weave with intricate Kani borders.',position:'gold',path:'M0 714 L14 665 Q95 555 128 440 L78 411 L177 89 Q190 39 238 34 Q413 8 465 49 L469 65 L407 70 Q393 199 401 494 Q404 637 381 797 Q110 804 0 732Z'},
  {image:'/images/regular-shawl-2.webp',name:'Wine Kani reversible shawl',detail:'Rich wine tones and a patterned reversible border.',position:'wine',path:'M348 892 C430 795 504 750 535 628 Q560 530 577 433 Q583 405 618 389 Q663 361 787 360 Q990 366 1046 388 Q1080 406 1086 441 Q1107 622 1127 669 C1157 776 1219 814 1270 880 Q1040 939 670 929 Q440 920 348 892Z'},
- {image:'/images/regular-shawl-8.webp',name:'Plain woolen reversible shawl',detail:'Soft wool in five available colours.',position:'brown',path:'M1246 256 Q1237 213 1311 202 Q1416 181 1480 190 Q1500 194 1501 215 Q1567 210 1581 272 L1634 664 L1672 713 L1672 730 Q1546 792 1292 791 Q1275 742 1282 593 Q1292 415 1305 284 Q1306 276 1298 275 C1274 271 1254 273 1246 256Z'}
+ {image:'/images/regular-shawl-8.webp',name:'Plain woolen reversible shawl',detail:'Soft wool.\nFive available colours.',position:'brown',path:'M1246 256 Q1237 213 1311 202 Q1416 181 1480 190 Q1500 194 1501 215 Q1567 210 1581 272 L1634 664 L1672 713 L1672 730 Q1546 792 1292 791 Q1275 742 1282 593 Q1292 415 1305 284 Q1306 276 1298 275 C1274 271 1254 273 1246 256Z'}
 ];
 function WovenDivider(){
  const id=useId();
@@ -75,7 +75,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
     <h2 id="shawl-display-title">The shawl<br/> collection.</h2>
     <p>Kani patterns. Soft wool.<br className="shawl-desktop-break"/> Shawls for every day.</p>
    <button type="button" className="shawl-selected" onClick={()=>open(selected)} aria-live="polite">
-    <span key={current.name}><span className="shawl-selection-label"><Check size={12}/> Selected shawl</span>{current.name}<small>{current.detail}</small></span><ArrowUpRight size={20}/>
+    <span key={current.name}><span className="shawl-selection-label"><Check size={12}/> Selected shawl</span>{current.name}<small style={{whiteSpace:'pre-line'}}>{current.detail}</small></span><ArrowUpRight size={20}/>
    </button>
     <div className="shawl-choice-guide">Choose your shawl</div>
     <div className="shawl-swatches" role="group" aria-label="Choose a shawl">

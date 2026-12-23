@@ -145,3 +145,37 @@ footer.edit-footer{
  .edit-service h2{font-size:clamp(39px,11vw,60px)}
  .edit-footer .valley-colophon{border-top:1px solid var(--line);margin-top:12px}
 }
+
+/* Warm charcoal, fine weave and brass thread. */
+footer.valley-footer:not(.edit-footer){
+ --thread:#dec18e;--line:#d8bd873b;
+ background-color:#302c27;
+ background-image:radial-gradient(ellipse at 10% 0%,#9c774023,transparent 60%),repeating-linear-gradient(90deg,#b8a48205 0 1px,transparent 1px 5px),linear-gradient(125deg,#35312b,#25231f);
+ color:#faf5e9;border-top:1px solid #c0a16c5c
+}
+.valley-footer:not(.edit-footer) .valley-signature{position:relative}
+.valley-footer:not(.edit-footer) .valley-signature:before{
+ content:"";position:absolute;top:15px;left:50%;width:140px;height:7px;transform:translateX(-50%);
+ background:linear-gradient(45deg,transparent 43%,#d6b77f78 44% 55%,transparent 56%) 0 0/14px 7px,linear-gradient(-45deg,transparent 43%,#d6b77f78 44% 55%,transparent 56%) 0 0/14px 7px
+}
+.valley-footer:not(.edit-footer) .valley-directory :is(a,button,p){color:#e9e2d5}
+.valley-footer:not(.edit-footer) .valley-colophon{color:#c8bfae}
+.valley-footer:not(.edit-footer) .valley-top span,.valley-footer:not(.edit-footer) .designer-credit a>span{color:#332c23}
+.valley-directory .valley-socials{display:flex;align-items:center;gap:10px;margin-top:15px}
+.valley-directory .valley-socials :is(a,span){
+ display:grid;place-items:center;width:40px;height:40px;min-height:40px;border:1px solid #d8bd8754;
+ border-radius:50%;color:#f1dfbc;background:#ffffff04
+}
+.valley-socials svg{width:17px;height:17px;flex-shrink:0}
+.valley-directory .valley-socials .footer-social-pending{color:#b8ad9a;border-style:dashed;cursor:default;background:transparent}
+@media(hover:hover){
+ .valley-directory .valley-socials a:hover{color:#fff6df;background:#caaa6a1a;border-color:#d8bd87;transform:translateY(-2px)}
+}
+@media(max-width:760px){
+ .valley-directory .valley-socials{margin:4px 0 14px;gap:12px}
+ .valley-directory .valley-socials :is(a,span){width:44px;height:44px}
+}
+
+@media(max-width:760px){
+ .valley-footer:not(.edit-footer) .valley-signature{padding:calc(24px + var(--room)*.08) 0 calc(20px + var(--room)*.08)}
+}
