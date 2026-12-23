@@ -1,3 +1,4 @@
+import {brandInitials} from './brand-mark';
 import SocialMark from './social-marks';
 import {useInView} from 'framer-motion';
 import {useRef,useState} from 'react';
@@ -73,7 +74,7 @@ export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:S
   <ChinarBackdrop/>
   <div className="valley-signature">
    <span>Pahalgam · Kashmir</span>
-   <InkHeadline as="h2" by="word" trigger="inView" duration={2400} stagger={300} ease="linear" className="footer-ink-title">Kashmir Handicrafts</InkHeadline>
+   <InkHeadline initialMarks={brandInitials} as="h2" by="word" trigger="inView" duration={2400} stagger={300} ease="linear" className="footer-ink-title">Kashmir Handicrafts</InkHeadline>
   </div>
   <div className="valley-directory">
    <section>

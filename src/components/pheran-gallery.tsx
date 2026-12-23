@@ -4,7 +4,7 @@ import {products,productPrice,money} from '../shop';
 import ProductImage from './product-image';
 import './pheran-gallery.css';
 
-const featured=['PH-001','PH-003','PH-006','PH-007','PH-010','PH-011','PH-013','PH-017','PH-018','PH-019'];
+const featured=['PH-001','PH-003','PH-006','PH-007','PH-010','PH-011','PH-013','PH-015','PH-017','PH-018','PH-019'];
 const pieces=featured.map(id=>products.find(p=>p.id===id)!);
 
 function PheranArrow(){
@@ -34,8 +34,8 @@ export default function PheranGallery({select,catalog}:{select:(index:number)=>v
   return()=>{observer.disconnect();el.removeEventListener('scroll',update)};
  },[]);
  const move=(direction:number)=>{
-  const {first,step}=measure();
-  viewport.current!.scrollTo({left:(first+direction)*step});
+  const {first,count,step}=measure();
+  viewport.current!.scrollTo({left:(first+direction*count)*step});
  };
  const {first,count}=position;
  return <section id="pherans" className="pheran-section" aria-labelledby="pheran-title">
@@ -47,7 +47,7 @@ export default function PheranGallery({select,catalog}:{select:(index:number)=>v
   <div className="pheran-browser">
   <div id="pheran-gallery" className="pheran-window" ref={viewport} tabIndex={0} role="region" aria-label="Featured pherans">
      {pieces.map(p=><button type="button" key={p.id} className="pheran-piece" onClick={()=>select(products.indexOf(p))} aria-label={'View '+p.name}>
-      <div className="pheran-photo"><ProductImage src={p.image} alt={p.name} width="1024" height="1536" sizes="(max-width:700px) 46vw, 260px"/></div>
+      <div className="pheran-photo"><ProductImage src={p.image} alt={p.name} width="1024" height="1536" sizes="(max-width:700px) 46vw, (max-width:920px) 30vw, min(24vw, 345px)"/></div>
       <span className="pheran-piece-name">{p.name}<ArrowUpRight size={15}/></span>
       <span className="pheran-piece-price"><strong>{productPrice(p)}</strong><del>MRP {money(p.mrp!)}</del><small>25% off</small></span>
      </button>)}
@@ -58,8 +58,8 @@ export default function PheranGallery({select,catalog}:{select:(index:number)=>v
    </button>
   </div>
   <div className="pheran-controls">
-   <button type="button" aria-label="Previous pheran" aria-controls="pheran-gallery" disabled={first===0} onClick={()=>move(-1)}><PheranArrow/></button>
-   <button type="button" aria-label="Next pheran" aria-controls="pheran-gallery" disabled={first+count>pieces.length} onClick={()=>move(1)}><PheranArrow/></button>
+   <button type="button" aria-label="Previous pherans" aria-controls="pheran-gallery" disabled={first===0} onClick={()=>move(-1)}><PheranArrow/></button>
+   <button type="button" aria-label="Next pherans" aria-controls="pheran-gallery" disabled={first+count>pieces.length} onClick={()=>move(1)}><PheranArrow/></button>
   </div>
   </div>
  </section>;

@@ -10,15 +10,17 @@
 
 /* Rendered only when the two touch zones are active. */
 .runway-gestures{
- position:absolute;inset:48% 10px auto;transform:translateY(-50%);z-index:8;
+ opacity:0;position:absolute;inset:48% 10px auto;transform:translateY(-50%);z-index:8;
  display:flex;justify-content:space-between;pointer-events:none;color:#455340
 }
+[data-gesture-hint] .runway-gestures{opacity:1}
 .runway-gestures svg{
  width:29px;height:64px;padding:3px;fill:none;stroke:currentColor;stroke-width:1.45;
  stroke-linejoin:round;stroke-linecap:round;border-radius:20px;background:#fffdf4bf
 }
 .runway-gestures svg>path{stroke:#8b6c3b}
 @media(prefers-reduced-motion:no-preference){
+ .runway-gestures{transition:opacity .28s ease-out}
  [data-gesture-hint] .runway-gestures g{animation:runway-nudge 1.35s .3s ease-in-out 2}
  [data-gesture-hint] .runway-gestures svg+svg g{animation-delay:.68s}
  @keyframes runway-nudge{0%,100%{transform:translateY(0)}35%{transform:translateY(-4px)}70%{transform:translateY(3px)}}

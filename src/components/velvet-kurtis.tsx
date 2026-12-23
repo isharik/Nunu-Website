@@ -15,7 +15,7 @@ export default function VelvetKurtis({select,catalog,coats=false,pherans=false}:
    <span className="eyebrow">Kashmir · Embroidery</span>
    <h2 id={id+'-title'}>{coats?'Short coats':'Long velvet kurtis'}</h2>
   </header>
-  {items.map(p=><button key={p.id} onClick={()=>select(products.indexOf(p))} aria-label={'View '+p.name}>
+  {items.slice(0,4).map(p=><button key={p.id} onClick={()=>select(products.indexOf(p))} aria-label={'View '+p.name}>
    <ProductImage src={p.image} alt={p.name} width="1024" height="1536" sizes="(max-width:700px) 46vw, 340px"/>
    <span>{p.color} <ArrowUpRight size={17}/></span>
    <strong>{productPrice(p)}</strong> {p.mrp&&<del>MRP {money(p.mrp)}</del>}

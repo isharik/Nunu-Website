@@ -459,11 +459,28 @@ export default function RunwayLookbook({
   React.useEffect(() => {
     const section = trackRef.current?.closest<HTMLElement>("#runway")
     if (!phoneMode || !section) return
-    const hint = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        section.setAttribute('data-gesture-hint', '')
+    // Wait for the approach scroll to settle before showing the one-time cues.
+    let hintTimer: number | undefined
+    let shown = false
+    const dismiss = () => {
+      window.clearTimeout(hintTimer)
+      window.removeEventListener('scroll', onScroll)
+      section.removeAttribute('data-gesture-hint')
+    }
+    const onScroll = () => {
+      if (shown) return dismiss()
+      window.clearTimeout(hintTimer)
+      hintTimer = window.setTimeout(() => {
+        shown = true
         hint.disconnect()
-      }
+        section.setAttribute('data-gesture-hint', '')
+        hintTimer = window.setTimeout(dismiss, 3400)
+      }, 140)
+    }
+    const hint = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.42) return dismiss()
+      window.addEventListener('scroll', onScroll, {passive:true})
+      onScroll()
     }, {threshold:0.42})
     hint.observe(section)
     let start: Touch | undefined
@@ -489,6 +506,7 @@ export default function RunwayLookbook({
         verticalSwipe.current = true
       }
       event.preventDefault()
+      if (Math.abs(dy) >= 8 && !stepped) { hint.disconnect(); dismiss() }
       if (stepped || Math.abs(dy) < 32) return
       stepped = true
       destination.current = Math.max(0, Math.min(count - 1, destination.current + Math.sign(dy)))
@@ -500,7 +518,7 @@ export default function RunwayLookbook({
     return () => {
       reset()
       hint.disconnect()
-      section.removeAttribute('data-gesture-hint')
+      dismiss()
       section.removeEventListener("touchstart", begin)
       section.removeEventListener("touchmove", move)
       section.removeEventListener("touchend", reset)

@@ -637,6 +637,8 @@ export interface InkHeadlineProps {
   inkColor?: string
   /** inView: ink once and stay (default), or fade back to paper when scrolled away. */
   once?: boolean
+  /** Style the first letter separately while keeping each word on one ink timeline. */
+  initialMarks?: Record<string,{viewBox:string;paths:string[];vein?:string}>
   /** Device-pixel-ratio cap for the canvas. */
   dprCap?: number
   className?: string
@@ -656,6 +658,7 @@ export default function InkHeadline({
   noiseScale = 2.2,
   inkColor,
   once = true,
+  initialMarks,
   dprCap = 2,
   className,
 }: InkHeadlineProps) {
@@ -829,10 +832,26 @@ export default function InkHeadline({
       const baselines = markers.map((mk) => mk.getBoundingClientRect().top)
       markers.forEach((mk) => mk.remove())
       words.forEach((el, i) => {
-        const r = rects[i]!
-        const text = applyTransform(el.textContent ?? '', cs.textTransform)
-        // horizontal text lands on whole device rows; ox, oy sit on whole device pixels too
-        m.fillText(text, (r.left - ox) * dpr, Math.round(baselines[i]! * dpr) - oy * dpr)
+        const baseline = Math.round(baselines[i]! * dpr) - oy * dpr
+        // Measure the two runs only during mask construction, never per frame.
+        const runs = initialMarks ? Array.from(el.children) : [el]
+        for (const run of runs) {
+          const svg = initialMarks && run.querySelector('svg')
+          if (svg) {
+            // Draw the same vector outlines in the ink mask and the finished word.
+            const rect = svg.getBoundingClientRect()
+            const box = svg.viewBox.baseVal
+            m.save()
+            m.translate((rect.left - ox) * dpr, (rect.top - oy) * dpr)
+            m.scale(rect.width * dpr / box.width, rect.height * dpr / box.height)
+            m.translate(-box.x, -box.y)
+            svg.querySelectorAll('path[fill]').forEach(path => m.fill(new Path2D(path.getAttribute('d')!)))
+            m.restore()
+            continue
+          }
+          const left = initialMarks ? run.getBoundingClientRect().left : rects[i]!.left
+          m.fillText(applyTransform(run.textContent ?? '', cs.textTransform), (left - ox) * dpr, baseline)
+        }
       })
       m.setTransform(1, 0, 0, 1, 0, 0)
       surf.upload(id, mask)
@@ -857,7 +876,9 @@ export default function InkHeadline({
         if (p < HANDOFF) done = false
       }
       words.forEach((el, i) => {
-        el.style.opacity = String(handoffAt(unitP[s.units[i] ?? 0] ?? 0))
+        const opacity = handoffAt(unitP[s.units[i] ?? 0] ?? 0)
+        el.style.opacity = String(opacity)
+        if (initialMarks) el.toggleAttribute('data-ink-dry', opacity === 1)
       })
       canvas.style.visibility = done ? 'hidden' : 'visible'
       if (!s.ready || !W || !H) return
@@ -922,7 +943,7 @@ export default function InkHeadline({
       scheme.removeEventListener('change', onTheme)
       surf.forget(id)
     }
-  }, [plain, dprCap, tokens, by])
+  }, [plain, dprCap, tokens, by, initialMarks])
 
   // inView: ink in once a third of the heading is visible, waiting for the fonts if they are still loading
   React.useEffect(() => {
@@ -998,12 +1019,21 @@ export default function InkHeadline({
     s.paint()
   }, [plain, trigger, progress])
 
+  function renderWord(word: string) {
+    const mark = initialMarks?.[word.charAt(0)]
+    if (!mark) return word
+    return <><span data-ink-initial={word[0]}>{word[0]}<svg aria-hidden="true" viewBox={mark.viewBox}>
+      {mark.paths.map((path,i) => <path key={i} fill="currentColor" d={path}/>)}
+      {mark.vein && <path d={mark.vein} fill="none" stroke="var(--vein)" strokeLinecap="round" strokeWidth=".55"/>}
+    </svg></span><span>{word.slice(1)}</span></>
+  }
+
   return React.createElement(
     as,
-    { ref: rootRef, 'data-ink-headline': '', 'data-trigger': trigger, className: cn('relative', className) },
+    { ref: rootRef, 'aria-label': initialMarks ? children : undefined, 'data-ink-headline': '', 'data-trigger': trigger, className: cn('relative', className) },
     tokens.map((t, i) => (
       <React.Fragment key={i}>
-        <span data-ink-word="">{t.word}</span>
+        <span data-ink-word="">{renderWord(t.word)}</span>
         {t.space || t.br ? ' ' : null}
         {t.br ? <br /> : null}
       </React.Fragment>

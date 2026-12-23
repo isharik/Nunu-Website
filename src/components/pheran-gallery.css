@@ -8,7 +8,7 @@
 .pheran-heading h2{font:400 clamp(38px,4vw,64px)/1.05 'Cormorant Garamond',serif;letter-spacing:-.035em;margin:10px 0}
 .pheran-heading p{font-size:13px;color:#6d705f;margin:0}
 .pheran-window{
- --columns:5;display:grid;grid-auto-flow:column;gap:var(--pheran-gap);
+ --columns:4;display:grid;grid-auto-flow:column;gap:var(--pheran-gap);
  grid-auto-columns:calc((100% + var(--pheran-gap))/var(--columns) - var(--pheran-gap));
  width:100%;margin:auto;overflow-x:auto;scroll-snap-type:x mandatory;
  scrollbar-width:none;overscroll-behavior-x:contain;outline-offset:-3px
@@ -60,7 +60,6 @@
  .pheran-controls button,.pheran-more svg{transition:background-color .2s,color .2s}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.pheran-piece:hover img{transform:scale(1.025)}}
-@media(max-width:1199px){.pheran-window{--columns:4}}
 @media(max-width:920px){.pheran-window{--columns:3}}
 @media(max-width:700px){
  #pherans.pheran-section{padding:32px 0 24px}

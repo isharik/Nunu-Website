@@ -18,7 +18,7 @@ footer.valley-footer{
  content:"";width:clamp(36px,6vw,96px);height:1px;background:var(--thread);
 }
 .valley-signature .footer-ink-title{
- color:inherit;font-size:min(10vw,160px);letter-spacing:-.048em;line-height:1.08;
+ color:inherit;font-size:min(7.4vw,118px);letter-spacing:-.042em;line-height:1.03;
  margin:16px auto 0;max-width:none;text-align:center;
 }
 .valley-directory{
@@ -72,7 +72,7 @@ footer.valley-footer{
   scroll-margin-top:var(--header);padding-bottom:env(safe-area-inset-bottom,0px)
  }
  .valley-signature{padding:calc(24px + var(--room)*.18) 0}
- .valley-signature .footer-ink-title{font-size:min(15vw,74px);line-height:.98;max-width:7em;margin-top:14px}
+ .valley-signature .footer-ink-title{font-size:min(11.6vw,60px);line-height:1.1;max-width:7em;margin-top:14px}
  .valley-signature>span{font-size:10px;gap:12px}
  .valley-footer .valley-directory{display:block;padding:0}
  .valley-directory section{align-items:center;padding:calc(14px + var(--room)*.08) 0;border-bottom:1px solid var(--line)}
@@ -197,4 +197,20 @@ footer.valley-footer:not(.edit-footer){position:relative;isolation:isolate;overf
  .valley-canopy[data-visible=true] .valley-leaf{animation:chinar-unfold 2.4s cubic-bezier(.22,1,.36,1) backwards}
  .valley-canopy[data-visible=true] .leaf-right{animation-delay:.18s}
  @keyframes chinar-unfold{from{opacity:0;translate:0 12px;scale:.97}}
+}
+
+.valley-signature [data-ink-word]{display:inline-block;white-space:nowrap}
+.valley-signature [data-ink-initial]{
+ display:inline-block;position:relative;width:.88em;height:.88em;overflow:hidden;color:transparent;
+ margin-right:-.05em;vertical-align:baseline;line-height:0;--vein:#183429
+}
+.valley-signature [data-ink-initial=H]{width:.73em;height:.797em;margin-right:-.01em}
+.valley-signature [data-ink-initial] svg{position:absolute;inset:0;width:100%;height:100%;color:#e6c68b}
+@media(prefers-reduced-motion:no-preference){
+ .valley-signature [data-ink-dry] [data-ink-initial] svg{animation:kh-gild .85s ease-out both}
+ @keyframes kh-gild{from{color:#f9f5e9}to{color:#e6c68b}}
+}
+@media(forced-colors:active){
+ .valley-signature [data-ink-initial]{width:auto;height:auto;margin-right:0;color:CanvasText}
+ .valley-signature [data-ink-initial] svg{display:none}
 }

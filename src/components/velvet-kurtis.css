@@ -21,8 +21,8 @@
 }
 
 @media(min-width:701px){
- #short-coats{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:1.5vw;align-items:start}
- #short-coats>button img{height:min(26vw,380px)}
+ #short-coats{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:1.5vw;align-items:start}
+ #short-coats>button img{height:min(32vw,395px)}
  #short-coats>button span{font-size:clamp(18px,2vw,26px);gap:4px}
 }
 @media(max-width:700px){
@@ -54,9 +54,9 @@
  .velvet{align-content:center;padding-block:clamp(42px,7dvh,92px);gap:clamp(20px,3dvh,40px)}
  #kurtis{grid-template-columns:repeat(2,minmax(0,min(31vw,52dvh,520px)))}
  #kurtis>button img{height:clamp(280px,min(56dvh,100dvh - 368px),640px)}
- #short-coats{padding-inline:max(4%,(100% - 1560px)/2)}
- #short-coats>button img{height:clamp(260px,min(29vw,100dvh - 368px),475px)}
+ #short-coats{padding-inline:max(4%,(100% - 1440px)/2)}
+ #short-coats>button img{height:clamp(260px,min(34vw,100dvh - 368px),530px)}
  #pherans.pheran-section{display:flex;flex-direction:column;justify-content:center;padding-block:clamp(36px,6dvh,84px)}
- #pherans .pheran-browser{--photo-height:clamp(260px,min(30vw,100dvh - 370px),490px);width:min(calc(100% - 148px),1570px)}
+ #pherans .pheran-browser{--photo-height:clamp(260px,min(34vw,100dvh - 370px),530px);width:min(calc(100% - 148px),1440px)}
  #pherans .pheran-heading{margin-bottom:clamp(22px,4dvh,50px)}
 }
