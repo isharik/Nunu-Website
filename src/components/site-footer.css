@@ -22,8 +22,8 @@ footer.valley-footer{
  margin:16px auto 0;max-width:none;text-align:center;
 }
 .valley-directory{
- display:grid;grid-template-columns:1.5fr 1fr 1fr;
- align-items:start;gap:24px;padding:clamp(32px,4vw,64px) 0;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ align-items:start;
 }
 .valley-directory :is(nav,section){display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .valley-directory h3{
@@ -44,6 +44,15 @@ footer.valley-footer{
 .valley-footer .valley-top:active{transform:scale(.96)}
 
 .valley-directory .valley-toggle{display:none}
+@media(min-width:761px){
+ .valley-directory :is(section,nav){align-items:center;position:relative;padding-inline:12px}
+ .valley-directory nav::before{
+  content:"";position:absolute;left:0;top:0;height:112px;width:1px;
+  background:linear-gradient(transparent,var(--line) 25% 75%,transparent)
+ }
+ .valley-directory :is(p,button){text-align:center;justify-content:center}
+ .valley-directory p{line-height:34px}
+}
 .valley-directory h3 span{font:inherit}
 .valley-footer .valley-directory{padding:clamp(30px,3vw,48px) 0}
 .valley-signature>span:before{background:linear-gradient(90deg,transparent,var(--thread))}
