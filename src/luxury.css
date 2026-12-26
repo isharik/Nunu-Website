@@ -150,3 +150,21 @@
  .lx-copper .lx-frame{grid-template-columns:1fr 44% 1fr}
  .lx-detail .lx-label{font-size:clamp(8px,2.2vw,10px);letter-spacing:.04em;line-height:1.4;max-width:9ch}
 }
+/* The blue studio render and its HD canvas share the same edge treatment. */
+.lx-frame.lx-blue,
+.lx-dialog.lx-blue{
+ --studio:linear-gradient(165deg,#101820,#19252e 48%,#202f39);
+}
+.lx-light .lx-frame.lx-blue{box-shadow:none}
+.lx-light .lx-frame.lx-blue>svg{color:#e5d2a8}
+.lx-frame.lx-blue>img,
+.lx-dialog.lx-blue .gallery-main>img,
+.lx-dialog.lx-blue .lx-zoom-image{
+ --studio-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),
+  linear-gradient(transparent,#000 2%,#000 98%,transparent);
+ -webkit-mask-image:var(--studio-mask);
+ mask-image:var(--studio-mask);
+ -webkit-mask-composite:source-in;
+ mask-composite:intersect;
+}
+.lx-blue .lx-detail{color:#e5d2a8}

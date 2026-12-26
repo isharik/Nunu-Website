@@ -1,5 +1,11 @@
 import type {Product} from './shop.ts';
 
+function shawlImage(id:string){
+ const number=Number(id.slice(3));
+ const blue=(number>=7&&number<=17)||(number>=21&&number<=27);
+ return '/images/luxury/'+(blue?'blue/':'')+id.toLowerCase()+'.webp';
+}
+
 const pieces = [
  ['Celadon', 'Teal and rose medallions form a lattice between dark, plain ends.', 18000, 15000],
  ['Midnight', 'Small flowers in rose, saffron and blue cover the dark centre, framed by a narrow floral edge.', 15000, 12000],
@@ -12,7 +18,7 @@ export const luxuryProducts:Product[]=pieces.map(([color,description,mrp,price],
  const id='LX-'+String(i+1).padStart(3,'0');
  const subcategory=i<3?'Jama shawl with Zari':'Kani border shawl';
  return {id,category:'Shawls',subcategory,name:color+' '+subcategory,color,description,mrp,price,
-  image:'/images/luxury/'+id.toLowerCase()+'.webp',detail:'Semi Pashmina'};
+  image:shawlImage(id),detail:'Semi Pashmina'};
 });
 
 const lightGroups = [
@@ -42,7 +48,7 @@ export const lightPieces = lightGroups.flatMap(group=>group.variants.map(([color
  detail:group.detail,mrp:group.mrp,price:group.price
 }))).map((piece,i)=>{
  const id='LX-'+String(i+7).padStart(3,'0');
- return {...piece,id,image:'/images/luxury/'+id.toLowerCase()+'.webp'};
+ return {...piece,id,image:shawlImage(id)};
 });
 const coats = [
  ['LX-018','Peach','Floral Aari work frames the stand collar, covered buttons and hem. Embroidered sleeves contrast with a plain back.'],
@@ -52,7 +58,7 @@ const coats = [
 luxuryProducts.push(...lightPieces,...coats.map(([id,color,description])=>({
  id,category:'Coats',subcategory:'Women’s Aari coat',name:'Women’s Kashmiri Aari coat',
  color,colourOptions:['Peach','Dusty yellow','Dusty blue','Black'],
- image:'/images/luxury/'+id.toLowerCase()+'.webp',garmentImage:'/images/luxury/'+id.toLowerCase()+'-only.webp',description,
+ image:shawlImage(id),garmentImage:'/images/luxury/'+id.toLowerCase()+'-only.webp',description,
  detail:'Count',mrp:4500,price:3375
 })));
 const newKaniGroups = [
@@ -70,7 +76,7 @@ const newKaniGroups = [
 ] as const;
 luxuryProducts.push(...newKaniGroups.flatMap(group=>group.variants.map(([id,color,description])=>({
  id,category:'Shawls',subcategory:group.name,name:color+' '+group.name,color,description,
- detail:group.detail,mrp:group.mrp,price:group.price,image:'/images/luxury/'+id.toLowerCase()+'.webp'
+ detail:group.detail,mrp:group.mrp,price:group.price,image:shawlImage(id)
 }))));
 export const lightGroupFor=(item:Product)=>[...lightGroups,...newKaniGroups].find(g=>g.name===item.subcategory);
 

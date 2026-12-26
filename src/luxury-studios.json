@@ -1,0 +1,20 @@
+{
+  "LX-007": "linear-gradient(180deg,#13202b,#152530 50%,#182935)",
+  "LX-008": "linear-gradient(180deg,#13212b,#15232f 50%,#192935)",
+  "LX-009": "linear-gradient(180deg,#15212a,#16232e 50%,#1a2934)",
+  "LX-010": "linear-gradient(180deg,#141f2b,#162532 50%,#1a2a39)",
+  "LX-011": "linear-gradient(180deg,#131f29,#182530 50%,#1b2a37)",
+  "LX-012": "linear-gradient(180deg,#131f28,#15222b 50%,#1c2b36)",
+  "LX-013": "linear-gradient(180deg,#111d27,#16242f 50%,#192734)",
+  "LX-014": "linear-gradient(180deg,#15212a,#172530 50%,#172731)",
+  "LX-015": "linear-gradient(180deg,#131f29,#16242f 50%,#182631)",
+  "LX-016": "linear-gradient(180deg,#152129,#18252e 50%,#1a2931)",
+  "LX-017": "linear-gradient(180deg,#121f26,#14222b 50%,#1d2e38)",
+  "LX-021": "linear-gradient(180deg,#14202a,#15232f 50%,#16242f)",
+  "LX-022": "linear-gradient(180deg,#111d27,#15232f 50%,#182631)",
+  "LX-023": "linear-gradient(180deg,#132029,#16242f 50%,#172630)",
+  "LX-024": "linear-gradient(180deg,#16212b,#192531 50%,#1c2c3b)",
+  "LX-025": "linear-gradient(180deg,#14212a,#182631 50%,#182631)",
+  "LX-026": "linear-gradient(180deg,#111d24,#16232c 50%,#1a2831)",
+  "LX-027": "linear-gradient(180deg,#152028,#18262f 50%,#1b2a34)"
+}

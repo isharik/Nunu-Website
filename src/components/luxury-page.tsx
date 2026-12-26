@@ -1,4 +1,5 @@
 import SimilarPieces from './similar-pieces';
+import blueStudios from '../luxury-studios.json';
 import {useLayoutEffect,useState,useRef,type CSSProperties} from 'react';
 import {ArrowUpRight,ChevronLeft,ChevronRight,ShoppingBag,X} from 'lucide-react';
 import {luxuryProducts as pieces,lightGroupFor,luxurySections} from '../luxury';
@@ -7,35 +8,13 @@ import ProductImage from './product-image';
 import ProductGallery from './product-gallery';
 
 type Props={piece?:string;show:(id:string)=>void;close:()=>void;bag:()=>void;count:number;add:(item:Product,size:string)=>void};
-// Match the studio edges in the card, preview and zoom. Portrait originals
-// exported from 3:4 to 2:3 have a 5.56% matte at each end.
-const studios:Record<string,[string,boolean]>={
- 'LX-021':['#fff',false],
- 'LX-022':['#fff',false],
- 'LX-023':['#fff',false],
- 'LX-024':['#fff',false],
- 'LX-025':['#fff',false],
- 'LX-026':['#fff',false],
- 'LX-027':['#fff',false],
- 'LX-018':['#fff',false],
- 'LX-019':['#fff',false],
- 'LX-020':['#fff',false],
- 'LX-007':['#fef7ec',true],
- 'LX-008':['#fdf6eb',true],
- 'LX-009':['#fdf6ed',true],
- 'LX-010':['#fdf4ec',true],
- 'LX-011':['#faf3eb',false],
- 'LX-012':['linear-gradient(#fdf3e7,#fdf6eb)',false],
- 'LX-013':['#fdf3e8',true],
- 'LX-014':['#fbf2ea',true],
- 'LX-015':['#fdf7ed',true],
- 'LX-016':['#fcf6ef',true],
- 'LX-017':['#fef9f4',false]
-};
+const blueStudio='linear-gradient(165deg,#101820,#19252e 48%,#202f39)';
+function hasBlueStudio(id:string){
+ const number=Number(id.slice(3));
+ return (number>=7&&number<=17)||(number>=21&&number<=27);
+}
 function studioStyle(id:string){
- const studio=studios[id];
- if(!studio)return;
- return {'--studio':studio[0],'--matte':studio[1]?'5.65%':'0%'} as CSSProperties;
+ return {'--studio':(blueStudios as Record<string,string>)[id]??(['LX-018','LX-019','LX-020'].includes(id)?'#fff':blueStudio)} as CSSProperties;
 }
 
 function CopperDetail({src,edge}:{src:string;edge?:boolean}){
@@ -63,7 +42,7 @@ function Piece({item,show,close,add}:{item:Product}&Pick<Props,'show'|'close'|'a
   return ()=>{dialog.close();document.body.style.overflow=previous};
  },[]);
  const step=(delta:number)=>{setYellow(false);const target=group[index+delta];if(target)show(target.id)};
- return <dialog ref={ref} style={studioStyle(item.id)} className={coat?'lx-dialog lx-light lx-coat':lightGroupFor(item)?'lx-dialog lx-light':'lx-dialog'} data-lenis-prevent="" aria-labelledby="lx-name"
+ return <dialog ref={ref} style={studioStyle(item.id)} className={(coat?'lx-dialog lx-light lx-coat':lightGroupFor(item)?'lx-dialog lx-light':'lx-dialog')+(hasBlueStudio(item.id)?' lx-blue':'')} data-lenis-prevent="" aria-labelledby="lx-name"
   onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===ref.current)close()}}>
   <div className="lx-bar"><span>Luxury edit &nbsp; / &nbsp; {item.id}</span>
    {group.length>1&&<><button aria-label={coat?"Previous coat":"Previous shawl"} disabled={index===0} onClick={()=>step(-1)}><ChevronLeft/></button>
@@ -112,7 +91,7 @@ export default function LuxuryPage({piece,show,bag,count,close,add}:Props){
    {group.every(p=>p.price===4500) && !luxurySections[i-1]?.group.every(p=>p.price===4500) && <div className="lx-chapter lx-label">The light collection</div>}
    <header><span className="lx-label">0{i+1}</span><h2>{groupName==='Jama shawl with Zari'?'Jama with Zari':groupName==='Kani border shawl'?'Kani Border':light?.title??groupName}</h2><span className="lx-label">{light?(light.detail|| (light.title==='Palledar'?'Sozni embroidery':'')):group[0].detail}</span></header>
    <div className="lx-grid">{group.map(p=><button key={p.id} className={p.id==='LX-017'?'lx-copper':undefined} onClick={()=>show(p.id)} aria-label={'View '+p.name+(p.category==='Coats'?' in '+p.color:'')}>
-    <span className="lx-frame" style={studioStyle(p.id)}>
+    <span className={"lx-frame"+(hasBlueStudio(p.id)?" lx-blue":"")} style={studioStyle(p.id)}>
      {p.id==='LX-017' && <CopperDetail src={p.image}/>}
      <ProductImage src={p.image} sizes="(max-width: 700px) 48vw, 300px" alt={p.name} width="720" height="1080"/>
      {p.id==='LX-017' && <CopperDetail src={p.image} edge/>}
