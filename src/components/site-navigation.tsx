@@ -13,7 +13,18 @@ const featuredBags=bagCategories.flatMap(category=>products.filter(item=>item.su
 export default function SiteNavigation(p:Props){
  const {mobile,onMobileChange:setMobile}=p;
  const [hidden,setHidden]=useState(false),reduced=useReducedMotion();
- useEffect(()=>{let last=window.scrollY;const scroll=()=>{const y=window.scrollY;if(Math.abs(y-last)<8)return;setHidden(y>180&&y>last);last=y};window.addEventListener('scroll',scroll,{passive:true});return()=>window.removeEventListener('scroll',scroll)},[]);
+ useEffect(()=>{
+   let last=window.scrollY;
+   setHidden(false);
+   const scroll=()=>{
+     const y=p.luxury?Math.max(0,Math.min(window.scrollY,document.documentElement.scrollHeight-window.innerHeight)):window.scrollY;
+     if(Math.abs(y-last)<8&&y>0)return;
+     setHidden(y>(p.luxury?12:180)&&y>last);
+     last=y;
+   };
+   window.addEventListener('scroll',scroll,{passive:true});
+   return()=>window.removeEventListener('scroll',scroll);
+ },[p.luxury]);
  const [panel,setPanel]=useState<string|null>(null),[query,setQuery]=useState(''),[section,setSection]=useState('home');
  const root=useRef<HTMLElement>(null),drawer=useRef<HTMLDialogElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),trigger=useRef<HTMLButtonElement|null>(null),input=useRef<HTMLInputElement>(null);
  const close=()=>{setPanel(null);setMobile(false)};
@@ -98,7 +109,7 @@ export default function SiteNavigation(p:Props){
      document.removeEventListener('touchcancel',reset);
    };
  },[mobile,p.luxury,setMobile]);
- if(p.luxury)return <header className="lx-header">
+ if(p.luxury)return <header className="lx-header" data-compact={hidden}>
    <RefreshMark luxury onStart={close}/><span>The Luxury Edit</span>
    <button onClick={()=>p.go('home')}><ArrowRight size={16}/>Main collection</button>
  </header>;

@@ -50,3 +50,4 @@ document.addEventListener('contextmenu', event => {
 })
 
 import './components/collection-stripe.css';
+import './selection.css';

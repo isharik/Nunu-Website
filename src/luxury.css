@@ -182,3 +182,13 @@
  mask-composite:intersect;
 }
 .lx-blue .lx-detail{color:#e5d2a8}
+
+.lx-header{container-type:inline-size}
+.lx-header>.lx-refresh{z-index:1}
+.lx-header[data-compact=true]>.lx-refresh{transform:translateX(calc(50cqi - 50%))}
+.lx-header[data-compact=true]>:is(span,button){opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px)}
+@media(prefers-reduced-motion:no-preference){
+ .lx-header>.lx-refresh{transition:transform 420ms cubic-bezier(.22,.76,.22,1)}
+ .lx-header>span,.lx-header>button{transition:opacity 180ms ease-out 155ms,transform 240ms ease-out 135ms}
+ .lx-header[data-compact=true]>:is(span,button){transition:opacity 120ms ease-out,transform 150ms ease-out,visibility 0s 120ms}
+}

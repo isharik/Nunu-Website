@@ -50,3 +50,6 @@
     }
   }
 }
+@media(max-width:760px){
+ .luxury-silk img{filter:hue-rotate(14deg) saturate(.78) brightness(1.08)}
+}
