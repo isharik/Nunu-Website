@@ -1,3 +1,4 @@
+import {ornament} from './ui/ornament';
 import SimilarPieces from './similar-pieces';
 import blueStudios from '../luxury-studios.json';
 import {useLayoutEffect,useState,useRef,type CSSProperties} from 'react';
@@ -79,17 +80,25 @@ export default function LuxuryPage({piece,show,bag,count,close,add}:Props){
    <div><span className="lx-label">Pahalgam &nbsp; · &nbsp; Kashmir</span>
    <h1><span>Kashmir in</span> <em>every thread</em></h1>
    <div className="lx-ornament" aria-hidden="true">
-    <svg viewBox="0 0 64 20" fill="none" stroke="currentColor" strokeWidth="1.15">
-     <path d="M32 2Q39 10 32 18Q25 10 32 2ZM27 10Q22 3 13 6Q19 12 27 10ZM37 10Q42 3 51 6Q45 12 37 10ZM8 10Q17 17 27 12M56 10Q47 17 37 12"/>
-     <path fill="currentColor" d="M32 8l1 2-1 2-1-2z"/>
-     <circle cx="3" cy="10" r="1"/><circle cx="61" cy="10" r="1"/>
+    <svg viewBox="-216 -40 432 80" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+     {ornament.map(({d,transform},i)=><path key={i} d={d} transform={transform}/>)}
+     <circle r="5" fill="currentColor"/>
     </svg>
    </div></div>
   </section>
   {luxurySections.map(({groupName,group,light},i)=>{
+   const title = groupName==='Jama shawl with Zari' ? 'Jama with Zari'
+     : groupName==='Kani border shawl' ? 'Kani Border' : light?.title ?? groupName ?? group[0].name;
+   const detail = light ? light.detail || (light.title==='Palledar' ? 'Sozni embroidery' : '') : group[0].detail;
    return <section key={groupName} className={light||group[0].category==='Coats'?'lx-set lx-light':'lx-set'} id={'lx-'+i}>
    {group.every(p=>p.price===4500) && !luxurySections[i-1]?.group.every(p=>p.price===4500) && <div className="lx-chapter lx-label">The light collection</div>}
-   <header><span className="lx-label">0{i+1}</span><h2>{groupName==='Jama shawl with Zari'?'Jama with Zari':groupName==='Kani border shawl'?'Kani Border':light?.title??groupName}</h2><span className="lx-label">{light?(light.detail|| (light.title==='Palledar'?'Sozni embroidery':'')):group[0].detail}</span></header>
+   <header className="lx-heading">
+    <div className="lx-label">
+     <span>{String(i+1).padStart(2,'0')}</span>
+     {detail && !title.includes(detail) && <span>{detail}</span>}
+    </div>
+    <h2>{title}</h2>
+   </header>
    <div className="lx-grid">{group.map(p=><button key={p.id} className={p.id==='LX-017'?'lx-copper':undefined} onClick={()=>show(p.id)} aria-label={'View '+p.name+(p.category==='Coats'?' in '+p.color:'')}>
     <span className={"lx-frame"+(hasBlueStudio(p.id)?" lx-blue":"")} style={studioStyle(p.id)}>
      {p.id==='LX-017' && <CopperDetail src={p.image}/>}

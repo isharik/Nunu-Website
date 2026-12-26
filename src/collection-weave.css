@@ -1,13 +1,41 @@
-/* Keep the loom visible through the selvedges. The canvas and the resting
-   textile share one mask, so the page never gains a rectangular frame. */
 .luxury-entrance[open] {
   position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
-  padding:0; border:0; margin:0; overflow:hidden; background:#f6f1e7;
-  animation: luxury-depart .55s ease-in-out 3.45s both;
+  padding:0; border:0; margin:0; overflow:hidden; background:transparent;
+  animation:luxury-depart .24s ease calc(var(--settle-at) + var(--settle-duration)) both;
 }
-.luxury-entrance::backdrop { background:transparent }
-.luxury-entrance .collection-viewport { height:100%; top:0; }
-@keyframes luxury-depart { from {opacity:1} to {opacity:0} }
+.luxury-entrance::backdrop {background:transparent}
+.luxury-silk, .luxury-silk img, .luxury-entrance canvas {
+  position:absolute; inset:0; width:100%; height:100%;
+}
+.luxury-silk {
+  background:#302f16;
+  animation:luxury-depart var(--settle-duration) ease-in-out var(--settle-at) both,
+            luxury-pullback calc(var(--settle-at) + var(--settle-duration)) cubic-bezier(.32,.05,.3,1) both;
+}
+.luxury-entrance canvas {top:min(9.5vh,17vw)}
+.luxury-silk img {object-fit:cover}
+.luxury-silk::before {
+  content:''; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(112deg,transparent 34%,#ffe8a71c 48%,transparent 62%);
+  background-size:300% 100%;
+  animation:luxury-light 4.2s ease-in-out both;
+}
+.luxury-silk h2 {
+  position:absolute; bottom:calc(44% + min(6vw,10vh)); width:100%;
+  text-align:center; margin:0; font:400 min(7vw,15vh)/1 'Cormorant Garamond',serif;
+  letter-spacing:-.035em; color:#fff1cb; text-shadow:0 2px 5px #150d0477;
+  animation:luxury-lettering .9s cubic-bezier(.22,.75,.24,1) 1.35s both;
+}
+@media (max-aspect-ratio:1/1) {
+  .luxury-silk h2 {font-size:12vw;bottom:calc(44% + 12vw)}
+}
+@keyframes luxury-light {from {background-position:100% 0} to {background-position:0 0}}
+@keyframes luxury-pullback {from {transform:scale(1.17)} to {transform:scale(1)}}
+@keyframes luxury-lettering {
+  from {opacity:0; transform:translateY(.14em)}
+  to {opacity:1; transform:none}
+}
+@keyframes luxury-depart {from {opacity:1} to {opacity:0}}
 
 @media (prefers-reduced-motion:no-preference) {
   @supports (animation-timeline:view()) {
@@ -20,53 +48,5 @@
       from {opacity:.32; translate:0 5svh}
       to {opacity:1; translate:0 0}
     }
-  }
-}
-.collection-weave {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  mask-image: linear-gradient(90deg, transparent, #0002 11%, #000d 25%, #000 46%, #000 72%, #000a 89%, transparent),
-              linear-gradient(transparent, #000 11%, #000 88%, transparent);
-  mask-composite: intersect;
-}
-.collection-weave img, .collection-weave canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.collection-weave canvas {visibility: hidden;}
-.collection-weave img {opacity: .92;}
-.collection-viewport .scroll-text-inner {transform: none;}
-.collection-viewport h2 {color: #373129;}
-.collection-viewport h2 span {display: inline-block;}
-.collection-viewport h2 span + span {margin-left: .2em;}
-@media (max-aspect-ratio: 1/1) {
-  .collection-weave {
-    mask-image: linear-gradient(90deg, #0007, #000 24%, #000 82%, #0009),
-                linear-gradient(transparent, #000 11%, #000 88%, transparent);
-  }
-  .collection-viewport h2 {font-size: clamp(40px, 12vw, 72px); white-space: normal; line-height: .98;}
-  .collection-viewport h2 span:last-child {display: block; margin: 0;}
-}
-@media (prefers-reduced-motion: no-preference) {
-  [data-weave]:not([data-weave="woven"]) .collection-weave canvas {visibility: visible; opacity: .92;}
-  :is([data-weave="ready"], [data-weave="weaving"]) :is(.collection-weave img, .scroll-text-inner) {
-    opacity: 0;
-    pointer-events: none;
-  }
-  [data-weave="lettering"] .collection-weave img {animation: finish-weave 620ms ease-in-out both;}
-  [data-weave="lettering"] .collection-weave canvas {animation: finish-weave 620ms ease-in-out reverse both;}
-  :is([data-weave="lettering"], [data-weave="woven"]) h2 span {
-    animation: woven-letters 1.05s cubic-bezier(.22,.68,.25,1) var(--delay, 0s) both;
-    mask-image: linear-gradient(100deg, #000 36%, transparent 61%);
-    mask-size: 310% 100%;
-  }
-  @keyframes finish-weave {from {opacity: 0;} to {opacity: .92;}}
-  @keyframes woven-letters {
-    from {opacity: 0; transform: translateY(7px); mask-position: 100% 0;}
-    to {opacity: 1; transform: translateY(0); mask-position: 0 0;}
   }
 }
