@@ -151,15 +151,6 @@ body{color:var(--ink);background:var(--paper)}
  .runway-section .rwl-title{font-size:30px!important;line-height:1.1!important;letter-spacing:-.04em!important;margin:0 0 10px!important;max-width:none!important}
  .runway-section .rwl-blurb{font-size:12px!important;line-height:1.65!important;max-width:320px!important;margin:0!important;letter-spacing:0}
 }
-.footer-credit-phone-arrow{display:none}
-@media(max-width:760px){
- .designer-credit a>span{align-items:center;justify-content:center;gap:5px}
- .footer-credit-desktop-arrow{display:none}
- .designer-credit a>span .footer-credit-phone-arrow{display:inline-block;vertical-align:-2px;margin-left:3px}
- .designer-credit a[data-credit-open=true]>span{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-}
-@media(max-width:760px){.designer-credit a>span{display:flex}}
-
 .rwl-look-nav {
   display: flex;
   align-items: center;

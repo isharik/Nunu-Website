@@ -83,9 +83,36 @@ footer.valley-footer{
  border-top:1px solid var(--line);color:#c0cabc;font-size:12px
 }
 .valley-colophon>a{justify-self:end}
-.valley-colophon .designer-credit{padding:0;border:0;font-size:12px!important;color:inherit}
-.valley-colophon .designer-credit a{color:#f5e8c7;border-color:var(--line)}
-.valley-colophon .designer-credit a>span{background:#fff8e7;color:#183429;border-radius:4px;font-size:11px}
+.valley-colophon .designer-credit{
+ text-align:center;font:500 12px/1.5 'Manrope Variable',sans-serif;color:inherit
+}
+.designer-credit-name{white-space:nowrap}
+.designer-credit a{
+ display:inline-grid;vertical-align:middle;place-items:center;min-width:62px;min-height:34px;
+ color:#f5e8c7;border:1px solid var(--line);border-radius:999px;padding:0 9px;
+ margin-inline:2px;overflow:hidden
+}
+.designer-credit a span{grid-area:1/1;display:inline-flex;align-items:center;gap:3px}
+.credit-visit{opacity:0;transform:translateY(7px)}
+.designer-credit a:is([data-credit-open],:focus-visible){background:#f5e8ca;color:#183429}
+.designer-credit a:is([data-credit-open],:focus-visible) .credit-name{opacity:0;transform:translateY(-7px)}
+.designer-credit a:is([data-credit-open],:focus-visible) .credit-visit{opacity:1;transform:none}
+@media(hover:hover){
+ .valley-footer .designer-credit a:hover{background:#f5e8ca;color:#183429}
+ .designer-credit a:hover .credit-name{opacity:0;transform:translateY(-7px)}
+ .designer-credit a:hover .credit-visit{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .valley-footer .designer-credit a{transition:background-color .2s,color .2s,transform .15s}
+ .designer-credit a span{transition:opacity .16s,transform .22s cubic-bezier(.22,1,.36,1)}
+ .designer-credit a:active{transform:scale(.96)}
+}
+@media(max-width:760px){
+ .designer-credit a{min-height:44px}
+}
+@media(max-width:350px){
+ .designer-credit a{min-width:54px;padding-inline:5px;margin-inline:0}
+}
 .valley-footer :is(a,button):focus-visible{outline:2px solid var(--thread);outline-offset:3px}
 @media(hover:hover){
  .valley-footer :is(a,button):hover{color:#efd09b}
