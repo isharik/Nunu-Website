@@ -4,8 +4,8 @@ import {useInView} from 'framer-motion';
 import {useRef,useState} from 'react';
 import {storeConfig} from '../shop';
 import './site-footer.css';
-import {ChevronDown,ArrowUpRight,ArrowUp,ArrowRight,MessageCircle,Plus,Mail,Phone,MapPin} from 'lucide-react';
-import InkHeadline from './ui/ink-headline';
+import {ChevronDown,ArrowUpRight,ArrowUp,MessageCircle,Plus,Mail,Phone,MapPin} from 'lucide-react';
+import {renderInkWord} from './ui/ink-headline';
 import DesignerCredit from './designer-credit';
 
 import type {ShopView} from './shop-panel';
@@ -31,9 +31,7 @@ export function ContactView({care=false}:{care?:boolean}){
  </section>
 }
 function ChinarBackdrop(){
- const field=useRef<HTMLDivElement>(null);
- const visible=useInView(field,{once:true,amount:0.1});
- return <div className="valley-canopy" ref={field} data-visible={visible} aria-hidden="true">
+ return <div className="valley-canopy" aria-hidden="true">
   {['left','middle','right'].map(side=>
    <svg className={'valley-leaf leaf-'+side} key={side} viewBox="-120 0 240 260" fill="none" stroke="currentColor" strokeLinejoin="round" strokeLinecap="round">
     {[1,-1].map(direction=><g key={direction} transform={'scale('+direction+' 1)'}>
@@ -48,33 +46,23 @@ function ChinarBackdrop(){
  </div>
 }
 
-export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:ShopView)=>void;go:(id:string)=>void}){
+export default function SiteFooter({open,go}:{open:(view:ShopView)=>void;go:(id:string)=>void}){
+ const footer=useRef<HTMLElement>(null);
+ const visible=useInView(footer,{once:true,amount:'some'});
  const [expanded,setExpanded]=useState<string[]>([]);
  function groupHeading(title:string){
   const active=expanded.includes(title);
   return <h3><span>{title}</span><button className="valley-toggle" aria-expanded={active}
     onClick={()=>setExpanded(groups=>groups.includes(title)?groups.filter(group=>group!==title):[...groups,title])}>{title}<ChevronDown size={18} aria-hidden="true"/></button></h3>
  }
- return <footer id="footer" className={luxury?'valley-footer edit-footer':'valley-footer'}>
-  {luxury?<section className="edit-service">
-   <div aria-hidden="true" className="edit-flower">
-    <svg viewBox="-24 -24 48 48" fill="none" stroke="currentColor" strokeWidth="1.2">
-     {Array.from({length:8},(_,i)=><path key={i} transform={'rotate('+i*45+')'} d="M0 -5 C-6 -10 -4 -16 0 -21 C4 -16 6 -10 0 -5Z M0 -8V-14"/>)}
-     <circle r="2.5" fill="currentColor"/>
-    </svg>
-   </div>
-   <span>Kashmir Handicrafts · Pahalgam</span>
-   <h2>The <em>Luxury</em> Edit</h2>
-   <p>Ask our team about the weave, colours or availability of a piece.</p>
-   <button className="edit-help" aria-haspopup="dialog" onClick={()=>open('contact')}>
-    Contact &amp; help <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/>
-   </button>
-  </section>:<>
-
+ return <footer id="footer" ref={footer} className="valley-footer" data-visible={visible}>
   <ChinarBackdrop/>
   <div className="valley-signature">
    <span>Pahalgam · Kashmir</span>
-   <InkHeadline initialMarks={brandInitials} as="h2" by="word" trigger="inView" duration={2400} stagger={300} ease="linear" className="footer-ink-title">Kashmir Handicrafts</InkHeadline>
+   <h2 className="footer-ink-title" aria-label="Kashmir Handicrafts">
+    <span data-ink-word="">{renderInkWord('Kashmir',brandInitials)}</span>{' '}
+    <span data-ink-word="">{renderInkWord('Handicrafts',brandInitials)}</span>
+   </h2>
   </div>
   <div className="valley-directory">
    <section>
@@ -97,8 +85,11 @@ export default function SiteFooter({open,go,luxury}:{luxury:boolean;open:(view:S
     </div>
    </nav>
   </div>
-  </>}
-  <button className="valley-top" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>Back to top <span aria-hidden="true"><ArrowUp size={16}/><ArrowUp size={16}/></span></button>
+
+  <button className="valley-top" aria-label="Back to top" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>
+   <span className="valley-top-label" aria-hidden="true">Back to top</span>
+   <span className="valley-top-icon" aria-hidden="true"><ArrowUp size={18}/><ArrowUp size={18}/></span>
+  </button>
   <div className="valley-colophon">
    <span>© {new Date().getFullYear()} Kashmir Handicrafts</span>
    <DesignerCredit/>

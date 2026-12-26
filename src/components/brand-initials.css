@@ -13,7 +13,7 @@
 @media(prefers-reduced-motion:no-preference){
  .cinema-title [data-ink-dry] [data-ink-initial] svg{animation:kh-walnut .45s ease-out both}
  @keyframes kh-walnut{from{color:#383735}to{color:var(--initial-color)}}
- .footer-ink-title [data-ink-dry] [data-ink-initial] svg{animation:kh-gild .85s ease-out both}
+ .valley-footer[data-visible=true] .footer-ink-title [data-ink-initial] svg{animation:kh-gild .65s .18s ease-out both}
  @keyframes kh-gild{from{color:#f9f5e9}to{color:#e6c68b}}
 }
 @media(forced-colors:active){

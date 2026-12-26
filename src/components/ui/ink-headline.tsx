@@ -1019,25 +1019,25 @@ export default function InkHeadline({
     s.paint()
   }, [plain, trigger, progress])
 
-  function renderWord(word: string) {
-    const mark = initialMarks?.[word.charAt(0)]
-    if (!mark) return word
-    return <><span data-ink-initial={word[0]}>{word[0]}<svg aria-hidden="true" viewBox={mark.viewBox}>
-      {mark.paths.map((path,i) => <path key={i} fill="currentColor" d={path}/>)}
-      {mark.vein && <path d={mark.vein} fill="none" stroke="var(--vein)" strokeLinecap="round" strokeWidth=".55"/>}
-    </svg></span><span>{word.slice(1)}</span></>
-  }
-
   return React.createElement(
     as,
     { ref: rootRef, 'aria-label': initialMarks ? children : undefined, 'data-ink-headline': '', 'data-trigger': trigger, className: cn('relative', className) },
     tokens.map((t, i) => (
       <React.Fragment key={i}>
-        <span data-ink-word="">{renderWord(t.word)}</span>
+        <span data-ink-word="">{renderInkWord(t.word, initialMarks)}</span>
         {t.space || t.br ? ' ' : null}
         {t.br ? <br /> : null}
       </React.Fragment>
     )),
     !plain ? <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 block" /> : null,
   )
+}
+
+export function renderInkWord(word: string, initialMarks?: InkHeadlineProps['initialMarks']) {
+  const mark = initialMarks?.[word.charAt(0)]
+  if (!mark) return word
+  return <><span data-ink-initial={word[0]}>{word[0]}<svg aria-hidden="true" viewBox={mark.viewBox}>
+    {mark.paths.map((path,i) => <path key={i} fill="currentColor" d={path}/>)}
+    {mark.vein && <path d={mark.vein} fill="none" stroke="var(--vein)" strokeLinecap="round" strokeWidth=".55"/>}
+  </svg></span><span>{word.slice(1)}</span></>
 }
