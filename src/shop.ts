@@ -33,6 +33,27 @@ export const products:Product[]=[
  ...bagProducts,
  ...decemberProducts
 ];
+const collectionTitles = new Map([
+ ['Suits','Florals in motion'],
+ ['Shawls','Shawls & wraps'],
+ ['Kurtis','Long velvet kurtis'],
+ ['Jackets','Short coats'],
+ ['Pherans','Kashmiri pherans'],
+ ['Bags','The bag collection']
+]);
+
+// Preserve the chosen sort within each section and include any new categories last.
+export function collectionGroups(items:readonly Product[]){
+ const groups=new Map<string,Product[]>();
+ for(const category of collectionTitles.keys()) groups.set(category,[]);
+ for(const item of items){
+  if(!groups.has(item.category)) groups.set(item.category,[]);
+  groups.get(item.category)!.push(item);
+ }
+ return Array.from(groups,([category,pieces])=>({
+  category,title:collectionTitles.get(category)??category,pieces
+ })).filter(group=>group.pieces.length);
+}
 export const colourValue=(color:string)=>({
  'Fuchsia':'#d6007f','Emerald':'#006846','Royal blue':'#1757b8','Sand':'#c8a05a','Silver grey':'#aaa9a2','Saffron':'#dea807','Coral':'#ef543c','Cobalt':'#155391','Sage':'#a5b295','Mint':'#6bd2a4','Bottle green':'#133425','Lilac':'#9b9cd3','Forest green':'#143624','Olive':'#939268','Crimson':'#a51d4d','Midnight':'#252737','Mauve':'#a16d9a','Aqua':'#63b9c1','Peacock blue':'#097f9b','Stone':'#b2ae9a','Mustard':'#c6a122',
  'Ivory':'#e9dfc9','Navy':'#1f2b40','Rose':'#b87482','Burgundy':'#74343d','Black':'#252421','Grey':'#8a8880','Charcoal':'#51534f','Brown':'#73503e','Tan':'#a97d5d','Teal':'#2d7d78','Taupe':'#8e8075'

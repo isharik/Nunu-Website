@@ -55,3 +55,15 @@
  .search-panel.phone-catalog .shop-search:focus-within{outline:none;border-color:#466145}
  .shop-menu .mobile-search-suggestions{flex-shrink:0}
 }
+
+/* All pieces follows the section order of the storefront. */
+.catalog-panel .catalog-section + .catalog-section{margin-top:clamp(32px,5vw,56px)}
+.catalog-panel .catalog-section>h3{
+ display:flex;align-items:center;gap:16px;margin:0 0 clamp(16px,2vw,24px);
+ color:#293e30;font:500 clamp(27px,3vw,37px)/1.12 'Cormorant Garamond',serif;
+ letter-spacing:-.025em
+}
+.catalog-panel .catalog-section>h3::after{
+ content:'';flex:1;height:1px;background:linear-gradient(90deg,#ad905a88,#ad905a20)
+}
+.catalog-panel .catalog-section:first-of-type{padding-top:10px}
