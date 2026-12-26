@@ -7,7 +7,7 @@ export default function DesignerCredit(){
  useEffect(()=>{if(!active)return;const outside=(event:PointerEvent)=>{if(!(event.target instanceof Element)||!event.target.closest('.designer-credit a'))setActive(null)};const escape=(event:KeyboardEvent)=>{if(event.key==='Escape')setActive(null)};document.addEventListener('pointerdown',outside);document.addEventListener('keydown',escape);return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape)}},[active]);
  function follow(event:MouseEvent<HTMLAnchorElement>,name:string){if(window.matchMedia('(max-width:760px) and (hover:none)').matches&&active!==name){event.preventDefault();setActive(name)}else setActive(null)}
  return <div className="designer-credit">
-  Website design by{' '}
+  <span className="credit-caption">Website design by</span>{' '}
   {designers.map(({name,url},index)=><span className="designer-credit-name" key={name}>
    {index===1?' and ':''}
    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${name}’s portfolio`}

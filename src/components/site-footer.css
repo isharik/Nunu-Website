@@ -143,9 +143,18 @@ footer.valley-footer{
  .valley-directory nav:has([aria-expanded=true])>button{display:flex}
  .valley-directory nav>button:last-child{margin-bottom:10px}
  .valley-footer .valley-top{order:1;margin:0 auto 20px}
- .valley-colophon{margin-top:auto;border:0;grid-template-columns:1fr auto;font-size:11px;gap:15px 6px;padding:22px 0}
+ .valley-colophon{
+  margin-block:auto;border:0;grid-template-columns:minmax(0,1fr) auto;
+  font-size:clamp(11px,3vw,12px);line-height:1.5;gap:0 10px;padding:18px 0 6px
+ }
+ .valley-colophon>a{display:flex;align-items:center;min-height:44px;gap:4px}
+ .valley-colophon>a::after{content:'↗';font-size:13px;color:var(--thread)}
  .valley-colophon>span{justify-self:start;text-align:left}
- .valley-colophon .designer-credit{grid-row:2;grid-column:1/-1}
+ .valley-colophon .designer-credit{
+  grid-row:1;grid-column:1/-1;padding-bottom:16px;border-bottom:1px solid var(--line)
+ }
+ .designer-credit .credit-caption{display:block;margin-bottom:6px}
+ .designer-credit .designer-credit-name a{min-width:78px;margin-inline:6px;font-size:13px}
 }
 
 footer.valley-footer{
