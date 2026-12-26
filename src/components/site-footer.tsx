@@ -46,7 +46,7 @@ function ChinarBackdrop(){
  </div>
 }
 
-export default function SiteFooter({open,go}:{open:(view:ShopView)=>void;go:(id:string)=>void}){
+export default function SiteFooter({open,go}:{open:(view:ShopView)=>void;go?:(id:string)=>void}){
  const footer=useRef<HTMLElement>(null);
  const visible=useInView(footer,{once:true,amount:'some'});
  const [expanded,setExpanded]=useState<string[]>([]);
@@ -55,7 +55,7 @@ export default function SiteFooter({open,go}:{open:(view:ShopView)=>void;go:(id:
   return <h3><span>{title}</span><button className="valley-toggle" aria-expanded={active}
     onClick={()=>setExpanded(groups=>groups.includes(title)?groups.filter(group=>group!==title):[...groups,title])}>{title}<ChevronDown size={18} aria-hidden="true"/></button></h3>
  }
- return <footer id="footer" ref={footer} className="valley-footer" data-visible={visible}>
+ return <footer id="footer" ref={footer} className="valley-footer" data-compact={!go} data-visible={visible}>
   <ChinarBackdrop/>
   <div className="valley-signature">
    <span>Pahalgam · Kashmir</span>
@@ -69,11 +69,11 @@ export default function SiteFooter({open,go}:{open:(view:ShopView)=>void;go:(id:
     <h3>From Pahalgam</h3>
     <p>Main Market, Pahalgam<br/>Jammu &amp; Kashmir, India</p>
    </section>
-   <nav aria-label="Discover Kashmir">
+   {go&&<nav aria-label="Discover Kashmir">
     {groupHeading('Discover')}
     <button onClick={()=>go('kashmir')}>Our Kashmir</button>
     <button onClick={()=>go('craftsmanship')}>Craftsmanship</button>
-   </nav>
+   </nav>}
    <nav aria-label="Customer care">
     {groupHeading('Customer care')}
     <button onClick={()=>open('contact')}>Contact &amp; help</button>

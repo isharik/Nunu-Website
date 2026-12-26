@@ -226,7 +226,7 @@ export default function App(){
    <Craftsmanship/>
    <InstagramJournal/>
   </main>}
-  <SiteFooter key={luxury ? "luxury" : "main"} open={open} go={go}/>
+  <SiteFooter key={luxury ? "luxury" : "main"} open={open} go={luxury ? undefined : go}/>
   <ShopPanel openLuxury={showLuxury} closePanel={closePanel} initialQuery={searchSeed} view={view} setView={next=>{if(next!=='product')previewOrigin.current=null;setView(next)}} selected={selected} sequence={sequence} select={select} category={category} setCategory={setCategory} wishlist={wishlist} toggleWish={toggleWish} cart={cart} setCart={setCart} notify={notify} go={go} message={toast}/><CommerceFeedback/><div className={'refined-toast '+(toast?'visible':'')} role="status"><Check size={15}/><span>{toast}</span></div>
  </SmoothScroll>;
 }
