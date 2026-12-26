@@ -8,28 +8,6 @@ const pieces=[
  {image:'/images/regular-shawl-2.webp',name:'Wine Kani reversible shawl',detail:'Rich wine tones and a patterned reversible border.',position:'wine',path:'M348 892 C430 795 504 750 535 628 Q560 530 577 433 Q583 405 618 389 Q663 361 787 360 Q990 366 1046 388 Q1080 406 1086 441 Q1107 622 1127 669 C1157 776 1219 814 1270 880 Q1040 939 670 929 Q440 920 348 892Z'},
  {image:'/images/regular-shawl-8.webp',name:'Plain woolen reversible shawl',detail:'Soft wool.\nFive available colours.',position:'brown',path:'M1246 256 Q1237 213 1311 202 Q1416 181 1480 190 Q1500 194 1501 215 Q1567 210 1581 272 L1634 664 L1672 713 L1672 730 Q1546 792 1292 791 Q1275 742 1282 593 Q1292 415 1305 284 Q1306 276 1298 275 C1274 271 1254 273 1246 256Z'}
 ];
-function WovenDivider(){
- const id=useId();
- return <div className="shawl-transition" aria-hidden="true">
-  <svg width="100%" height="100%">
-   <defs>
-    <pattern id={id} width="96" height="18" patternUnits="userSpaceOnUse">
-     <g fill="none" strokeLinecap="round">
-      <path d="M0 2H96M0 16H96" stroke="#aa9063" strokeWidth=".7" strokeDasharray="2 3"/>
-      {[0,48].map(x=><g key={x} transform={`translate(${x} 0)`}>
-       <path d="M0 9Q12 1 24 9T48 9" stroke="#ac8b4b" strokeWidth="1.2"/>
-       <path d="M0 9Q12 17 24 9T48 9" stroke="#a7ae91" strokeWidth=".9"/>
-       <path d="M0 8.5Q12 .5 24 8.5T48 8.5" stroke="#e4d2a8" strokeWidth=".55" strokeDasharray="1 1.4"/>
-       <path d="M8 9l4-2 4 2-4 2zM32 9l4-2 4 2-4 2z" fill="#b5a072"/>
-      </g>)}
-     </g>
-    </pattern>
-   </defs>
-   <rect width="100%" height="100%" fill={`url(#${id})`}/>
-  </svg>
- </div>
-}
-
 export default function ShawlDisplay({select,catalog}:{select:(index:number)=>void;catalog:()=>void}){
  const [selected,setSelected]=useState(1);
  const current=pieces[selected];
@@ -51,7 +29,7 @@ export default function ShawlDisplay({select,catalog}:{select:(index:number)=>vo
   if(item>=0)select(item);
  };
  return <section id="shawls" className="shawl-display" aria-labelledby="shawl-display-title">
-  <WovenDivider/>
+  <div className="shawl-transition" aria-hidden="true"/>
   <header className="garment-heading phone-shawl-stripe">
    <span className="eyebrow">Kashmir &middot; Weaves</span>
    <h2 id="shawl-display-title">Shawls &amp; wraps</h2>

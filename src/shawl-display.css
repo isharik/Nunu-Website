@@ -140,11 +140,7 @@
 /* Woven chapter transitions sit between, rather than frame, the displays. */
 
 
-.shawl-transition{
- height:18px;line-height:0;
- background:linear-gradient(#e7e5df,#fcfcfb);
-}
-.shawl-transition svg{display:block;opacity:.77;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.shawl-transition{height:1px;background:#89765338}
 @media(min-width:1001px){
  .shawl-intro{width:29%;padding:clamp(40px,6svh,70px) 0 42px 4%}
  .shawl-intro h2{font-size:clamp(45px,3.65vw,64px);line-height:1.02;letter-spacing:-.035em;margin:17px 0 18px}
@@ -352,7 +348,7 @@
   --copy:clamp(310px,26vw,470px);
   --inset:max(4.5vw,(100vw - 1800px)/2);
   display:grid;grid-template-columns:var(--inset) var(--copy) 1fr var(--inset);
-  grid-template-rows:18px 1fr auto auto 1fr 18px;
+  grid-template-rows:1px 1fr auto auto 1fr 18px;
   min-height:100dvh;padding:0;
   background:linear-gradient(100deg,#f5f4eb 0%,#fcfcfb 36%);
  }
