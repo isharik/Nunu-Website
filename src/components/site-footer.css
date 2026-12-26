@@ -107,12 +107,7 @@ footer.valley-footer{
  .designer-credit a span{transition:opacity .16s,transform .22s cubic-bezier(.22,1,.36,1)}
  .designer-credit a:active{transform:scale(.96)}
 }
-@media(max-width:760px){
- .designer-credit a{min-height:44px}
-}
-@media(max-width:350px){
- .designer-credit a{min-width:54px;padding-inline:5px;margin-inline:0}
-}
+
 .valley-footer :is(a,button):focus-visible{outline:2px solid var(--thread);outline-offset:3px}
 @media(hover:hover){
  .valley-footer :is(a,button):hover{color:#efd09b}
@@ -142,19 +137,24 @@ footer.valley-footer{
  .valley-directory nav>button{display:none;min-height:44px;width:100%}
  .valley-directory nav:has([aria-expanded=true])>button{display:flex}
  .valley-directory nav>button:last-child{margin-bottom:10px}
- .valley-footer .valley-top{order:1;margin:0 auto 20px}
+ .valley-footer .valley-top{margin:auto auto 0}
+ .valley-footer .valley-directory{margin-bottom:16px}
  .valley-colophon{
-  margin-block:auto;border:0;grid-template-columns:minmax(0,1fr) auto;
-  font-size:clamp(11px,3vw,12px);line-height:1.5;gap:0 10px;padding:18px 0 6px
+  margin-top:auto;border:0;grid-template-columns:minmax(0,1fr) auto;
+  font-size:clamp(11px,3vw,12px);line-height:1.5;gap:0 10px;padding:8px 0 2px
  }
- .valley-colophon>a{display:flex;align-items:center;min-height:44px;gap:4px}
- .valley-colophon>a::after{content:'↗';font-size:13px;color:var(--thread)}
+ .valley-colophon>a{display:flex;align-items:center;min-height:44px}
  .valley-colophon>span{justify-self:start;text-align:left}
  .valley-colophon .designer-credit{
-  grid-row:1;grid-column:1/-1;padding-bottom:16px;border-bottom:1px solid var(--line)
+  grid-row:2;grid-column:1/-1;border-top:1px solid var(--line);
+  font-size:11px;color:#b9c7bd
  }
- .designer-credit .credit-caption{display:block;margin-bottom:6px}
- .designer-credit .designer-credit-name a{min-width:78px;margin-inline:6px;font-size:13px}
+ .valley-colophon .designer-credit a{
+  min-width:44px;min-height:44px;margin:0;padding:0 2px;
+  border:0;border-radius:0;vertical-align:baseline;overflow:visible;
+  background:transparent;color:#f1dcad;font-weight:600
+ }
+ .designer-credit .credit-name{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 }
 
 footer.valley-footer{

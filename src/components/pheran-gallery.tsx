@@ -29,9 +29,14 @@ export default function PheranGallery({select,catalog}:{select:(index:number)=>v
    const {first,count}=measure();
    setPosition(old=>old.first===first&&old.count===count?old:{first,count});
   };
-  const observer=new ResizeObserver(update);
+  const observer=new ResizeObserver(()=>{
+   // Phone paging is native. Only measure scrolling when the arrows are visible.
+   el.removeEventListener('scroll',update);
+   if(!el.parentElement?.querySelector('.pheran-controls')?.getClientRects().length)return;
+   update();
+   el.addEventListener('scroll',update,{passive:true});
+  });
   observer.observe(el);
-  el.addEventListener('scroll',update,{passive:true});
   return()=>{observer.disconnect();el.removeEventListener('scroll',update)};
  },[]);
  const move=(direction:number)=>{

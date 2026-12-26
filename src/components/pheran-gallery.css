@@ -66,7 +66,7 @@
  .pheran-heading{margin-bottom:22px}
  .pheran-heading h2{font-size:clamp(34px,9vw,44px)}
  .pheran-heading p{font-size:12px}
- .pheran-window{--columns:2}
+
  .pheran-photo img{height:65vw}
  .pheran-piece-name{font-size:19px;min-height:3.36em;gap:4px}
  .pheran-piece-price{gap:4px;font-size:13px;flex-wrap:wrap}
@@ -75,5 +75,9 @@
 }
 @media(max-width:760px), (hover:none) and (pointer:coarse) and (orientation:landscape) and (max-height:500px){
  .pheran-browser{width:92%}
+ /* Each pair is one snap point, including the last piece and View all. */
+ .pheran-window{--columns:2;overflow-y:hidden}
+ .pheran-window>button{transform:none;transition:none;scroll-snap-align:none}
+ .pheran-window>button:nth-child(odd){scroll-snap-align:start;scroll-snap-stop:always}
  .pheran-controls{display:none}
 }
