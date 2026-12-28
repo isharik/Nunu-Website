@@ -5,7 +5,7 @@ import {useRef,useState} from 'react';
 import {storeConfig} from '../shop';
 import './site-footer.css';
 import {ChevronDown,ArrowUpRight,ArrowUp,MessageCircle,Plus,Mail,Phone,MapPin} from 'lucide-react';
-import {renderInkWord} from './ui/ink-headline';
+import InkHeadline from './ui/ink-headline';
 import DesignerCredit from './designer-credit';
 
 import type {ShopView} from './shop-panel';
@@ -59,10 +59,7 @@ export default function SiteFooter({open,go}:{open:(view:ShopView)=>void;go?:(id
   <ChinarBackdrop/>
   <div className="valley-signature">
    <span>Pahalgam · Kashmir</span>
-   <h2 className="footer-ink-title" aria-label="Kashmir Handicrafts">
-    <span data-ink-word="">{renderInkWord('Kashmir',brandInitials)}</span>{' '}
-    <span data-ink-word="">{renderInkWord('Handicrafts',brandInitials)}</span>
-   </h2>
+   <InkHeadline as="h2" initialMarks={brandInitials} className="footer-ink-title" trigger="inView" by="word" duration={1800} stagger={300} once={false} dprCap={1.5}>Kashmir Handicrafts</InkHeadline>
   </div>
   <div className="valley-directory">
    <section>

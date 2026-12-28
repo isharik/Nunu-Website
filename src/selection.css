@@ -208,3 +208,17 @@ dialog.order-review-dialog .checkout-topbar.review-topbar{display:flex;align-ite
  .checkout-delivery input{grid-area:1/3;margin:0;width:17px;height:17px;justify-self:end}
  .checkout-delivery .selected .delivery-choice-icon{color:var(--pine)}
 }
+
+/* Keep each preference step within the desktop dialog. */
+.checkout-compact:is([data-step=payment],[data-step=delivery]) .checkout-heading{padding-block:20px;margin-bottom:20px}
+.checkout-compact:is([data-step=payment],[data-step=delivery]) .checkout-delivery-recap{padding:12px 16px}
+.checkout-compact:is([data-step=payment],[data-step=delivery]) .checkout-form-action{margin-top:16px}
+@media(min-width:851px){
+ .checkout-compact:is([data-step=payment],[data-step=delivery]) .checkout-summary{max-height:calc(100dvh - 250px);overflow:auto;overscroll-behavior:contain}
+}
+@media(max-width:760px){
+ .checkout-compact[data-step] .checkout-steps,.review-topbar .checkout-steps{display:flex;justify-content:space-between;gap:5px}
+ .checkout-compact[data-step] .checkout-steps li{font-size:10px;gap:4px}
+ .checkout-steps li+li:before{display:none}
+ .checkout-compact:is([data-step=payment],[data-step=delivery]) .checkout-heading{padding-block:16px;margin-bottom:16px}
+}
