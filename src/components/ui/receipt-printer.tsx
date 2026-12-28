@@ -1,5 +1,5 @@
 import BrandMark from '../brand-mark';
-import {productById, productPrice, money, selectionPrice, type CartItem} from '../../shop';
+import {productById, productSection, productPrice, money, selectionPrice, type CartItem} from '../../shop';
 import {checkoutLinks, checkoutGreeting, checkoutClosing, type CheckoutCustomer} from '../../checkout';
 import {useState, useEffect, useRef} from 'react';
 
@@ -62,6 +62,7 @@ export default function ReceiptPrinter({items, customer, note}: Props) {
               <div className="kh-pair"><b>{i+1}. {product.name}</b>
                 {product.price !== undefined && <b>{money(product.price * item.quantity)}</b>}
               </div>
+              <div>{productSection(product)}</div>
               <div>{product.id} · {colour} · Size {size}</div>
               <div className="kh-pair">
                 <span>Qty {item.quantity} × {productPrice(product)}</span>
@@ -75,6 +76,7 @@ export default function ReceiptPrinter({items, customer, note}: Props) {
           <div className="kh-entry">
             <div className="kh-pair kh-subtotal"><b>Subtotal</b><b>{selectionPrice(items)}</b></div>
             <div className="kh-pair"><span>Payment preference</span><b>{customer.payment}</b></div>
+            <div className="kh-pair"><span>Delivery preference</span><b>{customer.delivery}</b></div>
           </div>
           <div className="kh-entry">
             <div className="kh-pair"><b>Deliver to</b><span>{customer.phone.trim()}</span></div>

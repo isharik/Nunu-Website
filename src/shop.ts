@@ -97,9 +97,13 @@ export function publicOrigin(configured=storeConfig.publicSiteUrl,current=typeof
  const value=configured||current;
  try{const u=new URL(value);if(!['https:','http:'].includes(u.protocol)||['localhost','127.0.0.1','::1','[::1]'].includes(u.hostname))return null;return u.origin}catch{return null}
 }
+export function productSection(p:Product){
+ const section=collectionTitles.get(p.category)??p.category;
+ return (p.id.startsWith('LX-')?'The Luxury Edit':'Main collection')+' / '+section+(p.subcategory?' / '+p.subcategory:'');
+}
 export function buildOrderMessage(items:CartItem[],note='',origin:string|null=publicOrigin()){
  const rows=items.map((item,i)=>{const p=productById(item.productId);if(!p)return '';return [
- `${i+1}. ${p.name}`,`Article: ${p.id}`,`Colour: ${item.size.split(' · ')[1]??p.color}`,`Preferred size: ${item.size.split(' · ')[0]}`,`Quantity: ${item.quantity}`,...(p.price!==undefined?[`Unit price: ${productPrice(p)}`,`Line total: ${money(p.price*item.quantity)}`]:[]),
+ `${i+1}. ${p.name}`,`Section: ${productSection(p)}`,`Article: ${p.id}`,`Colour: ${item.size.split(' · ')[1]??p.color}`,`Preferred size: ${item.size.split(' · ')[0]}`,`Quantity: ${item.quantity}`,...(p.price!==undefined?[`Unit price: ${productPrice(p)}`,`Line total: ${money(p.price*item.quantity)}`]:[]),
  ...(origin?[`Product: ${origin}/?article=${encodeURIComponent(p.id)}`,`Image: ${origin}${p.image}`]:[]),
  ].join('\n')}).filter(Boolean);
  return ['Hello, I would like to enquire about these pieces from Kashmir Handicrafts Pahalgam.','',...rows.flatMap(x=>[x,'']),...(note.trim()?['My note: '+note.trim(),'']:[]),'Please confirm the price, size availability and delivery details.'].join('\n').trim();

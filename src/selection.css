@@ -195,3 +195,16 @@ dialog.order-review-dialog .checkout-topbar.review-topbar{display:flex;align-ite
  dialog.order-review-dialog .checkout-topbar.review-topbar{display:grid;grid-template-columns:1fr auto;padding:3px 10px 12px 16px}
  .review-topbar .checkout-steps{grid-area:2/1/3/-1;margin:4px 0 0}
 }
+
+.delivery-choice-icon{display:none}
+@media(max-width:760px){
+ .checkout-compact[data-step] .checkout-delivery>div{display:grid;grid-template-columns:1fr;gap:7px}
+ .checkout-compact[data-step] .checkout-delivery label{
+  display:grid;grid-template-columns:22px minmax(0,1fr) 20px;gap:11px;align-items:center;
+  min-height:48px;padding:10px 13px;border-radius:6px;font-size:14px;line-height:1.35
+ }
+ .checkout-delivery .delivery-choice-icon{display:flex;grid-area:1/1;color:#7b6b4e}
+ .checkout-delivery .delivery-choice-name{grid-area:1/2}
+ .checkout-delivery input{grid-area:1/3;margin:0;width:17px;height:17px;justify-self:end}
+ .checkout-delivery .selected .delivery-choice-icon{color:var(--pine)}
+}
