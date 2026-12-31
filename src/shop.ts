@@ -93,10 +93,13 @@ export const storeConfig={
  // Set the public website origin after deployment. Localhost URLs are omitted from WhatsApp messages.
  publicSiteUrl: String(import.meta.env?.VITE_PUBLIC_SITE_URL||'https://kashmirhandicraft.vercel.app'),
 };
-export function publicOrigin(configured=storeConfig.publicSiteUrl,current=typeof window!=='undefined'?window.location.origin:''){
- const value=configured||current;
- try{const u=new URL(value);if(!['https:','http:'].includes(u.protocol)||['localhost','127.0.0.1','::1','[::1]'].includes(u.hostname))return null;return u.origin}catch{return null}
+export function publicOrigin(configured=String(import.meta.env?.VITE_PUBLIC_SITE_URL||''),current=typeof window!=='undefined'?window.location.origin:''){
+ for(const value of [configured,current,storeConfig.publicSiteUrl]){
+  try{const u=new URL(value);if(['https:','http:'].includes(u.protocol)&&!['localhost','127.0.0.1','::1','[::1]'].includes(u.hostname))return u.origin}catch{}
+ }
+ return null;
 }
+
 export function productSection(p:Product){
  const section=collectionTitles.get(p.category)??p.category;
  return (p.id.startsWith('LX-')?'The Luxury Edit':'Main collection')+' / '+section+(p.subcategory?' / '+p.subcategory:'');

@@ -22,3 +22,10 @@ test('mixed main and Luxury orders identify sections and keep rates and variants
  const message=buildCheckoutMessage([{productId:'KS-008',size:'One size · Black',quantity:2},{productId:'LX-001',size:'One size',quantity:1}],customer);
  for(const text of ['Main collection / Shawls & wraps / Plain woolen reversible','The Luxury Edit','Colour: Black','Quantity: 2','Unit price: ₹2,362.50','Line total: ₹4,725','MRP per piece: ₹3,150','Total pieces: 3','Shipping: To be confirmed'])assert.ok(message.includes(text),text);
 });
+
+import {publicOrigin} from '../src/shop.ts';
+test('backup hosting keeps order links on its public origin',()=>{
+ assert.equal(publicOrigin('', 'https://kashmir-backup.pages.dev'),'https://kashmir-backup.pages.dev');
+ assert.equal(publicOrigin('https://custom.example','https://kashmir-backup.pages.dev'),'https://custom.example');
+ assert.equal(publicOrigin('', 'http://127.0.0.1:5175'),'https://kashmirhandicraft.vercel.app');
+});
