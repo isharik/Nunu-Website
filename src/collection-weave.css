@@ -1,41 +1,58 @@
 .luxury-entrance[open] {
   position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
-  padding:0; border:0; margin:0; overflow:hidden; background:transparent;
-  animation:luxury-depart .24s ease calc(var(--settle-at) + var(--settle-duration)) both;
+  padding:0; border:0; margin:0; overflow:hidden;
+  background:radial-gradient(ellipse at 48% 43%,#e7dcc8,#d9c9ae 78%,#cbb798);
+  animation:luxury-dissolve .72s ease-in-out 3.08s both;
+  display:grid; place-items:center; touch-action:none; cursor:pointer;
+  color:#402e20; outline:none;
 }
+html:has(.luxury-entrance[open]) {scrollbar-gutter:auto;overflow:hidden}
 .luxury-entrance::backdrop {background:transparent}
-.luxury-silk, .luxury-silk img, .luxury-entrance canvas {
+.luxury-entrance::before {
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(2deg,#643f210b 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(91deg,#fff9ea27 0 1px,transparent 1px 3px);
+}
+.luxury-entrance .valley-canopy {
+  color:#744f26; opacity:.19; z-index:0;
+  mask-image:linear-gradient(125deg,black,transparent 39% 61%,black);
+}
+.luxury-entrance .leaf-middle {display:none}
+.luxury-entrance .leaf-left {top:-20%;left:-12%;transform:rotate(133deg)}
+.luxury-entrance .leaf-right {top:auto;bottom:-25%;right:-13%;transform:rotate(-45deg)}
+@media(orientation:portrait){
+  .luxury-entrance .leaf-left {top:-10%;left:-28%}
+  .luxury-entrance .leaf-right {bottom:-13%;right:-26%}
+}
+.luxury-inscription {
+  width:min(66vw,110vh); position:relative; text-align:center;
+  aspect-ratio:1200/490; display:grid; place-items:center;
+}
+.luxury-inscription canvas {
   position:absolute; inset:0; width:100%; height:100%;
+  filter:drop-shadow(.4px 1px .7px #44270e61);
 }
-.luxury-silk {
-  background:#302f16;
-  animation:luxury-depart var(--settle-duration) ease-in-out var(--settle-at) both,
-            luxury-pullback calc(var(--settle-at) + var(--settle-duration)) cubic-bezier(.32,.05,.3,1) both;
+.luxury-inscription img,.luxury-inscription h2 {
+  animation:luxury-fallback .3s ease .35s both;
 }
-.luxury-entrance canvas {top:min(9.5vh,17vw)}
-.luxury-silk img {object-fit:cover}
-.luxury-silk::before {
-  content:''; position:absolute; inset:0; z-index:1;
-  background:linear-gradient(112deg,transparent 34%,#ffe8a71c 48%,transparent 62%);
-  background-size:300% 100%;
-  animation:luxury-light 4.2s ease-in-out both;
+.luxury-inscription img {position:absolute;top:5%;width:12%}
+.luxury-inscription h2 {
+  margin:0; font:400 min(9vw,15vh)/1 'Cormorant Garamond',serif;
+  letter-spacing:-.035em; white-space:nowrap;
 }
-.luxury-silk h2 {
-  position:absolute; bottom:calc(44% + min(6vw,10vh)); width:100%;
-  text-align:center; margin:0; font:400 min(7vw,15vh)/1 'Cormorant Garamond',serif;
-  letter-spacing:-.035em; color:#fff1cb; text-shadow:0 2px 5px #150d0477;
-  animation:luxury-lettering .9s cubic-bezier(.22,.75,.24,1) 1.35s both;
+.luxury-entrance[data-stitched] :is(img,h2) {visibility:hidden}
+.luxury-inscription small {
+  position:absolute; top:89%; width:100%; font:500 clamp(9px,.78vw,13px)/1.4 'Manrope Variable',sans-serif;
+  text-transform:uppercase; letter-spacing:.28em; color:#755733;
+  animation:luxury-fallback .6s ease-out 1.81s both;
 }
-@media (max-aspect-ratio:1/1) {
-  .luxury-silk h2 {font-size:12vw;bottom:calc(44% + 12vw)}
+@media(orientation:portrait){
+  .luxury-inscription {width:96vw}
+  .luxury-inscription h2 {font-size:13vw}
+  .luxury-inscription small {top:98%}
 }
-@keyframes luxury-light {from {background-position:100% 0} to {background-position:0 0}}
-@keyframes luxury-pullback {from {transform:scale(1.17)} to {transform:scale(1)}}
-@keyframes luxury-lettering {
-  from {opacity:0; transform:translateY(.14em)}
-  to {opacity:1; transform:none}
-}
-@keyframes luxury-depart {from {opacity:1} to {opacity:0}}
+@keyframes luxury-fallback {from {opacity:0} to {opacity:1}}
+@keyframes luxury-dissolve {from {opacity:1} to {opacity:0}}
 
 @media (prefers-reduced-motion:no-preference) {
   @supports (animation-timeline:view()) {
@@ -49,7 +66,4 @@
       to {opacity:1; translate:0 0}
     }
   }
-}
-@media(max-width:760px){
- .luxury-silk img{filter:hue-rotate(14deg) saturate(.78) brightness(1.08)}
 }

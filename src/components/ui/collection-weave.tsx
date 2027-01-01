@@ -1,74 +1,44 @@
 import {useLayoutEffect, useRef} from 'react';
-import {createEmbroidery, embroideryWidth} from './weave';
-
-const startDelay = 180;
-const stitchDuration = 2500;
-const holdDuration = 950;
-const settleAt = startDelay + stitchDuration + holdDuration;
-const settleDuration = 1000;
+import {embroider} from './weave';
+import {ChinarBackdrop} from '../site-footer';
 
 export default function LuxuryEntrance({onDone}: {onDone: () => void}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const threads = useRef<HTMLCanvasElement>(null);
-
-  useLayoutEffect(() => {
-    const root = dialog.current!, canvas = threads.current!;
-    root.style.setProperty('--settle-at', settleAt + 'ms');
-    root.style.setProperty('--settle-duration', settleDuration + 'ms');
+  const dialog=useRef<HTMLDialogElement>(null);
+  useLayoutEffect(()=>{
+    const root=dialog.current!;
     root.showModal();
-    let draw = createEmbroidery(canvas);
-    const started = performance.now();
-    let frame = 0;
-    // Measure the live ornament so the last stitch lands in the same spot
-    // even when the heading wraps or the viewport changes orientation.
-    let landing: Animation | undefined;
-    function land() {
-      const target = document.querySelector('.lx-cover .lx-ornament svg')?.getBoundingClientRect();
-      if (!target?.width) return;
-      const box = canvas.getBoundingClientRect();
-      const dx = target.left + target.width/2 - box.left - box.width/2;
-      const dy = target.top + target.height/2 - box.top - box.height/2;
-      const scale = target.width / embroideryWidth(box.width,box.height);
-      landing = canvas.animate([
-        {transform:'none',opacity:1},
-        {transform:`translate(${dx}px,${dy}px) scale(${scale})`,opacity:.9}
-      ], {duration:settleDuration,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
-    }
-    const settle = window.setTimeout(land, settleAt);
-    function animate(now: number) {
-      const progress = Math.min(1, Math.max(0, (now - started - startDelay) / stitchDuration));
-      draw?.(progress);
-      if (progress < 1 && draw) frame = requestAnimationFrame(animate);
-    }
-    function resize() {
-      if (landing) return;
-      draw = createEmbroidery(canvas);
-      cancelAnimationFrame(frame);
+    const start=performance.now();
+    let stopped=false,frame=0;
+    const mark=root.querySelector('img')!;
+    const canvas=root.querySelector('canvas')!;
+    Promise.all([document.fonts.load('180px "Cormorant Garamond"'),mark.decode()]).then(()=>{
+      if(stopped)return;
+      const draw=embroider(canvas,mark);
+      if(!draw)return;
+      root.dataset.stitched='';
+      function animate(now:number){
+        if(draw?.(now-start))frame=requestAnimationFrame(animate);
+      }
       animate(performance.now());
-    }
-    window.addEventListener('resize',resize);
-    animate(started);
-    const timeout = window.setTimeout(onDone, settleAt + settleDuration + 600);
-    return () => {
-      clearTimeout(settle);
-      landing?.cancel();
-      clearTimeout(timeout);
-      window.removeEventListener('resize',resize);
+    }).catch(()=>{/* The live heading remains visible if artwork cannot load. */});
+    const timeout=window.setTimeout(onDone,4100);
+    return ()=>{
+      stopped=true;
       cancelAnimationFrame(frame);
+      clearTimeout(timeout);
       root.close();
     };
-  }, []);
+  },[]);
 
-  return (
-    <dialog ref={dialog} className="luxury-entrance"
-      aria-label="The Luxury Edit" onClick={onDone} onCancel={onDone}
-      onAnimationEnd={event=>{if(event.target===event.currentTarget)onDone()}}>
-      <div className="luxury-silk">
-        <img src="/images/luxury-twill.webp" alt="" fetchPriority="high"/>
-
-        <h2>The Luxury Edit</h2>
-      </div>
-      <canvas ref={threads} aria-hidden="true"/>
-    </dialog>
-  );
+  return <dialog ref={dialog} className="luxury-entrance" data-lenis-prevent
+    aria-label="The Luxury Edit" onClick={onDone} onCancel={onDone}
+    onAnimationEnd={event=>{if(event.target===event.currentTarget)onDone()}}>
+    <ChinarBackdrop/>
+    <div className="luxury-inscription">
+      <img src="/kh-chinar-monogram.svg" alt="" fetchPriority="high"/>
+      <h2>The Luxury Edit</h2>
+      <canvas aria-hidden="true"/>
+      <small>Pahalgam · Kashmir</small>
+    </div>
+  </dialog>;
 }

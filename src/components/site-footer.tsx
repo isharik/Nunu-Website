@@ -30,7 +30,7 @@ export function ContactView({care=false}:{care?:boolean}){
   {topics.map(([name,body])=><details key={name} name="help-topic"><summary>{name}<Plus size={16}/></summary><p>{body}</p></details>)}
  </section>
 }
-function ChinarBackdrop(){
+export function ChinarBackdrop(){
  return <div className="valley-canopy" aria-hidden="true">
   {['left','middle','right'].map(side=>
    <svg className={'valley-leaf leaf-'+side} key={side} viewBox="-120 0 240 260" fill="none" stroke="currentColor" strokeLinejoin="round" strokeLinecap="round">
